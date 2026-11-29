@@ -532,6 +532,8 @@
     .opt-list { display: grid; gap: 8px; }
     .opt-grid { display: grid; gap: 6px; }
     .opt-grid.c4 { grid-template-columns: repeat(4, 1fr); }
+    .pk-select { font: inherit; font-size: 16px; font-weight: 600; color: var(--green); width: 100%; box-sizing: border-box; padding: 14px 40px 14px 16px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231F3D33' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center; border: 1px solid var(--ivory-dark); border-radius: 0; appearance: none; -webkit-appearance: none; cursor: pointer; }
+    .pk-select:focus { outline: none; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
     .opt { font: inherit; font-size: 15.5px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid var(--ivory-dark); padding: 14px 16px; cursor: pointer; color: var(--green); }
     .opt small { width: 100%; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: -4px; }
     .opt em { font-style: normal; margin-left: auto; font-size: 13.5px; font-weight: 600; color: #A8823F; }
@@ -546,7 +548,16 @@
     .opt.chk.sel i::after { content: ''; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--ivory); border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .pk-done { width: 100%; margin-top: 14px; font: inherit; font-weight: 700; font-size: 15px; padding: 13px; border: 0; background: var(--green); color: var(--ivory); cursor: pointer; }
     .pk .addr-layer { height: 380px; }
-    .pk .addr-box input#qHall { font: inherit; font-size: 15px; padding: 12px; border: 1px solid var(--ivory-dark); width: 100%; box-sizing: border-box; }
+    .pk .addr-box .place-in { font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid var(--ivory-dark); width: 100%; box-sizing: border-box; background: #fff; color: var(--charcoal); }
+    .pk .addr-box .place-in:focus { outline: none; border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .pk .addr-box .addr-manual { display: flex; gap: 8px; margin-top: 0; }
+    .pk .addr-box .addr-manual select { flex: 1; min-width: 0; }
+    .pk .addr-box .pk-select { font-size: 15px; padding: 13px 34px 13px 14px; background-position: right 12px center; }
+    .pk .place-lbl { display: block; margin-top: 14px; }
+    .pk-sub .req { font-size: 12px; font-weight: 600; color: #A8823F; }
+    .place-warn { font-size: 13px; color: #a8443c; margin-top: 6px; }
+    .place-warn:empty { display: none; }
+    .pk .addr-box select.err { border-color: #b4534b; box-shadow: inset 0 0 0 1px #b4534b; }
     .pk .travel { margin-top: 12px; }
     .pk .area-note { margin-top: 8px; }
     @media (max-width: 640px) {
@@ -964,20 +975,19 @@
       <div class="pk-head"><b id="pkTitle"></b><button type="button" class="pk-x" id="pkX" aria-label="닫기">✕</button></div>
       <div class="pk-body">
         <div class="pk-pane" data-p="date"><div class="cal open" id="cal"></div></div>
-        <div class="pk-pane" data-p="time"><div class="opt-grid c4" id="timeOpts"></div></div>
+        <div class="pk-pane" data-p="time"><select id="qTimeSel" class="pk-select" aria-label="예식 시간"></select><p class="pk-note">10분 단위로 선택할 수 있어요.</p></div>
         <div class="pk-pane" data-p="place">
           <div class="wiz-field addr-box">
-            <div class="addr-row">
-              <input type="text" id="qAddr" placeholder="예식장 주소" readonly>
-              <button type="button" class="addr-btn" id="addrBtn">주소 검색</button>
+            <p class="pk-sub">지역 <span class="req">(필수)</span></p>
+            <div class="addr-manual open" id="addrManual">
+              <select id="mSido" class="pk-select" aria-label="시·도"></select>
+              <select id="mSgg" class="pk-select" aria-label="시·군" style="display:none"></select>
             </div>
-            <div class="addr-layer" id="addrLayer"><button type="button" class="addr-close" id="addrClose">닫기</button><div id="addrEmbed" style="width:100%;height:100%"></div></div>
-            <button type="button" class="addr-link" id="manualBtn">주소 검색이 안 되면 지역 직접 선택</button>
-            <div class="addr-manual" id="addrManual">
-              <select id="mSido" aria-label="시·도"></select>
-              <select id="mSgg" aria-label="시·군"></select>
-            </div>
-            <input type="text" id="qHall" placeholder="예식장 이름 (선택)" style="margin-top:8px">
+            <p class="place-warn" id="placeWarn" role="alert"></p>
+            <label class="pk-sub place-lbl" for="qHall">예식장 명</label>
+            <input type="text" id="qHall" class="place-in" placeholder="예) 바른웨딩홀" autocomplete="off">
+            <label class="pk-sub place-lbl" for="qRoom">예식홀</label>
+            <input type="text" id="qRoom" class="place-in" placeholder="예) 3층 그랜드홀" autocomplete="off">
           </div>
           <div class="travel" id="travelBox"><span id="travelText"></span><b id="travelFee"></b></div>
           <p class="area-note">서비스 지역 · 부산·김해·양산·창원·울산·밀양·함안·경주·거제·청도 / 광주·전주·전라 일부</p>
@@ -1113,10 +1123,18 @@
     const st = { time: '', who: null, g: null, b: null, plan: null, settle: null, dcs: new Set() };
     const sides = () => st.who === 'both' ? [['신랑 측', 'g'], ['신부 측', 'b']] : st.who ? [[st.who, 'g']] : [];
     const TIME_TEXT = v => { const [h, m] = v.split(':').map(Number); return `${h < 12 ? '오전' : '오후'} ${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}`; };
-    $('timeOpts').innerHTML = Array.from({ length: 22 }, (_, i) => {
-      const v = `${String(9 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
-      return `<button type="button" class="opt" data-k="time" data-v="${v}">${TIME_TEXT(v)}</button>`;
+    // 오전 9:00 ~ 오후 7:30, 10분 단위 드롭다운 (시간대별 묶음)
+    $('qTimeSel').innerHTML = '<option value="">시간을 선택해 주세요</option>' + Array.from({ length: 11 }, (_, i) => {
+      const h = 9 + i, hh = String(h).padStart(2, '0');
+      const mins = h === 19 ? [0, 10, 20, 30] : [0, 10, 20, 30, 40, 50];
+      return `<optgroup label="${h < 12 ? '오전' : '오후'} ${h > 12 ? h - 12 : h}시">` +
+        mins.map(m => { const v = `${hh}:${String(m).padStart(2, '0')}`; return `<option value="${v}">${TIME_TEXT(v)}</option>`; }).join('') +
+        `</optgroup>`;
     }).join('');
+    $('qTimeSel').addEventListener('change', e => {
+      st.time = e.target.value;
+      if (st.time) setTimeout(closePick, 160); else update();
+    });
 
     function compute() {
       const p = st.plan ? PLANS[st.plan] : null;
@@ -1141,6 +1159,7 @@
       $('pkTitle').textContent = TITLES[f];
       document.querySelectorAll('.pk-pane').forEach(p => p.classList.toggle('on', p.dataset.p === (f === 'b' ? 'g' : f)));
       if (f === 'date') drawCal();
+      if (f === 'time') $('qTimeSel').value = st.time;
       if (f === 'g' || f === 'b') {
         $('cntSub').textContent = st.who === 'both' ? (f === 'g' ? '신랑 측' : '신부 측') : '';
         $('cntOpts').innerHTML = COUNTS.map(c => `<button type="button" class="opt${st[f] === c.v ? ' sel' : ''}" data-k="${f}" data-v="${c.v}">${COUNT_TEXT[c.v]}</button>`).join('');
@@ -1168,7 +1187,16 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closePick(); });
     $('wiz').addEventListener('click', e => { const b = e.target.closest('.blank'); if (b) openPick(b.dataset.f); });
     $('pk').addEventListener('click', e => {
-      if (e.target.closest('[data-done]')) { closePick(); return; }
+      if (e.target.closest('[data-done]')) {
+        // 지역은 필수: 시·도(필요하면 시·군)까지 골라야 닫힘
+        if (cur === 'place' && (!loc.sido || loc.needSgg)) {
+          const sel = !loc.sido ? $('mSido') : $('mSgg');
+          sel.classList.add('err'); sel.focus();
+          $('placeWarn').textContent = !loc.sido ? '지역을 선택해 주세요.' : '시·군까지 선택해 주세요.';
+          return;
+        }
+        closePick(); return;
+      }
       const dc = e.target.closest('.dc');
       if (dc) { st.dcs.has(dc.dataset.name) ? st.dcs.delete(dc.dataset.name) : st.dcs.add(dc.dataset.name); paintOpts(); update(); return; }
       const b = e.target.closest('.opt[data-k]'); if (!b || b.disabled) return;
@@ -1184,8 +1212,14 @@
     });
 
     function dateText() { return cal.sel ? $('qDate').value : ''; }
+    function hallText() { return [$('qHall').value.trim(), $('qRoom').value.trim()].filter(Boolean).join(' '); }
+    function areaText() {
+      if (!loc.sido) return '';
+      if (loc.sido === '기타') return '그 외 지역';
+      return [loc.sido, loc.sgg === '기타' ? '그 외 시·군' : loc.sgg].filter(Boolean).join(' ');
+    }
     function placeText() {
-      const hall = $('qHall').value.trim();
+      const hall = hallText();
       const area = [shortSido(loc.sido), loc.sgg].filter(s => s && s !== '기타').join(' ') || (loc.sido === '기타' ? '그 외 지역' : '');
       return hall ? `${area ? area + ' ' : ''}${hall}` : area;
     }
@@ -1247,32 +1281,8 @@
         : `<button type="button" class="q-btn" disabled>${blocked ? '예약 불가 지역' : '빈칸을 모두 채워 주세요'}</button>`;
       if (cur) paintOpts();
     }
-    // 주소 검색 (카카오 우편번호 서비스, 키 없이 무료)
-    const POSTCODE_SRC = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
-    function loadPostcode() {
-      return new Promise((ok, fail) => {
-        if (window.daum && daum.Postcode) return ok();
-        const sc = document.createElement('script'); sc.src = POSTCODE_SRC; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc);
-      });
-    }
-    $('addrBtn').addEventListener('click', async () => {
-      try { await loadPostcode(); } catch (e) { $('addrManual').classList.add('open'); alert('주소 검색을 불러오지 못했어요. 지역을 직접 선택해 주세요.'); return; }
-      $('addrLayer').classList.add('open');
-      new daum.Postcode({
-        width: '100%', height: '100%',
-        oncomplete: d => {
-          const addr = d.roadAddress || d.jibunAddress || d.address;
-          $('qAddr').value = addr;
-          if (d.buildingName && !$('qHall').value) $('qHall').value = d.buildingName;
-          Object.assign(loc, { sido: d.sido, sgg: d.sigungu, bname: d.bname || '', addr: addr + ' ' + (d.jibunAddress || ''), needSgg: false });
-          $('addrLayer').classList.remove('open'); update();
-        }
-      }).embed($('addrEmbed'));
-    });
-    $('qAddr').addEventListener('click', () => $('addrBtn').click());
-    $('addrClose').addEventListener('click', () => $('addrLayer').classList.remove('open'));
-
-    // 직접 선택 (주소 검색이 안 될 때)
+    // 지역 선택 (시·도 → 시·군, 필수) — 출장비 계산 기준
+    function clearPlaceWarn() { $('placeWarn').textContent = ''; $('mSido').classList.remove('err'); $('mSgg').classList.remove('err'); }
     const MANUAL = {};
     AREAS.forEach(([, sd, g]) => (MANUAL[sd] = MANUAL[sd] || []).push(g));
     $('mSido').innerHTML = '<option value="">시·도 선택</option>' + Object.keys(MANUAL).map(k => `<option>${k}</option>`).join('') + '<option value="기타">그 외 지역</option>';
@@ -1282,16 +1292,13 @@
       $('mSgg').innerHTML = '<option value="">시·군 선택</option>' + list.map(g => `<option>${g}</option>`).join('') + '<option value="기타">그 외 시·군</option>';
       Object.assign(loc, { sido: sd, sgg: '', bname: '', addr: '', needSgg: list.length > 0 });
       $('mSgg').classList.toggle('need', list.length > 0);
-      $('qAddr').value = sd && sd !== '기타' ? sd : (sd ? '그 외 지역' : '');
-      update();
+      clearPlaceWarn(); update();
     });
     $('mSgg').addEventListener('change', () => {
       loc.sgg = $('mSgg').value; loc.needSgg = !loc.sgg;
       $('mSgg').classList.toggle('need', loc.needSgg);
-      $('qAddr').value = [$('mSido').value, loc.sgg === '기타' ? '그 외 시·군' : loc.sgg].filter(Boolean).join(' ');
-      update();
+      clearPlaceWarn(); update();
     });
-    $('manualBtn').addEventListener('click', () => $('addrManual').classList.toggle('open'));
 
     // ===== 예식일 달력: 토·일·공휴일만 선택 가능 =====
     // 공휴일 목록 (대체공휴일·선거일 포함). 해가 바뀌면 다음 해 목록을 추가하세요.
@@ -1338,11 +1345,12 @@
       drawCal(); setTimeout(closePick, 160);
     });
     $('qHall').addEventListener('input', update);
+    $('qRoom').addEventListener('input', update);
     $('qAgain').addEventListener('click', () => {
       Object.assign(st, { time: '', who: null, g: null, b: null, plan: null, settle: null }); st.dcs.clear();
       Object.assign(loc, { sido: '', sgg: '', bname: '', addr: '', needSgg: false });
-      ['qAddr', 'qHall', 'qDate'].forEach(id => $(id).value = ''); $('mSido').value = ''; $('mSgg').style.display = 'none';
-      cal.sel = ''; $('qToast').textContent = ''; update();
+      ['qHall', 'qRoom', 'qDate'].forEach(id => $(id).value = ''); $('mSido').value = ''; $('mSgg').style.display = 'none';
+      cal.sel = ''; $('qToast').textContent = ''; clearPlaceWarn(); update();
     });
     $('kakaoBtns').addEventListener('click', e => { const btn = e.target.closest('.q-btn'); if (btn && !btn.disabled) sendQuote(btn.dataset.url); });
 
@@ -1351,8 +1359,9 @@
       const text = [
         '[바른 축의대 예상 견적]',
         `· 예식일: ${d || '미정'}${st.time ? ' ' + TIME_TEXT(st.time) : ''}` + (cal.sel && cal.sel < OPEN_FROM ? ' (업체 문의 필요)' : ''),
+        `· 지역: ${areaText() || '미정'}`,
         `· 예식장: ${$('qHall').value.trim() || '미정'}`,
-        `· 주소: ${$('qAddr').value || '미정'}`,
+        `· 예식홀: ${$('qRoom').value.trim() || '미정'}`,
         `· 상품: ${r.p.name} (${r.p.crew})`,
         `· 봉투 접수량: ${r.sd.map(([s, n]) => `${s} ${COUNT_TEXT[n]}`).join(', ')}`,
         `· 정산 방식: ${st.settle}`,
