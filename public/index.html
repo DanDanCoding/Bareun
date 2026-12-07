@@ -1356,18 +1356,25 @@
 
     function sendQuote(url) {
       const r = compute(), d = dateText();
+      // 예약 신청 양식 (계약자·신부·신랑 성함과 기타 요청사항은 고객이 직접 작성)
+      const side = s => s.replace(/\s/g, '');
+      const guests = r.sd.map(([s, n]) => `${st.who === 'both' ? side(s) + ' ' : ''}${n > 200 ? '200명 초과' : '200명 이하'}`).join(', ');
+      const dcText = [...document.querySelectorAll('.dc')].filter(b => st.dcs.has(b.dataset.name))
+        .map(b => `${b.dataset.name}(${+b.dataset.amt / 10000}만)`).join(', ');
+      const place = [areaText(), $('qHall').value.trim(), $('qRoom').value.trim()].filter(Boolean).join(' ');
       const text = [
-        '[바른 축의대 예상 견적]',
-        `· 예식일: ${d || '미정'}${st.time ? ' ' + TIME_TEXT(st.time) : ''}` + (cal.sel && cal.sel < OPEN_FROM ? ' (업체 문의 필요)' : ''),
-        `· 지역: ${areaText() || '미정'}`,
-        `· 예식장: ${$('qHall').value.trim() || '미정'}`,
-        `· 예식홀: ${$('qRoom').value.trim() || '미정'}`,
-        `· 상품: ${r.p.name} (${r.p.crew})`,
-        `· 봉투 접수량: ${r.sd.map(([s, n]) => `${s} ${COUNT_TEXT[n]}`).join(', ')}`,
-        `· 정산 방식: ${st.settle}`,
-        `· 할인: ${r.dcNames.length ? r.dcNames.join(', ') : '없음'}`,
-        `· 출장비: ${r.travel ? won(r.travel) : '없음'}`,
-        `· 예상 합계: ${won(r.total)} (출장비 포함)`
+        '[바른축의대 예약 신청]',
+        '1. 계약자 성함: (010- )',
+        `2. 예식날짜: ${d}` + (cal.sel && cal.sel < OPEN_FROM ? ' (업체 문의 필요)' : ''),
+        `3. 예식시간: ${st.time ? TIME_TEXT(st.time) : ''}`,
+        `4. 예식장: ${place}`,
+        '5. 신부님 성함: (010- )',
+        '6. 신랑님 성함: (010- )',
+        `7. 희망 상품: ${r.p.name}${st.who && st.who !== 'both' ? `(${side(st.who)})` : ''}`,
+        `8. 예상 하객수: ${guests}`,
+        `9. 정산 방식: ${st.settle}`,
+        `10. 참여 할인: ${dcText || '없음'}`,
+        '11. 기타 요청사항: '
       ].join('\n');
       // 복사를 먼저 시작한 뒤 상담창을 엽니다 (새 창이 먼저 뜨면 복사가 막힐 수 있음)
       let ok = true;
