@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>방문 분석 | 바른 축의대</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <style>
+    :root { --green: #1F3D33; --green-deep: #172E26; --gold: #B39463; --champagne: #D9BC8C; --ivory: #F7F3EC; --ivory-dark: #EEE7DB; --paper: #FFFDF9; --ink: #2B2B2B; --muted: #7A7368; --up: #2F7A52; --down: #B4532A; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; background: var(--ivory); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(247,243,236,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(217,188,140,.5); margin-bottom: 18px; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+    h1 { font-size: 17px; color: var(--green); font-weight: 700; letter-spacing: -.01em; }
+    h1 small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .seg { display: flex; border: 1px solid var(--green); border-radius: 8px; overflow: hidden; }
+    .seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--green); cursor: pointer; }
+    .seg button + button { border-left: 1px solid rgba(31,61,51,.2); }
+    .seg button[aria-pressed="true"] { background: var(--green); color: var(--ivory); font-weight: 600; }
+    .grid { display: grid; gap: 12px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); margin-bottom: 12px; }
+    .card { background: var(--paper); border: 1px solid var(--ivory-dark); border-radius: 10px; padding: 16px; min-width: 0; }
+    .kpi p { font-size: 12.5px; color: var(--muted); }
+    .kpi b { display: block; font-size: 24px; color: var(--green); font-weight: 700; margin: 6px 0 4px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .kpi i { font-style: normal; font-size: 12px; color: var(--muted); }
+    .kpi i.up { color: var(--up); } .kpi i.down { color: var(--down); }
+    h2 { font-size: 14px; color: var(--green); font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    h2 small { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .chart svg { width: 100%; display: block; }
+    .two { grid-template-columns: 1fr; margin-top: 12px; }
+    .bars { list-style: none; }
+    .bars li { display: grid; grid-template-columns: 112px 1fr 82px; align-items: center; gap: 10px; font-size: 13px; padding: 5px 0; }
+    .bars .t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bars .b { height: 12px; background: var(--ivory-dark); border-radius: 3px; overflow: hidden; }
+    .bars .b span { display: block; height: 100%; background: var(--green); border-radius: 3px; }
+    .bars li.key .b span { background: var(--gold); }
+    .bars li.key .t { font-weight: 700; color: var(--green); }
+    .bars .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bars .v b { color: var(--ink); font-weight: 600; }
+    .empty, .msg { font-size: 13px; color: var(--muted); padding: 6px 0; }
+    .msg.err { color: var(--down); }
+    .foot { margin-top: 22px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .foot label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+    .tip { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    @media (min-width: 760px) {
+      .wrap { padding: 0 24px 56px; }
+      .kpis { grid-template-columns: repeat(4, 1fr); }
+      .two { grid-template-columns: 1fr 1fr; }
+      .three { grid-template-columns: 1fr 1fr 1fr; }
+      .three .bars li { grid-template-columns: 64px 1fr 72px; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>바른 축의대 · 방문 분석<small id="rangeText">불러오는 중…</small></h1>
+      <div class="seg" role="group" aria-label="기간">
+        <button type="button" data-d="1">오늘</button>
+        <button type="button" data-d="7" aria-pressed="true">7일</button>
+        <button type="button" data-d="30">30일</button>
+        <button type="button" data-d="90">90일</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="msg err" id="err" hidden></p>
+    <section class="grid kpis" aria-label="요약">
+      <div class="card kpi"><p>방문자</p><b id="kVisitors">–</b><i id="dVisitors"></i></div>
+      <div class="card kpi"><p>평균 머문 시간</p><b id="kTime">–</b><i id="dTime"></i></div>
+      <div class="card kpi"><p>가격까지 본 비율</p><b id="kPricing">–</b><i id="dPricing"></i></div>
+      <div class="card kpi"><p>문의 행동 (전화·카톡)</p><b id="kContact">–</b><i id="dContact"></i></div>
+    </section>
+
+    <section class="card chart" aria-label="일별 방문자">
+      <h2>일별 방문자 <small id="chartNote"></small></h2>
+      <div id="chart"></div>
+    </section>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>어디까지 내려갔나 <small>방문 대비 도달</small></h2>
+        <ul class="bars" id="funnel"></ul>
+        <p class="tip">섹션이 화면에 30% 이상 보이면 도달로 셉니다. 골드 막대가 핵심 구간(가격·예약)입니다.</p>
+      </section>
+      <section class="card">
+        <h2>어디서 왔나 <small>방문 수</small></h2>
+        <ul class="bars" id="sources"></ul>
+        <h2 style="margin-top:18px">무엇을 눌렀나 <small>횟수 · 방문</small></h2>
+        <ul class="bars" id="clicks"></ul>
+      </section>
+    </div>
+
+    <div class="grid two three">
+      <section class="card"><h2>기기</h2><ul class="bars" id="devices"></ul></section>
+      <section class="card"><h2>지역 <small>추정</small></h2><ul class="bars" id="regions"></ul></section>
+      <section class="card"><h2>페이지</h2><ul class="bars" id="pages"></ul></section>
+    </div>
+
+    <div class="foot">
+      <span>쿠키 없이 익명으로 집계합니다 · 방문자는 하루 단위로 구분</span>
+      <label><input type="checkbox" id="nt"> 이 기기 방문은 통계에서 제외</label>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var SECTIONS = [['top','첫 화면'],['story','브랜드 소개'],['solution','바른 시스템'],['service','서비스 구성'],['process','진행 절차'],['reviews','고객 후기'],['pricing','상품 가격'],['guarantee','책임 범위'],['reserve','예약·견적·FAQ']];
+    var KEY = { pricing: 1, reserve: 1 };
+    var SOURCE = { naver_search:'네이버 검색', naver_blog:'네이버 블로그', naver_place:'네이버 지도·플레이스', naver_cafe:'네이버 카페', naver_etc:'네이버 기타', instagram:'인스타그램', kakao_daum:'카카오·다음', kakao:'카카오 링크', google:'구글', bing:'Bing', ai:'AI 답변 (ChatGPT 등)', youtube:'유튜브', sns_etc:'기타 SNS', campaign:'캠페인 링크', direct:'직접 방문', internal:'사이트 안 이동', other:'기타 사이트' };
+    var CLICK = { quote_kakao:'견적 → 카톡 상담', kakao:'카톡 상담', tel:'전화 걸기', tab_quote:'예상 견적 탭', tab_faq:'FAQ 탭', tab_contact:'예약 문의 탭', faq:'FAQ 질문 열기', cta_quote:'예상 견적 버튼', cta_pricing:'가격 보기 버튼', review:'후기 원문 보기', blog:'블로그 링크' };
+    var CLICK_KEY = { quote_kakao: 1, kakao: 1, tel: 1 };
+    var DEVICE = { mobile:'휴대폰', tablet:'태블릿', desktop:'PC' };
+    var REGION = { 'Busan':'부산','Seoul':'서울','Gwangju':'광주','Daegu':'대구','Daejeon':'대전','Incheon':'인천','Ulsan':'울산','Sejong':'세종','Gyeonggi-do':'경기','Gangwon-do':'강원','Gangwon':'강원','Chungcheongbuk-do':'충북','Chungcheongnam-do':'충남','Jeollabuk-do':'전북','Jeonbuk':'전북','Jeollanam-do':'전남','Gyeongsangbuk-do':'경북','Gyeongsangnam-do':'경남','Jeju-do':'제주','Jeju':'제주' };
+    var $ = function (id) { return document.getElementById(id); };
+    var nf = new Intl.NumberFormat('ko-KR');
+    var days = 7;
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+    function dur(ms) { if (!ms) return '0초'; var s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? m + '분 ' + (s % 60) + '초' : s + '초'; }
+    function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+    function delta(el, cur, prev, unit) {
+      el.className = '';
+      if (!prev) { el.textContent = cur ? '이전 기간 데이터 없음' : ''; return; }
+      var d = unit === 'p' ? cur - prev : Math.round((cur - prev) / prev * 100);
+      if (unit === 's') d = Math.round((cur - prev) / 1000);
+      var label = unit === 'p' ? Math.abs(d) + '%p' : unit === 's' ? Math.abs(d) + '초' : Math.abs(d) + '%';
+      el.textContent = (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '– ') + label + ' 이전 기간 대비';
+      el.className = d > 0 ? 'up' : d < 0 ? 'down' : '';
+    }
+    function bars(el, rows, opt) {
+      opt = opt || {};
+      if (!rows.length) { el.innerHTML = '<li class="empty">아직 데이터가 없습니다</li>'; return; }
+      var max = opt.max || Math.max.apply(null, rows.map(function (r) { return r.n; })) || 1;
+      el.innerHTML = rows.map(function (r) {
+        var w = Math.max(r.n ? 2 : 0, Math.round(r.n / max * 100));
+        return '<li' + (r.key ? ' class="key"' : '') + '><span class="t" title="' + esc(r.label) + '">' + esc(r.label) + '</span><span class="b"><span style="width:' + w + '%"></span></span><span class="v"><b>' + nf.format(r.n) + '</b>' + (r.extra ? ' · ' + esc(r.extra) : '') + '</span></li>';
+      }).join('');
+    }
+    function chart(rows, start, end) {
+      var box = $('chart');
+      var map = {}; rows.forEach(function (r) { map[r.day] = r.visitors; });
+      var list = [], d = new Date(start + 'T00:00:00Z'), e = new Date(end + 'T00:00:00Z');
+      for (; d <= e; d = new Date(d.getTime() + 864e5)) { var k = d.toISOString().slice(0, 10); list.push({ day: k, v: map[k] || 0 }); }
+      if (list.length < 2) { box.innerHTML = '<p class="empty">오늘 방문자 ' + nf.format(list[0] ? list[0].v : 0) + '명 · 기간을 7일 이상으로 바꾸면 추이가 보입니다</p>'; $('chartNote').textContent = ''; return; }
+      var W = Math.max(300, box.clientWidth || 640), H = window.innerWidth >= 760 ? 220 : 180, L = 34, R = 14, T = 10, B = 26;
+      var max = Math.max(4, Math.max.apply(null, list.map(function (r) { return r.v; })));
+      var step = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / step) * step; if (top / step < 3) { step /= 2; }
+      var x = function (i) { return L + i * (W - L - R) / (list.length - 1); };
+      var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+      var grid = '';
+      for (var g = 0; g <= top; g += step) grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#EEE7DB"/><text x="' + (L - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end" font-size="11" fill="#7A7368">' + g + '</text>';
+      var pts = list.map(function (r, i) { return x(i).toFixed(1) + ',' + y(r.v).toFixed(1); }).join(' ');
+      var every = Math.ceil(list.length / 6), labels = '';
+      list.forEach(function (r, i) { if (i % every === 0 || i === list.length - 1) labels += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === list.length - 1 ? 'end' : i === 0 ? 'start' : 'middle') + '" font-size="11" fill="#7A7368">' + (+r.day.slice(5, 7)) + '/' + (+r.day.slice(8)) + '</text>'; });
+      var dots = list.length <= 31 ? list.map(function (r, i) { return '<circle cx="' + x(i) + '" cy="' + y(r.v) + '" r="3" fill="#1F3D33"><title>' + r.day + ' · ' + r.v + '명</title></circle>'; }).join('') : '';
+      box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="height:' + H + 'px" role="img" aria-label="일별 방문자 추이">' + grid +
+        '<polygon points="' + x(0) + ',' + y(0) + ' ' + pts + ' ' + x(list.length - 1) + ',' + y(0) + '" fill="rgba(31,61,51,.08)"/>' +
+        '<polyline points="' + pts + '" fill="none" stroke="#1F3D33" stroke-width="2" vector-effect="non-scaling-stroke"/>' + dots + labels + '</svg>';
+      var best = list.reduce(function (a, b) { return b.v > a.v ? b : a; });
+      $('chartNote').textContent = best.v ? '가장 많았던 날 ' + (+best.day.slice(5, 7)) + '/' + (+best.day.slice(8)) + ' · ' + best.v + '명' : '';
+    }
+
+    function render(d) {
+      last = d;
+      var c = d.current || {}, p = d.previous || {};
+      var visits = c.visits || 0, pv = p.visits || 0;
+      $('rangeText').textContent = d.range.start === d.range.end ? d.range.end + ' (오늘)' : d.range.start + ' ~ ' + d.range.end;
+      $('kVisitors').textContent = nf.format(c.visitors || 0) + '명';
+      delta($('dVisitors'), c.visitors || 0, p.visitors || 0);
+      var t = visits ? (c.engaged || 0) / visits : 0, tp = pv ? (p.engaged || 0) / pv : 0;
+      $('kTime').textContent = dur(t); delta($('dTime'), t, tp, 's');
+      var pr = pct(c.pricing || 0, visits), prp = pct(p.pricing || 0, pv);
+      $('kPricing').textContent = pr + '%'; delta($('dPricing'), pr, pv ? prp : 0, 'p');
+      $('kContact').textContent = nf.format(c.contacts || 0) + '건';
+      var cr = pct(c.contacts || 0, visits);
+      $('dContact').textContent = visits ? '방문의 ' + cr + '%가 문의로 이어짐' : ''; $('dContact').className = '';
+
+      chart(d.daily, d.range.start, d.range.end);
+      var f = {}; d.funnel.forEach(function (r) { f[r.name] = r.n; });
+      bars($('funnel'), visits ? SECTIONS.map(function (s) { var n = f[s[0]] || 0; return { label: s[1], n: n, extra: pct(n, visits) + '%', key: KEY[s[0]] }; }) : [], { max: visits });
+      bars($('sources'), d.sources.map(function (r) { return { label: SOURCE[r.name] || r.name || '알 수 없음', n: r.n, extra: pct(r.n, visits) + '%' }; }));
+      bars($('clicks'), d.clicks.map(function (r) { return { label: CLICK[r.name] || r.name, n: r.n, extra: r.visits + '방문', key: CLICK_KEY[r.name] }; }));
+      bars($('devices'), d.devices.map(function (r) { return { label: DEVICE[r.name] || r.name, n: r.n, extra: pct(r.n, visits) + '%' }; }));
+      bars($('regions'), d.regions.map(function (r) { return { label: REGION[r.name] || r.name || '알 수 없음', n: r.n }; }));
+      bars($('pages'), d.pages.map(function (r) { return { label: r.name === '/' || r.name === '/index.html' ? '메인' : r.name.indexOf('privacy') > -1 ? '개인정보처리방침' : r.name, n: r.n }; }));
+    }
+
+    function load() {
+      $('err').hidden = true;
+      document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === days)); });
+      fetch('/api/stats?days=' + days, { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { if (r.status === 401) throw new Error('로그인이 필요합니다. 페이지를 새로고침해 다시 로그인해 주세요.'); if (!r.ok) throw new Error('통계를 불러오지 못했습니다 (' + r.status + ')'); return r.json(); })
+        .then(render)
+        .catch(function (e) { $('err').textContent = e.message; $('err').hidden = false; });
+    }
+    document.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { days = +b.dataset.d; load(); } });
+
+    // 운영자 기기 제외 (기본 켜짐: 대시보드를 연 기기는 자동으로 제외)
+    try {
+      if (localStorage.getItem('bareun_nt') === null) localStorage.setItem('bareun_nt', '1');
+      $('nt').checked = localStorage.getItem('bareun_nt') === '1';
+      $('nt').addEventListener('change', function () { localStorage.setItem('bareun_nt', this.checked ? '1' : '0'); });
+    } catch (e) { $('nt').disabled = true; }
+
+    var last = null, rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last) chart(last.daily, last.range.start, last.range.end); }, 150); });
+    load();
+  })();
+  </script>
+</body>
+</html>
