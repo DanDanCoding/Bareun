@@ -1236,7 +1236,9 @@
 
     .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .rv.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+    .rv.rv-story { transform: translateY(14px); filter: blur(3px); transition: opacity 1.6s ease, transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.4s ease; transition-delay: var(--d, 0s); }
+    .rv.rv-story.in { transform: none; filter: none; }
+    @media (prefers-reduced-motion: reduce) { .rv, .rv.rv-story { opacity: 1; transform: none; filter: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -2225,13 +2227,22 @@
         [].forEach.call(box.children, function (el) {
           if (el.classList.contains('snap-dots')) return;
           var group = el.matches('.sol-list, .svc-cards, .phases, .plans, .story-grid, .contact-cards');
-          if (group) {
+          if (el.matches('.story-grid')) {
+            // 브랜드 이야기: 문단이 스크롤에 따라 한 줄씩 스르르 떠오름
+            targets.push(el.querySelector('.story-photo'));
+            [].forEach.call(el.querySelectorAll('.story-body > *'), function (c) { c.classList.add('rv-story'); targets.push(c); });
+          } else if (group) {
             [].forEach.call(el.children, function (c, k) { c.style.setProperty('--d', (k * 0.09).toFixed(2) + 's'); targets.push(c); });
           } else targets.push(el);
         });
       });
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        var n = 0;
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          if (e.target.classList.contains('rv-story')) e.target.style.setProperty('--d', (n++ * 0.28).toFixed(2) + 's');
+          e.target.classList.add('in'); io.unobserve(e.target);
+        });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
     })();
