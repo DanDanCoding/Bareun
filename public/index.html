@@ -593,6 +593,8 @@
 
     /* 표 공통 */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* 가로 스크롤 영역 끝에서 더 밀어도 페이지 전체가 옆으로 끌려가지 않게 */
+    .table-wrap, .snap-m, .marquee { overscroll-behavior-x: contain; }
     table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 15px; }
     th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--ivory-dark); vertical-align: top; }
     thead th { background: var(--green); color: var(--ivory); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
