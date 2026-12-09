@@ -2245,8 +2245,8 @@
       });
       // 브랜드 이야기 제목: 타자기 효과 (글자는 처음부터 HTML에 있고, 보이는 순서만 바꿈)
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function typeOut(h) {
-        if (still) return;
+      function typeOut(h, done) {
+        if (still) { done(); return; }
         var chars = [];
         [].slice.call(h.childNodes).forEach(function (n) {
           if (n.nodeType !== 3) return;
@@ -2257,18 +2257,30 @@
         var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
         var i = 0;
         (function step() {
-          if (i >= chars.length) { setTimeout(function () { caret.classList.add('done'); }, 1600); return; }
+          if (i >= chars.length) { setTimeout(function () { caret.classList.add('done'); }, 1600); setTimeout(done, 350); return; }
           var c = chars[i++]; c.classList.add('on'); c.after(caret);
           setTimeout(step, c.textContent === ',' || c.textContent === '.' ? 260 : 85);
         })();
       }
+      // 브랜드 이야기 순서: ① 라벨 페이드 → ② 제목 타자기 → ③ 타자기가 끝난 뒤 문단을 차례로 페이드
+      var storyReady = false, storyQueue = [], storyBusy = false;
+      function storyFlush() {
+        if (!storyReady || storyBusy || !storyQueue.length) return;
+        storyBusy = true;
+        storyQueue.shift().classList.add('in');
+        setTimeout(function () { storyBusy = false; storyFlush(); }, still ? 0 : 380);
+      }
       var io = new IntersectionObserver(function (es) {
-        var n = 0;
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
-          if (e.target.classList.contains('rv-story')) e.target.style.setProperty('--d', (n++ * 0.28).toFixed(2) + 's');
-          if (e.target.classList.contains('rv-type')) typeOut(e.target);
-          e.target.classList.add('in'); io.unobserve(e.target);
+          var t = e.target; io.unobserve(t);
+          if (t.classList.contains('rv-type')) {
+            var eb = t.previousElementSibling;
+            if (eb) { io.unobserve(eb); eb.classList.add('in'); }
+            setTimeout(function () { t.classList.add('in'); typeOut(t, function () { storyReady = true; storyFlush(); }); }, still ? 0 : 700);
+          } else if (t.classList.contains('rv-story') && !t.classList.contains('eyebrow')) {
+            storyQueue.push(t); storyFlush();
+          } else t.classList.add('in');
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
