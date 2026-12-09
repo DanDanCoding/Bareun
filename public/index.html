@@ -701,6 +701,7 @@
     .story-photo img { width: 100%; height: auto; box-shadow: 0 24px 48px -28px rgba(31,61,51,.35); }
     .story-lead { font-family: var(--serif); font-size: clamp(27px, 3.4vw, 38px); line-height: 1.45; letter-spacing: -.02em; color: var(--green); font-weight: 600; margin-bottom: 28px; }
     .story-lead em { font-style: normal; color: var(--gold); }
+    .story-lead::after { content: ''; display: block; height: 1px; margin-top: 28px; background: linear-gradient(90deg, var(--gold), rgba(217,188,140,.45) 55%, rgba(217,188,140,0)); }
     .story-body p { font-size: 16.5px; }
     .story-body p + p { margin-top: 14px; }
     .tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
