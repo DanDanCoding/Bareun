@@ -26,10 +26,7 @@
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/favicon.png">
 
-  <!-- 제목: 나눔명조 / 본문: Pretendard -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <!-- 글꼴: Pretendard -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 
   <script type="application/ld+json">
@@ -553,7 +550,7 @@
       --line: rgba(217, 188, 140, 0.5);
       --line-light: rgba(217, 188, 140, 0.35);
 
-      --serif: 'Nanum Myeongjo', serif;
+      --serif: var(--sans); /* 명조 제거: 제목도 고딕 */
       --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       --max: 1120px;
       --header-h: 72px;
@@ -577,7 +574,7 @@
     .eyebrow .eb-n { font-family: var(--serif); font-weight: 700; letter-spacing: .08em; margin-right: 14px; }
     .eyebrow .eb-n::after { content: ''; display: inline-block; width: 18px; height: 1px; background: currentColor; opacity: .55; vertical-align: middle; margin-left: 14px; }
     .eyebrow { font-size: 13px; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
-    .section-title { font-family: var(--serif); font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.35; letter-spacing: -.01em; color: var(--green); }
+    .section-title { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.35; letter-spacing: -.025em; color: var(--green); }
     .m-br { display: none; }
     @media (max-width: 640px) { .m-br { display: inline; } }
     .section-desc { text-wrap: balance; margin-top: 24px; color: #5E584E; font-size: 16.5px; line-height: 1.8; }
