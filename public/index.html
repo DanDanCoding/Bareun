@@ -548,7 +548,6 @@
       --ivory: #F7F3EC;        /* Warm Ivory */
       --ivory-dark: #EEE7DB;
       --paper: #FFFDF9;
-      --sage: #E9ECE3;         /* 섹션 구분용 연한 세이지 */
       --charcoal: #3B3B3B;
       --muted: #7A7368;
       --line: rgba(217, 188, 140, 0.5);
@@ -746,10 +745,9 @@
     /* ===== 서비스 구성 ===== */
 
     /* ===== 가격 ===== */
-    .pricing { background: var(--ivory); }
-    .pricing .plan:not(.featured) { background: var(--paper); }
-    #process { background: var(--sage); }
-    #process .phase { background: var(--paper); }
+    .pricing { background: var(--paper); }
+    #process { background: var(--paper); }
+    #process .phase { background: var(--ivory); }
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
     .plan { background: var(--ivory); padding: 44px 32px; display: flex; flex-direction: column; border: 1px solid var(--ivory-dark); position: relative; }
     .plan.featured { background: var(--green); color: var(--ivory); border-color: var(--green); }
@@ -1204,7 +1202,7 @@
     @media (prefers-reduced-motion: reduce) { .tab-panel { animation: none; } }
 
     /* ===== 고객 후기 (무한 흐름) ===== */
-    .reviews { background: var(--paper); overflow: hidden; contain: paint; }
+    .reviews { background: var(--ivory); overflow: hidden; contain: paint; }
     .reviews .section-head { margin-bottom: 44px; }
     .marquees { display: grid; gap: 16px; }
     .marquee { overflow: hidden; position: relative; contain: paint; }
@@ -1212,7 +1210,7 @@
     .marquee::before { left: 0; background: linear-gradient(90deg, var(--paper), rgba(255,253,249,0)); }
     .marquee::after { right: 0; background: linear-gradient(270deg, var(--paper), rgba(255,253,249,0)); }
     .mq-track { display: flex; gap: 16px; width: max-content; list-style: none; will-change: transform; }
-    .rv-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 320px; height: 100%; padding: 24px 24px 20px; background: var(--ivory); border: 1px solid var(--ivory-dark); border-top: 2px solid var(--gold); transition: background .25s; }
+    .rv-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 320px; height: 100%; padding: 24px 24px 20px; background: var(--paper); border: 1px solid var(--ivory-dark); border-top: 2px solid var(--gold); transition: background .25s; }
     .rv-card:hover { background: #fff; }
     .rv-card q { quotes: none; font-size: 15px; line-height: 1.75; color: var(--charcoal); }
     .rv-card q::before { content: '“'; display: block; font-family: var(--serif); font-size: 34px; line-height: .8; color: var(--gold); margin-bottom: 6px; }
