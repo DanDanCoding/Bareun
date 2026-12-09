@@ -1,0 +1,252 @@
+// 바른 축의대 방문 분석 (홈페이지와 분리된 Worker)
+// POST /api/e   : 홈페이지에서 보내는 방문 이벤트 수집 (쿠키·IP 저장 없음)
+// GET  /        : 대시보드 (관리자 비밀번호 로그인)
+// GET  /api/stats?env=prod|test, POST /login, GET /logout
+// GET/POST /api/ip : 본 서버 통계에서 뺄 운영자 IP 관리
+// 테스트 서버(TEST_ORIGINS)에서 온 기록은 env='test'로 따로 쌓여 본 서버 통계에 섞이지 않는다.
+
+const TYPES = new Set(['pv', 'sec', 'click', 'leave']);
+const SECTIONS = new Set(['top', 'story', 'solution', 'service', 'process', 'reviews', 'pricing', 'guarantee', 'reserve']);
+const CLICKS = new Set(['tel', 'kakao', 'quote_kakao', 'tab_contact', 'tab_quote', 'tab_faq', 'faq', 'cta_quote', 'cta_pricing', 'blog', 'review']);
+const BOT = /bot|crawl|spider|slurp|yeti|daum(oa)?|bingpreview|headless|lighthouse|pagespeed|preview|facebookexternalhit|kakaotalk-scrap|python|curl|wget|httpclient|monitor/i;
+const KEEP_DAYS = 400; // 약 13개월 보관 후 자동 삭제
+const SESSION_DAYS = 30;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const p = url.pathname;
+    try {
+      if (p === '/api/e') return await collect(request, env, ctx);
+      if (p === '/login' && request.method === 'POST') return await login(request, env);
+      if (p === '/logout') return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': 'ba_s=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict' } });
+      const ok = await authorized(request, env);
+      if (p === '/api/stats') return ok ? await stats(url, env) : json({ error: 'unauthorized' }, 401);
+      if (p === '/api/ip') return ok ? await ips(request, env) : json({ error: 'unauthorized' }, 401);
+      if (!ok) return loginPage(url.searchParams.has('e'));
+      const res = await env.ASSETS.fetch(request);
+      const h = new Headers(res.headers);
+      h.set('x-robots-tag', 'noindex, nofollow');
+      h.set('cache-control', 'no-store');
+      return new Response(res.body, { status: res.status, headers: h });
+    } catch (err) {
+      console.error(err);
+      return json({ error: 'server' }, 500);
+    }
+  },
+};
+
+// ---------- 수집 ----------
+async function collect(request, env, ctx) {
+  const origin = request.headers.get('origin') || '';
+  const allowed = [...list_(env.ALLOWED_ORIGINS), ...list_(env.TEST_ORIGINS)];
+  const cors = allowed.includes(origin) ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'vary': 'origin' } : {};
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (request.method !== 'POST') return new Response(null, { status: 405 });
+  if (!cors['access-control-allow-origin']) return new Response(null, { status: 403 });
+  const done = new Response(null, { status: 204, headers: cors });
+  const ua = request.headers.get('user-agent') || '';
+  if (!ua || BOT.test(ua)) return done;
+
+  const text = await request.text();
+  if (text.length > 4000) return new Response(null, { status: 413 });
+  let body;
+  try { body = JSON.parse(text); } catch { return new Response(null, { status: 400 }); }
+  const sid = clean(body.sid, 24);
+  if (!sid || !/^[a-z0-9]+$/i.test(sid)) return new Response(null, { status: 400 });
+  const list = Array.isArray(body.ev) ? body.ev.slice(0, 20) : [];
+
+  const now = Date.now();
+  const day = kstDay(now);
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const envName = list_(env.TEST_ORIGINS).includes(origin) ? 'test' : 'prod';
+  if (envName === 'prod' && ip && await env.DB.prepare('SELECT 1 FROM excluded_ips WHERE key = ?').bind(ipKey(ip)).first()) return done; // 운영자 IP는 기록하지 않음
+  const salt = env.ANALYTICS_SALT || 'bareun-dev-salt';
+  const vid = (await sha256(`${salt}|${day}|${ip}|${ua}`)).slice(0, 20); // 날마다 바뀌어 다른 날과 연결되지 않음
+  const device = /iPad|Tablet|(Android(?!.*Mobile))/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'mobile' : 'desktop';
+  const region = clean(request.cf && request.cf.region, 40);
+  const path = clean(body.path, 80) || '/';
+
+  let source = null, ref = null, utm = null;
+  const rows = [];
+  for (const e of list) {
+    const type = clean(e && e.t, 8);
+    if (!TYPES.has(type)) continue;
+    let name = clean(e.n, 40), value = null;
+    if (type === 'sec' && !SECTIONS.has(name)) continue;
+    if (type === 'click' && !CLICKS.has(name)) continue;
+    if (type === 'leave') { value = Math.max(0, Math.min(30 * 60 * 1000, Math.round(Number(e.v) || 0))); name = null; }
+    if (type === 'pv') {
+      name = null;
+      ref = refHost(body.ref, origin);
+      utm = clean(body.utm, 60);
+      source = ref === 'self' ? 'internal' : classify(ref, utm);
+      if (ref === 'self') ref = null;
+    }
+    rows.push([now, day, vid, sid, type, name, path, type === 'pv' ? source : null, type === 'pv' ? ref : null, type === 'pv' ? utm : null, device, region, value, envName]);
+  }
+  if (rows.length) {
+    const stmt = env.DB.prepare('INSERT INTO events (ts, day, vid, sid, type, name, path, source, ref, utm, device, region, value, env) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+    await env.DB.batch(rows.map(r => stmt.bind(...r)));
+    if (Math.random() < 0.01) ctx.waitUntil(env.DB.prepare('DELETE FROM events WHERE day < ?').bind(kstDay(now - KEEP_DAYS * 864e5)).run());
+  }
+  return done;
+}
+
+function refHost(ref, self) {
+  if (!ref) return null;
+  try {
+    const h = new URL(ref).hostname.replace(/^www\./, '');
+    return h === new URL(self).hostname.replace(/^www\./, '') ? 'self' : h.slice(0, 80);
+  } catch { return null; }
+}
+
+function classify(host, utm) {
+  if (utm) {
+    const u = utm.toLowerCase();
+    if (u.includes('insta')) return 'instagram';
+    if (u.includes('kakao')) return 'kakao';
+    if (u.includes('blog')) return 'naver_blog';
+    if (u.includes('place')) return 'naver_place';
+    return 'campaign';
+  }
+  if (!host) return 'direct';
+  const rules = [
+    [/^(m\.)?search\.naver\.com$/, 'naver_search'],
+    [/(^|\.)blog\.naver\.com$/, 'naver_blog'],
+    [/(map|place|pcmap\.place|m\.place)\.naver\.com$|naver\.me$/, 'naver_place'],
+    [/(^|\.)cafe\.naver\.com$/, 'naver_cafe'],
+    [/naver\.com$/, 'naver_etc'],
+    [/instagram\.com$/, 'instagram'],
+    [/kakao\.com$|kakaocdn|daum\.net$/, 'kakao_daum'],
+    [/(^|\.)google\./, 'google'],
+    [/bing\.com$/, 'bing'],
+    [/chatgpt\.com$|openai\.com$|perplexity\.ai$|gemini\.google|copilot\.microsoft|claude\.ai$/, 'ai'],
+    [/youtube\.com$|youtu\.be$/, 'youtube'],
+    [/facebook\.com$|threads\.net$/, 'sns_etc'],
+  ];
+  for (const [re, s] of rules) if (re.test(host)) return s;
+  return 'other';
+}
+
+// ---------- 통계 ----------
+async function stats(url, env) {
+  const days = [1, 7, 30, 90].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 7;
+  const now = Date.now();
+  const end = kstDay(now), start = kstDay(now - (days - 1) * 864e5);
+  const pEnd = kstDay(now - days * 864e5), pStart = kstDay(now - (2 * days - 1) * 864e5);
+  const envName = url.searchParams.get('env') === 'test' ? 'test' : 'prod';
+  const db = env.DB;
+  const q = (sql, ...b) => db.prepare(sql).bind(envName, ...b);
+
+  const summary = `SELECT COUNT(DISTINCT CASE WHEN type='pv' THEN vid END) AS visitors,
+      COUNT(DISTINCT CASE WHEN type='pv' THEN sid END) AS visits,
+      SUM(CASE WHEN type='pv' THEN 1 ELSE 0 END) AS pageviews,
+      SUM(CASE WHEN type='leave' THEN value ELSE 0 END) AS engaged,
+      COUNT(DISTINCT CASE WHEN type='sec' AND name='pricing' THEN sid END) AS pricing,
+      COUNT(DISTINCT CASE WHEN type='click' AND name IN ('tel','kakao','quote_kakao') THEN sid END) AS contacts
+    FROM events WHERE env = ? AND day BETWEEN ? AND ?`;
+
+  const [cur, prev, daily, funnel, sources, clicks, devices, regions, pages] = await db.batch([
+    q(summary, start, end),
+    q(summary, pStart, pEnd),
+    q(`SELECT day, COUNT(DISTINCT vid) AS visitors, COUNT(DISTINCT sid) AS visits FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY day ORDER BY day`, start, end),
+    q(`SELECT name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='sec' AND day BETWEEN ? AND ? GROUP BY name`, start, end),
+    q(`SELECT source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source ORDER BY n DESC LIMIT 12`, start, end),
+    q(`SELECT name, COUNT(*) AS n, COUNT(DISTINCT sid) AS visits FROM events WHERE env = ? AND type='click' AND day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC`, start, end),
+    q(`SELECT device AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY device ORDER BY n DESC`, start, end),
+    q(`SELECT COALESCE(region,'') AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY region ORDER BY n DESC LIMIT 8`, start, end),
+    q(`SELECT path AS name, COUNT(*) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY path ORDER BY n DESC LIMIT 6`, start, end),
+  ]);
+
+  return json({
+    env: envName, range: { days, start, end, prevStart: pStart, prevEnd: pEnd },
+    current: cur.results[0], previous: prev.results[0],
+    daily: daily.results, funnel: funnel.results, sources: sources.results,
+    clicks: clicks.results, devices: devices.results, regions: regions.results, pages: pages.results,
+  }, 200, { 'cache-control': 'no-store' });
+}
+
+// ---------- 운영자 IP 제외 ----------
+// GET: 지금 접속한 IP와 제외 목록 · POST {action:'add', label} 지금 IP 추가 · POST {action:'remove', key}
+async function ips(request, env) {
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const key = ip ? ipKey(ip) : '';
+  if (request.method === 'POST') {
+    if (!(request.headers.get('content-type') || '').includes('application/json')) return json({ error: 'bad request' }, 400);
+    let body; try { body = await request.json(); } catch { return json({ error: 'bad request' }, 400); }
+    if (body.action === 'add' && key) {
+      await env.DB.prepare('INSERT OR REPLACE INTO excluded_ips (key, label, created) VALUES (?,?,?)').bind(key, clean(body.label, 30), Date.now()).run();
+    } else if (body.action === 'remove' && typeof body.key === 'string') {
+      await env.DB.prepare('DELETE FROM excluded_ips WHERE key = ?').bind(body.key.slice(0, 64)).run();
+    } else return json({ error: 'bad request' }, 400);
+  }
+  const { results } = await env.DB.prepare('SELECT key, label, created FROM excluded_ips ORDER BY created DESC').all();
+  return json({ current: key, excluded: results.some(r => r.key === key), list: results }, 200, { 'cache-control': 'no-store' });
+}
+// IPv4는 그대로, IPv6는 앞 64비트(가정·휴대폰 회선 하나)로 묶는다.
+function ipKey(ip) {
+  if (!ip.includes(':')) return ip;
+  const [h, t] = ip.split('::');
+  const a = h ? h.split(':') : [], b = t ? t.split(':') : [];
+  const full = t === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
+  return full.slice(0, 4).map(x => parseInt(x || '0', 16).toString(16)).join(':') + '::/64';
+}
+
+// ---------- 관리자 로그인 ----------
+// 비밀번호(ADMIN_PASSWORD 비밀값)가 맞으면 30일짜리 서명 쿠키를 준다. 방문자에게는 쿠키를 쓰지 않는다.
+async function hmac(env, text) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('ba|' + (env.ADMIN_PASSWORD || '') + '|' + (env.ANALYTICS_SALT || '')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function same(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function authorized(request, env) {
+  const host = new URL(request.url).hostname;
+  if (env.DEV_NO_AUTH === '1' && (host === 'localhost' || host === '127.0.0.1')) return true;
+  if (!env.ADMIN_PASSWORD) return false;
+  const m = (request.headers.get('cookie') || '').match(/(?:^|;\s*)ba_s=(\d+)\.([a-f0-9]{64})/);
+  if (!m || Number(m[1]) < Date.now()) return false;
+  return same(m[2], await hmac(env, m[1]));
+}
+async function login(request, env) {
+  const form = await request.formData();
+  const pw = String(form.get('pw') || '');
+  await new Promise(r => setTimeout(r, 400)); // 무차별 대입 지연
+  if (!env.ADMIN_PASSWORD || !same(await hmac(env, 'pw:' + pw), await hmac(env, 'pw:' + env.ADMIN_PASSWORD))) {
+    return new Response(null, { status: 303, headers: { location: '/?e' } });
+  }
+  const exp = String(Date.now() + SESSION_DAYS * 864e5);
+  const cookie = `ba_s=${exp}.${await hmac(env, exp)}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Strict`;
+  return new Response(null, { status: 303, headers: { location: '/', 'set-cookie': cookie } });
+}
+function loginPage(err) {
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>로그인 | 바른 축의대 방문 분석</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F3EC;font-family:-apple-system,'Apple SD Gothic Neo',sans-serif;color:#2B2B2B}
+form{background:#FFFDF9;border:1px solid #EEE7DB;border-radius:12px;padding:28px;width:min(340px,88vw)}h1{font-size:17px;color:#1F3D33;margin:0 0 18px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #D9CFBF;border-radius:8px;background:#fff}
+button{margin-top:12px;width:100%;font:inherit;font-weight:700;padding:12px;border:0;border-radius:8px;background:#1F3D33;color:#F7F3EC;cursor:pointer}
+p{color:#B4532A;font-size:13px;margin:10px 0 0}</style></head><body>
+<form method="post" action="/login"><h1>바른 축의대 · 방문 분석</h1><input type="password" name="pw" placeholder="관리자 비밀번호" autocomplete="current-password" required autofocus><button>들어가기</button>${err ? '<p>비밀번호가 맞지 않습니다.</p>' : ''}</form></body></html>`;
+  return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+}
+
+// ---------- 도구 ----------
+function clean(v, max) {
+  if (typeof v !== 'string') return null;
+  const s = v.replace(/[\u0000-\u001f]/g, '').trim();
+  return s ? s.slice(0, max) : null;
+}
+function list_(v) { return String(v || '').split(',').map(s => s.trim()).filter(Boolean); }
+function kstDay(ms) { return new Date(ms + 9 * 3600e3).toISOString().slice(0, 10); }
+async function sha256(s) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } });
+}

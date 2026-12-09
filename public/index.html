@@ -223,7 +223,7 @@
     "url": "https://pf.kakao.com/_pUHxeX/chat",
     "availableLanguage": "ko"
    },
-   "telephone": "+82-507-1391-5739"
+   "telephone": "+82-507-1400-0016"
   },
   {
    "@type": "Service",
@@ -351,6 +351,7 @@
      "name": "단일",
      "price": "310000",
      "priceCurrency": "KRW",
+     "priceValidUntil": "2027-02-28",
      "description": "2인 · 한 측 운영, 봉투 200건까지 (오픈가, 정가 36만 원)",
      "url": "https://bareunreception.com/#pricing",
      "availability": "https://schema.org/InStock",
@@ -370,6 +371,7 @@
      "name": "양가",
      "price": "600000",
      "priceCurrency": "KRW",
+     "priceValidUntil": "2027-02-28",
      "description": "4인 · 양측 운영, 한 측 봉투 200건까지 (오픈가, 정가 68만 원)",
      "url": "https://bareunreception.com/#pricing",
      "availability": "https://schema.org/InStock",
@@ -389,6 +391,7 @@
      "name": "라이트",
      "price": "180000",
      "priceCurrency": "KRW",
+     "priceValidUntil": "2027-02-28",
      "description": "1인 · 소규모 예식, 한 측 봉투 100건까지, 밀봉형 정산 (오픈가, 정가 20만 원)",
      "url": "https://bareunreception.com/#pricing",
      "availability": "https://schema.org/InStock",
@@ -558,6 +561,9 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    /* iOS 사파리에서 흐르는 후기 카드가 화면 옆으로 새어 나가 가로 스크롤이 생기지 않도록 */
+    html { overflow-x: hidden; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
     body {
       font-family: var(--sans); color: var(--charcoal); background: var(--ivory);
       line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased;
@@ -597,8 +603,8 @@
 
     /* ===== 헤더 =====
        맨 위: 히어로와 같은 아이보리, 금색 실선 / 스크롤: 반투명 아이보리 + 블러, 높이 살짝 줄고 그림자 */
-    .header { position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 100; background: var(--ivory); border-bottom: 1px solid var(--line); transition: height .35s ease, background-color .35s ease, box-shadow .35s ease, border-color .35s ease; }
-    .header.scrolled { height: 60px; background: rgba(247,243,236,.82); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom-color: rgba(217,188,140,.28); box-shadow: 0 6px 24px -12px rgba(23,46,38,.28); }
+    .header { position: fixed; inset: 0 0 auto 0; height: var(--header-h); z-index: 100; background: var(--ivory); border-bottom: 1px solid var(--line); transition: height .25s ease, background-color .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .header.scrolled { height: 60px; background: rgba(247,243,236,.97); border-bottom-color: rgba(217,188,140,.28); box-shadow: 0 6px 24px -12px rgba(23,46,38,.28); }
     .header .container { max-width: none; height: 100%; padding: 0 clamp(20px, 3vw, 40px); display: flex; align-items: center; justify-content: flex-start; }
     .brand { flex: none; font-family: var(--serif); font-weight: 800; font-size: 21px; letter-spacing: .03em; color: var(--green); line-height: 1; transition: font-size .35s ease; }
     .header.scrolled .brand { font-size: 19px; }
@@ -633,37 +639,71 @@
     @media (prefers-reduced-motion: reduce) { .header, .brand { transition: none; } }
 
     /* ===== 히어로 ===== */
-    .hero { --mx: 50%; --my: 42%; position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; text-align: center; padding: calc(var(--header-h) + 40px) 0 96px; background: var(--ivory); border-bottom: 1px solid var(--line); }
-    .hero::before { content: ''; position: absolute; inset: -20%; background: radial-gradient(circle at var(--mx) var(--my), rgba(217,188,140,.26), transparent 38%); animation: breathe 7s ease-in-out infinite; pointer-events: none; }
-    @keyframes breathe { 50% { opacity: .55; } }
+    .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; text-align: center; padding: calc(var(--header-h) + 40px) 0 96px; background: var(--green-deep); }
+    .hero { contain: paint; }
     .hero .container { position: relative; width: 100%; }
-    .h-arch { --aw: min(340px, 78vw); position: relative; width: var(--aw); height: calc(var(--aw) * 46 / 34); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--aw) * .24) calc(var(--aw) * .07) calc(var(--aw) * .06); }
+    .h-arch { --aw: min(360px, 80vw); position: relative; width: var(--aw); height: calc(var(--aw) * 44 / 34); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--aw) * .2) calc(var(--aw) * .07) calc(var(--aw) * .06); }
     .h-arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .h-arch path { fill: none; stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(.65,0,.35,1) forwards; }
-    .h-arch path.inner { opacity: .45; animation-delay: .35s; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .h-arch path { fill: none; stroke: var(--champagne); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(.65,0,.35,1) forwards; }
+    .h-arch path { opacity: .6; }
+    .h-arch path.inner { opacity: .25; animation-delay: .35s; }
+    /* 문 실루엣과 새어 나오는 빛: 로고(ㅂㄹ로 만든 예식장 문)처럼 아치가 다 그려지면 가운데 틈과 바닥으로 빛이 번진다 */
+    .h-arch > h1, .h-arch > .tagline, .h-arch > .sub { position: relative; z-index: 1; text-shadow: 0 0 10px #172A23, 0 0 22px #172A23; }
+    .h-arch path.fill { fill: rgba(247,243,236,.035); stroke: none; stroke-dasharray: none; opacity: 0; animation: fadeIn 1.2s 1.6s ease forwards; }
+    .door-light { position: absolute; inset: 0; pointer-events: none; }
+    .door-seam-wrap { position: absolute; left: 0; right: 0; top: calc(100% * 11 / 460); bottom: 10%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.12) 28%, rgba(0,0,0,.12) 80%, #000 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.12) 28%, rgba(0,0,0,.12) 80%, #000 100%); }
+    .door-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #FFE7BE; box-shadow: 0 0 4px 1px rgba(255,226,175,.9), 0 0 18px 5px rgba(217,188,140,.35); will-change: transform; transform: scaleY(0); transform-origin: 50% 0; animation: seamOpen 1.3s 2.1s cubic-bezier(.55,0,.45,1) forwards; }
+    .door-floor { position: absolute; left: 50%; bottom: 0; width: 72%; height: 10%; margin-left: -36%; background: linear-gradient(to bottom, rgba(255,228,182,.6), rgba(217,188,140,.22) 45%, rgba(217,188,140,.04) 85%, rgba(217,188,140,0)); clip-path: polygon(50% 0, 50% 0, 50% 0); animation: floorDraw .75s 3.35s cubic-bezier(.3,.6,.3,1) forwards; }
+    @keyframes floorDraw { to { clip-path: polygon(50% 0, 100% 100%, 0 100%); } }
+    .hero-actions, .hero-points { position: relative; z-index: 1; }
+        .h-arch .door-lines path { fill: none; stroke: url(#doorFade); stroke-width: 1.5; opacity: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .75s 3.35s cubic-bezier(.3,.6,.3,1) forwards; }
+    .h-arch .door-lines path.glow { stroke-width: 6; opacity: .28; }
+    @keyframes seamOpen { to { transform: scaleY(1); } }
+    @keyframes floorOpen { to { transform: none; opacity: 1; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes glowPulse { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+    @keyframes draw { 99.9% { stroke-dasharray: 1; stroke-dashoffset: 0; } 100% { stroke-dasharray: none; stroke-dashoffset: 0; } }
     .hero h1 { opacity: 0; filter: blur(8px); transform: translateY(10px); animation: rise 1.2s .9s cubic-bezier(.2,.7,.2,1) forwards; }
-    .hero-logo { width: calc(var(--aw) * .46); margin: 0 auto; }
-    .hero .tagline { margin-top: 28px; font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); color: var(--green); font-weight: 700; }
+    .hero h1 { display: flex; flex-direction: column; align-items: center; }
+    .hero-sym { width: calc(var(--aw) * .2); height: auto; }
+    .hero-name { margin-top: calc(var(--aw) * .06); font-family: var(--serif); font-weight: 800; font-size: clamp(30px, calc(var(--aw) * .11), 40px); letter-spacing: .08em; padding-left: .08em; color: var(--ivory); line-height: 1.2; }
+    .hero-en { margin-top: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: .4em; padding-left: .4em; color: var(--champagne); }
+    .hero .tagline { margin-top: 26px; font-size: clamp(16px, 1.6vw, 17px); color: rgba(247,243,236,.88); font-weight: 500; }
     .hero .tagline .w { display: inline-block; white-space: nowrap; }
     .hero .tagline .ch { display: inline-block; opacity: 0; transform: translateY(6px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(1.7s + var(--i) * 45ms); white-space: pre; }
-    .hero .sub { margin-top: 8px; font-family: var(--serif); font-size: 15px; font-weight: 700; color: #B39463; letter-spacing: .06em; opacity: 0; animation: rise .8s 2.5s forwards; }
+    .hero .sub { margin-top: 6px; font-size: clamp(16px, 1.6vw, 17px); font-weight: 600; color: var(--champagne); opacity: 0; animation: rise .8s 2.5s forwards; }
     .hero-actions { margin-top: 44px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: rise .8s 2.7s forwards; }
+    .hero-actions .btn-green { background: var(--champagne); border-color: var(--champagne); color: var(--green-deep); }
+    .hero-actions .btn-green:hover { background: #E4CBA2; }
+    .hero-actions .btn-line { color: var(--ivory); border-color: rgba(217,188,140,.6); }
+    .hero-actions .btn-line:hover { background: rgba(217,188,140,.12); }
+    .hero-points { list-style: none; margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13.5px; color: rgba(247,243,236,.66); opacity: 0; animation: rise .8s 2.9s forwards; }
+    .hero-points li { position: relative; padding-left: 13px; }
+    .hero-points li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; background: var(--champagne); transform: rotate(45deg); }
     @keyframes rise { to { opacity: 1; filter: none; transform: none; } }
     .scroll-cue { position: absolute; left: 50%; bottom: 28px; width: 1px; height: 46px; background: var(--line); overflow: hidden; opacity: 0; animation: rise .8s 3s forwards; }
     .scroll-cue::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--gold); animation: cue 2.2s 3.2s ease-in-out infinite; }
     @keyframes cue { to { top: 100%; } }
     @media (max-width: 600px) {
-      .hero { min-height: 92vh; padding-bottom: 84px; }
-      .hero .tagline { margin-top: 20px; font-size: 17px; }
-      .hero .sub { font-size: 12.5px; letter-spacing: .04em; }
+      .hero { min-height: 92vh; padding-bottom: 116px; }
+      .scroll-cue { bottom: 22px; height: 38px; }
+      .hero .tagline, .hero .sub { font-size: 15.5px; }
+      .hero .tagline { margin-top: 22px; }
+      .hero-points { gap: 6px 12px; font-size: 12.5px; }
+      .hero-points li { padding-left: 11px; }
+      .hero-points li::before { width: 4px; height: 4px; }
       .hero-actions { margin-top: 34px; }
       .hero-actions .btn { flex: 1; padding: 15px 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero::before, .scroll-cue::after { animation: none; }
-      .h-arch path, .hero h1, .hero .tagline .ch, .hero .sub, .hero-actions, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
-      .h-arch path.inner { opacity: .45; }
+      .scroll-cue::after { animation: none; }
+      .h-arch path, .hero h1, .hero .tagline .ch, .hero .sub, .hero-actions, .hero-points, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
+      .h-arch path { stroke-dasharray: none; }
+      .h-arch path.fill, .door-floor { animation: none; opacity: 1; transform: none; }
+      .door-seam { animation: none; transform: none; }
+      .h-arch .door-lines path { animation: none; stroke-dasharray: none; }
+      .door-floor { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+      .h-arch path.inner { opacity: .25; }
     }
 
     /* ===== 브랜드 ===== */
@@ -687,25 +727,25 @@
     .solution .section-title { color: var(--ivory); }
     .solution .section-desc { color: rgba(247,243,236,.7); }
     .solution .section-desc b { color: var(--champagne); font-weight: 600; }
-    .sol-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1080px; margin: 0 auto; }
+    .sol-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1000px; margin: 0 auto; }
     .sol-item { border: 1px solid var(--line-light); background: rgba(247,243,236,.03); padding: 32px 26px 30px; }
-    .sol-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .sol-head { display: flex; align-items: baseline; gap: 0 10px; flex-wrap: wrap; }
     .sol-head .n { font-family: var(--serif); font-size: 14px; color: var(--champagne); opacity: .7; letter-spacing: .1em; }
     .sol-head h3 { font-family: var(--serif); font-size: 22px; color: var(--champagne); }
-    .sol-head .en { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(217,188,140,.7); }
+    .sol-head .en { flex-basis: 100%; margin-top: 2px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: rgba(217,188,140,.7); }
     .sol-item ul { list-style: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line-light); }
     .sol-item li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.6; color: rgba(247,243,236,.82); }
     .sol-item li + li { margin-top: 6px; }
     .sol-item li::before { content: ''; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; background: var(--champagne); transform: rotate(45deg); }
-    @media (max-width: 1000px) { .sol-list { grid-template-columns: repeat(2, 1fr); max-width: 720px; } }
+    @media (max-width: 1000px) { .sol-list { max-width: 820px; } .sol-item { padding: 28px 20px 26px; } }
     @media (max-width: 600px) {
-      .sol-list { gap: 8px; }
-      .sol-item { padding: 20px 14px 18px; }
+      .sol-list { grid-template-columns: 1fr; gap: 10px; }
+      .sol-item { padding: 22px 20px 20px; }
       .sol-head { gap: 6px; }
       .sol-head h3 { font-size: 18px; }
-      .sol-head .en { display: none; }
+      .sol-head .en { margin-top: 2px; font-size: 9.5px; letter-spacing: .16em; }
       .sol-item ul { margin-top: 10px; }
-      .sol-item li { font-size: 12.5px; padding-left: 11px; }
+      .sol-item li { font-size: 14px; padding-left: 12px; }
       .sol-item li::before { width: 4px; height: 4px; }
       .story-body p { font-size: 15.5px; }
     }
@@ -1072,32 +1112,22 @@
     }
 
     /* ===== 서비스 구성 (통일 카드) ===== */
-    .svc-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; max-width: 1080px; margin: 0 auto; }
-    .svc-card { grid-column: span 2; background: var(--paper); padding: 34px 32px 30px; border-top: 2px solid var(--gold); }
-    .svc-card.wide { grid-column: span 3; }
-    .svc-card.wide:last-child { grid-column: 1 / -1; }
+    .svc-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1120px; margin: 0 auto; }
+    .svc-card { background: var(--paper); padding: 30px 24px 26px; border-top: 2px solid var(--gold); }
     .svc-card .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 6px; border-bottom: 1px solid var(--ivory-dark); }
     .svc-card .num { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--gold); opacity: .55; }
     .svc-card h3 { font-family: var(--serif); font-size: 22px; color: var(--green); margin-bottom: 4px; }
-    .svc-card .en { font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+    .svc-card .en { font-size: 10.5px; letter-spacing: .16em; color: var(--gold); }
     .svc-card .rows { list-style: none; }
     .svc-card .rows li, .svc-card .rows > div { display: flex; flex-direction: column; gap: 2px; padding: 13px 0; border-bottom: 1px solid var(--ivory-dark); }
     .svc-card .rows li:last-child, .svc-card .rows > div:last-child { border-bottom: 0; }
     .svc-card .rows b, .svc-card .rows dt { position: relative; padding-left: 15px; font-weight: 500; font-size: 15.5px; color: var(--green); }
     .svc-card .rows b::before, .svc-card .rows dt::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
     .svc-card .rows span, .svc-card .rows dd { padding-left: 15px; font-size: 14px; color: var(--muted); }
-    .svc-card.wide .rows li, .svc-card.wide .rows > div { flex-direction: row; align-items: baseline; gap: 16px; }
-    .svc-card.wide .rows b, .svc-card.wide .rows dt { flex: none; width: 150px; }
-    .svc-card.wide .rows span, .svc-card.wide .rows dd { padding-left: 0; }
     .svc-card .tag { font-style: normal; margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--green-deep); background: var(--champagne); padding: 1px 7px; vertical-align: 2px; }
     .svc-card .card-note { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--ivory-dark); font-size: 13px; color: var(--muted); line-height: 1.65; }
     @media (max-width: 1000px) {
       .svc-cards { grid-template-columns: 1fr 1fr; max-width: 720px; }
-      .svc-card, .svc-card.wide { grid-column: auto; }
-      .svc-card:last-child { grid-column: 1 / -1; }
-    .svc-card.wide .rows li, .svc-card.wide .rows > div { flex-direction: column; gap: 2px; }
-    .svc-card.wide .rows b, .svc-card.wide .rows dt { width: auto; }
-    .svc-card.wide .rows span, .svc-card.wide .rows dd { padding-left: 15px; }
     }
 
     /* ===== 모바일: 카드 가로 넘기기 ===== */
@@ -1106,7 +1136,7 @@
       .snap-m { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 16px 20px 6px; scrollbar-width: none; max-width: none; -webkit-overflow-scrolling: touch; }
       .snap-m::-webkit-scrollbar { display: none; }
       .snap-m > * { flex: 0 0 86%; scroll-snap-align: center; grid-column: auto !important; }
-      .svc-cards.snap-m, .phases.snap-m { align-items: flex-start; }
+      .snap-m { align-items: stretch; } /* 옆 카드와 높이를 가장 긴 카드에 맞춤 */
       .snap-dots { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
       .snap-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ivory-dark); transition: .25s; }
       .snap-dots i.on { width: 18px; border-radius: 3px; background: var(--gold); }
@@ -1154,6 +1184,14 @@
     .area-table td { font-size: 14.5px; }
     @media (min-width: 641px) { .area-table td:nth-child(2) { white-space: nowrap; } }
     .area-table + .note { max-width: 900px; margin: 12px auto 0; text-align: left; }
+    /* 예상 견적 탭 안: 위 견적 카드와 같은 폭·같은 카드 톤으로 맞춤 */
+    #quote .area-table { max-width: 760px; margin: 24px auto 0; background: var(--paper); border: 1px solid var(--line); padding: 26px 32px 18px; box-shadow: 0 24px 48px -32px rgba(31,61,51,.35); }
+    #quote .area-table caption { font-size: 17px; padding-bottom: 14px; }
+    #quote .area-table table { background: transparent; }
+    #quote .area-table thead th { background: transparent; color: var(--gold); font-size: 12.5px; letter-spacing: .08em; border-bottom: 1px solid var(--line); padding-top: 8px; padding-bottom: 10px; }
+    #quote .area-table tbody tr:last-child th, #quote .area-table tbody tr:last-child td { border-bottom: 0; }
+    #quote .area-table + .note { max-width: 760px; margin-top: 12px; font-size: 13px; }
+    @media (max-width: 600px) { #quote .area-table { padding: 20px 16px 12px; } }
     .faq-list .answer p + .table-wrap { margin-top: 14px; }
     .faq-table table { font-size: 14px; }
     .faq-table caption { font-size: 15px; }
@@ -1171,10 +1209,13 @@
     @media (prefers-reduced-motion: reduce) { .tab-panel { animation: none; } }
 
     /* ===== 고객 후기 (무한 흐름) ===== */
-    .reviews { background: var(--paper); overflow: hidden; }
+    .reviews { background: var(--paper); overflow: hidden; contain: paint; }
     .reviews .section-head { margin-bottom: 44px; }
     .marquees { display: grid; gap: 16px; }
-    .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .marquee { overflow: hidden; position: relative; contain: paint; }
+    .marquee::before, .marquee::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6%; z-index: 1; pointer-events: none; }
+    .marquee::before { left: 0; background: linear-gradient(90deg, var(--paper), rgba(255,253,249,0)); }
+    .marquee::after { right: 0; background: linear-gradient(270deg, var(--paper), rgba(255,253,249,0)); }
     .mq-track { display: flex; gap: 16px; width: max-content; list-style: none; will-change: transform; }
     .rv-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 320px; height: 100%; padding: 24px 24px 20px; background: var(--ivory); border: 1px solid var(--ivory-dark); border-top: 2px solid var(--gold); transition: background .25s; }
     .rv-card:hover { background: #fff; }
@@ -1191,6 +1232,9 @@
     }
 
     /* ===== 전화 ===== */
+    .tel-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 20px auto 0; }
+    .tel-lines .tel-line { margin-top: 0; justify-content: center; }
+    @media (max-width: 600px) { .tel-lines { gap: 8px; } .tel-lines .tel-line { flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; } .tel-lines .tel-line b { font-size: 17px; } }
     .tel-line { display: inline-flex; align-items: baseline; gap: 12px; margin-top: 20px; padding: 12px 22px; border: 1px solid var(--line); background: var(--paper); color: var(--green); transition: border-color .25s; }
     .tel-line:hover { border-color: var(--gold); }
     .tel-line span { font-size: 12.5px; letter-spacing: .12em; color: var(--gold); }
@@ -1218,7 +1262,7 @@
         <a href="#pricing">상품 가격</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
-      <a href="#contact" class="nav-cta">예약 문의</a>
+      <a href="#quote" class="nav-cta">예상 견적</a>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -1229,10 +1273,12 @@
     <div class="container">
       <div class="h-arch">
         <svg viewBox="0 0 340 460" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength="1" d="M1 459 V170 A169 169 0 0 1 339 170 V459 H1"/>
-          <path class="inner" pathLength="1" d="M11 449 V170 A159 159 0 0 1 329 170 V449 H11"/>
+          <path pathLength="1" d="M1 459 V170 A169 169 0 0 1 339 170 V459"/>
+          <path class="fill" d="M11 459 V170 A159 159 0 0 1 329 170 V459 Z"/>
+          <path class="inner" pathLength="1" d="M11 459 V170 A159 159 0 0 1 329 170 V459"/>
         </svg>
-        <h1><img class="hero-logo" src="img/barun-vertical-champagne.svg" alt="바른 축의대 — 결혼식 축의대 대행"></h1>
+        <div class="door-light" aria-hidden="true"><div class="door-seam-wrap"><span class="door-seam"></span></div><span class="door-floor"></span><svg class="door-lines" viewBox="0 0 340 460" preserveAspectRatio="none"><defs><linearGradient id="doorFade" gradientUnits="userSpaceOnUse" x1="0" y1="414" x2="0" y2="459"><stop offset="0" stop-color="#FFE7BE"/><stop offset=".55" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></linearGradient></defs><path class="glow" pathLength="1" d="M170 414 L47.6 459"/><path class="glow" pathLength="1" d="M170 414 L292.4 459"/><path pathLength="1" d="M170 414 L47.6 459"/><path pathLength="1" d="M170 414 L292.4 459"/></svg></div>
+        <h1><img class="hero-sym" src="img/barun-symbol-champagne.svg" alt="" width="188" height="220"><span class="hero-name">바른 축의대</span><span class="hero-en">WEDDING RECEPTION</span></h1>
         <p class="tagline">바른 마음으로, 정확하게.</p>
         <p class="sub">부산·광주 결혼식 축의대 대행</p>
       </div>
@@ -1240,6 +1286,11 @@
         <a href="#quote" class="btn btn-green">예상 견적 보기</a>
         <a href="#pricing" class="btn btn-line">상품·가격 보기</a>
       </div>
+      <ul class="hero-points" aria-label="바른 축의대의 약속">
+        <li>자체 개발 ERP 운영</li>
+        <li>정산 실시간 생중계</li>
+        <li>과실 시 전액 배상</li>
+      </ul>
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
@@ -1253,13 +1304,13 @@
         </div>
         <div class="story-body">
           <p class="eyebrow">About Bareun</p>
-          <h2 class="story-lead" id="story-title">바름은,<br>축의대 대행 현장에서<br>시작했습니다.</h2>
-          <p>저희는 그곳에서 직접 일하며<br>안타까운 순간들을 지켜봤습니다.</p>
+          <h2 class="story-lead" id="story-title">바른은,<br>축의대 대행 현장에서<br>시작했습니다.</h2>
+          <p>그곳에서 직접 일하며<br>안타까운 순간들을 지켜봤습니다.</p>
           <p>오지 못한 담당자를 대신해 급히 선 가족.<br>명단에 없는 이름, 봉투에 없는 금액.<br>따져 볼 기록 하나 없던 장부.</p>
           <p>누구의 잘못이라기보다, 구조의 한계였습니다.</p>
           <p>저희도 신랑·신부였기에, 더 마음이 쓰였습니다.<br>봉투 하나에 담긴 축하의 무게를 잘 아니까요.<br>그 마음이 온전히 닿기를 바랐습니다.</p>
-          <p>그래서 개발자 부부와 현장 전문 인력이 함께<br><b>사람이 아닌 구조로, 바르게</b> 다시 만들었습니다.<br>비지 않는 자리, 어긋나지 않는 장부,<br>언제든 확인할 수 있는 기록.</p>
-          <p>축하하러 온 마음이 두 분께 바르게 닿도록,<br>저희가 곁에서 함께하겠습니다.</p>
+          <p>그래서 현장 전문 인력과 개발자 부부가 함께<br><b>사람이 아닌 구조로, 바르게</b> 다시 만들었습니다.<br>비지 않는 자리, 어긋나지 않는 장부,<br>언제든 확인할 수 있는 기록.</p>
+          <p>축하하러 온 마음이 두 분께 바르게 닿도록,<br>바른이 곁에서 함께하겠습니다.</p>
         </div>
       </div>
     </div>
@@ -1271,23 +1322,19 @@
       <div class="section-head">
         <p class="eyebrow">Our Solution</p>
         <h2 class="section-title" id="solution-title">바른 시스템</h2>
-        <p class="section-desc">그래서, 모든 예식을 하나의 시스템으로 운영합니다.<br>누가 맡아도 같은 기준으로, <b>빠르고 정확하게.</b></p>
+        <p class="section-desc">그래서, 모든 예식을 하나의 구조와 시스템으로 운영합니다.<br>누가 맡아도 <b>같은 기준, 바른 결과.</b></p>
       </div>
       <div class="sol-list">
         <article class="sol-item">
-          <div class="sol-head"><span class="n">01</span><h3>빠르게</h3><span class="en">Speed</span></div>
-          <ul><li>묻기 전에 먼저 오는 안내</li><li>인수 즉시 카톡으로 결과</li><li>예식 당일 정산 리포트</li></ul>
+          <div class="sol-head"><span class="n">01</span><h3>정확하게</h3><span class="en">Accuracy</span></div>
+          <ul><li>자체 개발 ERP로 빠르고 정확한 준비·대응</li><li>봉투마다 고유번호</li><li>예식 당일 정산 리포트</li></ul>
         </article>
         <article class="sol-item">
-          <div class="sol-head"><span class="n">02</span><h3>정확하게</h3><span class="en">Accuracy</span></div>
-          <ul><li>봉투마다 고유번호</li><li>인터넷이 끊겨도 기록 보존</li></ul>
+          <div class="sol-head"><span class="n">02</span><h3>투명하게</h3><span class="en">Transparency</span></div>
+          <ul><li>정산 과정 유튜브 라이브</li><li>모든 문서 전자화 전달</li></ul>
         </article>
         <article class="sol-item">
-          <div class="sol-head"><span class="n">03</span><h3>투명하게</h3><span class="en">Transparency</span></div>
-          <ul><li>유튜브 라이브로 정산 생중계</li><li>전자 인수확인서</li><li>본인·부모님 측 손님 분류</li></ul>
-        </article>
-        <article class="sol-item">
-          <div class="sol-head"><span class="n">04</span><h3>책임 있게</h3><span class="en">Responsibility</span></div>
+          <div class="sol-head"><span class="n">03</span><h3>책임 있게</h3><span class="en">Responsibility</span></div>
           <ul><li>예식 80분 전 현장 도착</li><li>결원 대비 예비 인력</li><li>과실 시 전액 배상</li></ul>
         </article>
       </div>
@@ -1311,16 +1358,16 @@
         </article>
         <article class="svc-card">
           <div class="head"><div><h3>기록 · 정산</h3><p class="en">RECORD &amp; SETTLEMENT</p></div><span class="num">02</span></div>
-          <ul class="rows"><li><b>봉투 고유번호</b></li><li><b>전자장부</b></li><li><b>정산 확인서</b></li><li><b>인수확인서</b></li><li><b>축의금 보관</b></li></ul>
+          <ul class="rows"><li><b>봉투 고유번호</b></li><li><b>전자장부</b></li><li><b>정산 확인서</b><span>자동 정산 처리</span></li><li><b>인수확인서</b><span>한 번 더 확인 후 송부</span></li><li><b>축의금 보관</b></li></ul>
         </article>
         <article class="svc-card">
           <div class="head"><div><h3>라이브 · 자료</h3><p class="en">LIVE &amp; REPORT</p></div><span class="num">03</span></div>
-          <ul class="rows"><li><b>유튜브 라이브 녹화</b><span>접수부터 인계까지 실시간 시청</span></li><li><b>화환 촬영</b></li><li><b>정산 리포트</b><span>엑셀·PDF 장부, 손님 분류</span></li><li><b>당일 송부</b><span>예식 일정별 시간 상이</span></li></ul>
+          <ul class="rows"><li><b>유튜브 라이브 녹화</b><span>접수부터 인계까지 실시간 시청</span></li><li><b>화환 촬영</b><span>예식 시작 5분 후</span></li><li><b>정산 리포트</b><span>엑셀·PDF 장부, 손님 분류</span></li><li><b>당일 송부</b><span>예식 일정별 시간 상이</span></li></ul>
         </article>
-        <article class="svc-card wide">
+        <article class="svc-card">
           <div class="head"><div><h3>정산 방식</h3><p class="en">SETTLEMENT TYPE</p></div><span class="num">04</span></div>
           <dl class="rows"><div><dt>밀봉형 <i class="tag">라이트 고정</i></dt><dd>봉투를 그대로 밀봉해 전달</dd></div><div><dt>권종별 계수형</dt><dd>현금 분리 후 권종별 계수</dd></div></dl>
-          <p class="card-note">단일·양가는 두 방식 중 선택, 라이트는 밀봉형으로 고정됩니다.<br>밀봉형은 확인하지 않은 금액을 장부나 정산 확인서에 적지 않습니다.</p>
+          <p class="card-note">단일·양가는 두 방식 중 선택</p>
         </article>
       </div>
     </div>
@@ -1355,8 +1402,9 @@
               <tr><th scope="row">80분 전</th><td>현장 도착·장비 세팅</td></tr>
               <tr><th scope="row">70분 전</th><td>유튜브 라이브 녹화 시작</td></tr>
               <tr><th scope="row">접수 중</th><td>접수·식권 배부·장부 기록</td></tr>
-              <tr><th scope="row">접수 마감</th><td>정산 확인서 작성</td></tr>
-              <tr><th scope="row">최종 인계</th><td>인수자 확인 후 축의금 인계</td></tr>
+              <tr><th scope="row">예식 5분 후</th><td>화환 촬영</td></tr>
+              <tr><th scope="row">접수 마감</th><td>정산 확인서 자동 작성</td></tr>
+              <tr><th scope="row">최종 인계</th><td>인수자 확인 후 축의금 인계·인수확인서 송부</td></tr>
             </tbody>
           </table>
         </div>
@@ -1365,7 +1413,6 @@
           <table aria-labelledby="ph-after">
             <thead class="sr-only"><tr><th scope="col">시점</th><th scope="col">진행 내용</th></tr></thead>
             <tbody>
-              <tr><th scope="row">종료 후</th><td>화환 촬영</td></tr>
               <tr><th scope="row">송부</th><td>정산 리포트·영상 링크 당일 송부</td></tr>
               <tr><th scope="row">발급</th><td>현금영수증 발급</td></tr>
             </tbody>
@@ -1399,7 +1446,7 @@
       <div class="section-head">
         <p class="eyebrow">Pricing</p>
         <h2 class="section-title" id="pricing-title">상품 가격</h2>
-        <p class="section-desc">축의대 업체 가격, 숨김없이 공개합니다.<br>오픈가는 정규 운영 시작일부터 3개월간 적용됩니다.</p>
+        <p class="section-desc">축의대 업체 가격, 숨김없이 공개합니다.<br>오픈가는 <b>2027년 2월 28일</b>까지 적용됩니다.</p>
         <div class="divider"></div>
       </div>
 
@@ -1500,47 +1547,14 @@
         <p class="section-desc">부산·광주 축의대 업체, 바른 축의대<br>카카오톡으로 편하게 상담하세요.</p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="예약 문의, 예상 견적, 자주 묻는 질문">
-        <button type="button" role="tab" id="tab-contact" aria-controls="contact" aria-selected="true">예약 문의</button>
-        <button type="button" role="tab" id="tab-quote" aria-controls="quote" aria-selected="false" tabindex="-1">예상 견적</button>
+      <div class="tabs" role="tablist" aria-label="예상 견적, 예약 문의, 자주 묻는 질문">
+        <button type="button" role="tab" id="tab-quote" aria-controls="quote" aria-selected="true">예상 견적</button>
+        <button type="button" role="tab" id="tab-contact" aria-controls="contact" aria-selected="false" tabindex="-1">예약 문의</button>
         <button type="button" role="tab" id="tab-faq" aria-controls="faq" aria-selected="false" tabindex="-1">자주 묻는 질문</button>
       </div>
 
       <div class="tab-panels">
-        <div class="tab-panel" id="contact" role="tabpanel" aria-labelledby="tab-contact">
-          <h3 class="sr-only">예약 문의</h3>
-          <div class="contact-cards">
-        <a class="contact-card" href="https://pf.kakao.com/_xlKGxeX/chat" target="_blank" rel="noopener">
-          <p class="label">KAKAOTALK</p>
-          <h3>부산경상점</h3>
-          <p>부산·울산·경남 상담</p>
-        </a>
-        <a class="contact-card" href="https://pf.kakao.com/_pUHxeX/chat" target="_blank" rel="noopener">
-          <p class="label">KAKAOTALK</p>
-          <h3>광주전라점</h3>
-          <p>광주·전남·전북 상담</p>
-        </a>
-        <a class="contact-card" href="https://www.instagram.com/bareun_reception" target="_blank" rel="noopener">
-          <p class="label">INSTAGRAM</p>
-          <h3>@bareun_reception</h3>
-          <p>현장 소식과 후기</p>
-        </a>
-      </div>
-          <a class="tel-line" href="tel:050713915739"><span>전화 상담</span><b>0507-1391-5739</b></a>
-          <div class="table-wrap area-table">
-            <table>
-              <caption>서비스 지역 · 출장비</caption>
-              <thead><tr><th scope="col">지점</th><th scope="col">출장비 없음</th><th scope="col">출장비 추가</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">부산경상점</th><td>부산 · 김해 · 양산</td><td>창원(진해·마산) · 울산 · 밀양 · 함안 · 경주 · 거제 · 청도</td></tr>
-                <tr><th scope="row">광주전라점</th><td>광주 · 전주</td><td>완주 · 김제 · 익산 · 화순 · 나주 · 담양 · 군산 · 정읍 · 남원 · 고창 · 영암 · 영광 · 무안(남악) · 목포</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">출장비는 상품·거리에 따라 예식 1건당 3만~15만 원이며, 예상 견적에서 바로 확인할 수 있어요.<br>표에 없는 지역은 현재 서비스하지 않습니다.</p>
-        </div>
-
-        <div class="tab-panel" id="quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+        <div class="tab-panel" id="quote" role="tabpanel" aria-labelledby="tab-quote">
           <h3 class="sr-only">예상 견적</h3>
           <p class="panel-desc">밑줄 친 빈칸을 눌러 문장을 완성해 주세요.</p>
           <div class="qs" id="wiz">
@@ -1570,6 +1584,42 @@
         <p class="qs-privacy">상담을 위해 견적 내용·카카오톡 프로필·알려 주신 성함과 연락처를 처리하며, <b>상담 종료 6개월 후 파기</b>합니다. (근거: 개인정보 보호법 제15조 제1항 제4호) <a href="privacy.html" target="_blank" rel="noopener">처리방침</a></p>
         <button type="button" class="q-again" id="qAgain">다시 쓰기</button>
       </div>
+          <div class="table-wrap area-table">
+            <table>
+              <caption>서비스 지역 · 출장비</caption>
+              <thead><tr><th scope="col">지점</th><th scope="col">출장비 없음</th><th scope="col">출장비 추가</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">부산경상점</th><td>부산 · 김해 · 양산</td><td>창원(진해·마산) · 울산 · 밀양 · 함안 · 경주 · 거제 · 청도</td></tr>
+                <tr><th scope="row">광주전라점</th><td>광주 · 전주</td><td>완주 · 김제 · 익산 · 화순 · 나주 · 담양 · 군산 · 정읍 · 남원 · 고창 · 영암 · 영광 · 무안(남악) · 목포</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">출장비는 상품·거리에 따라 예식 1건당 3만~15만 원이며, 위 예상 견적에 예식장 위치를 넣으면 자동으로 더해져요.<br>표에 없는 지역은 현재 서비스하지 않습니다.</p>
+        </div>
+
+        <div class="tab-panel" id="contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+          <h3 class="sr-only">예약 문의</h3>
+          <div class="contact-cards">
+        <a class="contact-card" href="https://pf.kakao.com/_xlKGxeX/chat" target="_blank" rel="noopener">
+          <p class="label">KAKAOTALK</p>
+          <h3>부산경상점</h3>
+          <p>부산·울산·경남 상담</p>
+        </a>
+        <a class="contact-card" href="https://pf.kakao.com/_pUHxeX/chat" target="_blank" rel="noopener">
+          <p class="label">KAKAOTALK</p>
+          <h3>광주전라점</h3>
+          <p>광주·전남·전북 상담</p>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/bareun_reception" target="_blank" rel="noopener">
+          <p class="label">INSTAGRAM</p>
+          <h3>@bareun_reception</h3>
+          <p>현장 소식과 후기</p>
+        </a>
+      </div>
+          <div class="tel-lines">
+            <a class="tel-line" href="tel:050713915739"><span>부산경상점</span><b>0507-1391-5739</b></a>
+            <a class="tel-line" href="tel:050714000016"><span>광주전라점</span><b>0507-1400-0016</b></a>
+          </div>
         </div>
 
         <div class="tab-panel" id="faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
@@ -1709,7 +1759,7 @@
           <p>상호: 바른축의대(광주전라점)</p>
           <p>사업자등록번호: 517-31-01762</p>
         </div>
-        <p class="f-tel">대표전화 <a href="tel:050713915739">0507-1391-5739</a></p>
+        <p class="f-tel">부산경상점 <a href="tel:050713915739">0507-1391-5739</a> &nbsp;·&nbsp; 광주전라점 <a href="tel:050714000016">0507-1400-0016</a></p>
         <p class="f-copy"><a href="privacy.html" style="color:var(--champagne);font-weight:700;text-decoration:none">개인정보처리방침</a> &nbsp;·&nbsp; © 2026 바른 축의대. All rights reserved.</p>
       </div>
     </div>
@@ -1718,9 +1768,10 @@
   <script>
     const header = document.getElementById('header');
     const menuBtn = document.getElementById('menuBtn');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
-    onScroll();
+        let scrolled = null;
+    const setScrolled = () => { const v = window.scrollY > 20; if (v !== scrolled) { scrolled = v; header.classList.toggle('scrolled', v); } };
+    window.addEventListener('scroll', setScrolled, { passive: true });
+    setScrolled();
     menuBtn.addEventListener('click', () => header.classList.toggle('open'));
     document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
 
@@ -2084,18 +2135,6 @@
           tag.appendChild(w);
         });
       }
-      if (!window.matchMedia('(pointer: fine)').matches) return;
-      var tx = 50, ty = 42, x = 50, y = 42, raf = 0;
-      function loop() {
-        x += (tx - x) * .06; y += (ty - y) * .06;
-        hero.style.setProperty('--mx', x.toFixed(2) + '%'); hero.style.setProperty('--my', y.toFixed(2) + '%');
-        raf = (Math.abs(tx - x) + Math.abs(ty - y) > .05) ? requestAnimationFrame(loop) : 0;
-      }
-      hero.addEventListener('pointermove', function (e) {
-        var r = hero.getBoundingClientRect();
-        tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
-        if (!raf) raf = requestAnimationFrame(loop);
-      });
     })();
   </script>
   <script>
@@ -2157,6 +2196,14 @@
         e.preventDefault();
         open(id, true);
       });
+      // 새로고침이면 주소의 #예약/#견적 등을 지우고 맨 위에서 시작한다 (외부 링크로 #faq 등에 들어온 경우는 그대로 이동)
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+        window.addEventListener('load', function () { window.scrollTo(0, 0); });
+      }
       function fromHash() {
         var id = location.hash.slice(1);
         if (ids.indexOf(id) >= 0) { show(id); section.scrollIntoView(); }
@@ -2172,27 +2219,32 @@
       var SPEED = 0.04, GAP = 16; // px/ms
       document.querySelectorAll('.marquee').forEach(function (m) {
         var t = m.querySelector('.mq-track'), rev = m.classList.contains('rev');
-        var x = 0, last = 0, paused = false, onScreen = true;
+        var x = 0, last = 0, paused = false, onScreen = false, raf = 0;
+        var widths = new WeakMap();
+        function wOf(el) { var w = widths.get(el); if (w === undefined) { w = el.offsetWidth + GAP; widths.set(el, w); } return w; }
+        window.addEventListener('resize', function () { widths = new WeakMap(); }, { passive: true });
+        function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(step); } }
         m.addEventListener('mouseenter', function () { paused = true; });
-        m.addEventListener('mouseleave', function () { paused = false; });
+        m.addEventListener('mouseleave', function () { paused = false; wake(); });
         m.addEventListener('focusin', function () { paused = true; });
-        m.addEventListener('focusout', function () { paused = false; });
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(m);
+        m.addEventListener('focusout', function () { paused = false; wake(); });
+        document.addEventListener('visibilitychange', wake);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) wake(); }, { rootMargin: '100px 0px' }).observe(m);
+        else { onScreen = true; }
         function step(ts) {
           var dt = last ? Math.min(ts - last, 50) : 0; last = ts;
-          if (!paused && onScreen && !document.hidden) {
-            x += (rev ? 1 : -1) * SPEED * dt;
-            if (!rev) {
-              var f = t.firstElementChild, w = f.offsetWidth + GAP;
-              if (-x >= w) { x += w; t.appendChild(f); }
-            } else if (x > 0) {
-              var l = t.lastElementChild; t.insertBefore(l, t.firstElementChild); x -= l.offsetWidth + GAP;
-            }
-            t.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+          if (paused || !onScreen || document.hidden) { raf = 0; return; } // 멈출 땐 루프 자체를 쉰다
+          x += (rev ? 1 : -1) * SPEED * dt;
+          if (!rev) {
+            var f = t.firstElementChild, w = wOf(f);
+            if (-x >= w) { x += w; t.appendChild(f); }
+          } else if (x > 0) {
+            var l = t.lastElementChild; t.insertBefore(l, t.firstElementChild); x -= wOf(l);
           }
-          requestAnimationFrame(step);
+          t.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+          raf = requestAnimationFrame(step);
         }
-        requestAnimationFrame(step);
+        if (!('IntersectionObserver' in window)) wake();
       });
     })();
   </script>
@@ -2216,6 +2268,6 @@
       targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
     })();
   </script>
-  <script src="/js/v.js" defer></script>
+  <script src="/js/v.js" data-endpoint="https://bareun-analytics.hazle88105739.workers.dev/api/e" defer></script>
 </body>
 </html>

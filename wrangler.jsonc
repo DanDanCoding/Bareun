@@ -1,26 +1,7 @@
 {
   "name": "bareun",
   "compatibility_date": "2026-10-19",
-  "main": "src/worker.js",
   "assets": {
-    "directory": "./public",
-    "binding": "ASSETS",
-    // 방문 분석 수집·통계와 관리자 화면만 Worker를 먼저 거친다 (나머지는 정적 파일 그대로)
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "bareun-analytics",
-      // `npx wrangler d1 create bareun-analytics` 실행 후 나오는 값으로 교체
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "vars": {
-    // Cloudflare Zero Trust → Access → 애플리케이션 설정 후 채운다
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
+    "directory": "./public"
   }
-  // 비밀값: `npx wrangler secret put ANALYTICS_SALT` (아무 긴 무작위 문자열)
 }

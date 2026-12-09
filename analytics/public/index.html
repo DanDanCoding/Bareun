@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>방문 분석 | 바른 축의대</title>
-  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="icon" type="image/png" href="https://bareunreception.com/img/favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <style>
     :root { --green: #1F3D33; --green-deep: #172E26; --gold: #B39463; --champagne: #D9BC8C; --ivory: #F7F3EC; --ivory-dark: #EEE7DB; --paper: #FFFDF9; --ink: #2B2B2B; --muted: #7A7368; --up: #2F7A52; --down: #B4532A; }
@@ -20,6 +20,18 @@
     .seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--green); cursor: pointer; }
     .seg button + button { border-left: 1px solid rgba(31,61,51,.2); }
     .seg button[aria-pressed="true"] { background: var(--green); color: var(--ivory); font-weight: 600; }
+    .ctrls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .seg.env button[aria-pressed="true"][data-e="test"] { background: var(--gold); }
+    .banner { background: #FBF3E4; border: 1px solid var(--champagne); color: #6B5326; font-size: 13px; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+    .ipbox { margin-top: 12px; }
+    .ipbox .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+    .ipbox code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--ivory); padding: 2px 6px; border-radius: 4px; }
+    .ipbox input { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid #D9CFBF; border-radius: 6px; width: 140px; }
+    .btn { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--green); background: var(--green); color: var(--ivory); cursor: pointer; }
+    .btn.ghost { background: transparent; color: var(--green); }
+    .iplist { list-style: none; margin-top: 10px; }
+    .iplist li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--ivory-dark); font-size: 13px; }
+    .ok { color: var(--up); font-weight: 600; }
     .grid { display: grid; gap: 12px; }
     .kpis { grid-template-columns: repeat(2, 1fr); margin-bottom: 12px; }
     .card { background: var(--paper); border: 1px solid var(--ivory-dark); border-radius: 10px; padding: 16px; min-width: 0; }
@@ -27,8 +39,8 @@
     .kpi b { display: block; font-size: 24px; color: var(--green); font-weight: 700; margin: 6px 0 4px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
     .kpi i { font-style: normal; font-size: 12px; color: var(--muted); }
     .kpi i.up { color: var(--up); } .kpi i.down { color: var(--down); }
-    h2 { font-size: 14px; color: var(--green); font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    h2 small { font-size: 12px; color: var(--muted); font-weight: 500; }
+    h2 { font-size: 16.5px; color: var(--green); font-weight: 700; margin-bottom: 14px; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    h2 small { font-size: 12.5px; color: var(--muted); font-weight: 500; }
     .chart svg { width: 100%; display: block; }
     .two { grid-template-columns: 1fr; margin-top: 12px; }
     .bars { list-style: none; }
@@ -43,7 +55,7 @@
     .empty, .msg { font-size: 13px; color: var(--muted); padding: 6px 0; }
     .msg.err { color: var(--down); }
     .foot { margin-top: 22px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
-    .foot label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+    .foot a { color: var(--green); }
     .tip { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
     @media (min-width: 760px) {
       .wrap { padding: 0 24px 56px; }
@@ -58,52 +70,66 @@
   <header>
     <div class="wrap">
       <h1>바른 축의대 · 방문 분석<small id="rangeText">불러오는 중…</small></h1>
-      <div class="seg" role="group" aria-label="기간">
+      <div class="ctrls">
+      <div class="seg env" role="group" aria-label="서버">
+        <button type="button" data-e="prod" aria-pressed="true">본 서버</button>
+        <button type="button" data-e="test">테스트 서버</button>
+      </div>
+      <div class="seg days" role="group" aria-label="기간">
         <button type="button" data-d="1">오늘</button>
         <button type="button" data-d="7" aria-pressed="true">7일</button>
         <button type="button" data-d="30">30일</button>
         <button type="button" data-d="90">90일</button>
+      </div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <p class="msg err" id="err" hidden></p>
+    <p class="banner" id="testBanner" hidden>테스트 서버 기록만 보고 있습니다. 본 서버 통계와는 따로 쌓입니다.</p>
     <section class="grid kpis" aria-label="요약">
       <div class="card kpi"><p>방문자</p><b id="kVisitors">–</b><i id="dVisitors"></i></div>
-      <div class="card kpi"><p>평균 머문 시간</p><b id="kTime">–</b><i id="dTime"></i></div>
-      <div class="card kpi"><p>가격까지 본 비율</p><b id="kPricing">–</b><i id="dPricing"></i></div>
-      <div class="card kpi"><p>문의 행동 (전화·카톡)</p><b id="kContact">–</b><i id="dContact"></i></div>
+      <div class="card kpi"><p>평균 체류 시간</p><b id="kTime">–</b><i id="dTime"></i></div>
+      <div class="card kpi"><p>가격 도달률</p><b id="kPricing">–</b><i id="dPricing"></i></div>
+      <div class="card kpi"><p>문의 전환 (전화·카톡)</p><b id="kContact">–</b><i id="dContact"></i></div>
     </section>
 
     <section class="card chart" aria-label="일별 방문자">
-      <h2>일별 방문자 <small id="chartNote"></small></h2>
+      <h2>일별 방문 추이 <small id="chartNote"></small></h2>
       <div id="chart"></div>
     </section>
 
     <div class="grid two">
       <section class="card">
-        <h2>어디까지 내려갔나 <small>방문 대비 도달</small></h2>
+        <h2>섹션 도달률 <small>방문 대비</small></h2>
         <ul class="bars" id="funnel"></ul>
         <p class="tip">섹션이 화면에 30% 이상 보이면 도달로 셉니다. 골드 막대가 핵심 구간(가격·예약)입니다.</p>
       </section>
       <section class="card">
-        <h2>어디서 왔나 <small>방문 수</small></h2>
+        <h2>유입 경로 <small>방문 수</small></h2>
         <ul class="bars" id="sources"></ul>
-        <h2 style="margin-top:18px">무엇을 눌렀나 <small>횟수 · 방문</small></h2>
+        <h2 style="margin-top:22px">주요 클릭 <small>횟수 · 방문</small></h2>
         <ul class="bars" id="clicks"></ul>
       </section>
     </div>
 
     <div class="grid two three">
-      <section class="card"><h2>기기</h2><ul class="bars" id="devices"></ul></section>
-      <section class="card"><h2>지역 <small>추정</small></h2><ul class="bars" id="regions"></ul></section>
-      <section class="card"><h2>페이지</h2><ul class="bars" id="pages"></ul></section>
+      <section class="card"><h2>접속 기기</h2><ul class="bars" id="devices"></ul></section>
+      <section class="card"><h2>접속 지역 <small>추정</small></h2><ul class="bars" id="regions"></ul></section>
+      <section class="card"><h2>조회 페이지</h2><ul class="bars" id="pages"></ul></section>
     </div>
+
+    <section class="card ipbox" aria-label="내 IP 제외">
+      <h2>제외 IP <small>운영자·직원</small></h2>
+      <div class="row" id="ipNow">확인하는 중…</div>
+      <ul class="iplist" id="ipList"></ul>
+      <p class="tip">여기 등록된 IP에서 본 서버에 들어온 방문은 아예 기록하지 않습니다 (테스트 서버 기록은 그대로 남음). 집·매장 와이파이처럼 고정된 곳에서 각각 한 번씩 등록하세요. 휴대폰 데이터(LTE·5G)는 IP가 자주 바뀌어 막히지 않으니, 휴대폰은 아래 '이 기기를 통계에서 빼기'를 함께 쓰세요.</p>
+    </section>
 
     <div class="foot">
       <span>쿠키 없이 익명으로 집계합니다 · 방문자는 하루 단위로 구분</span>
-      <label><input type="checkbox" id="nt"> 이 기기 방문은 통계에서 제외</label>
+      <span><a href="https://bareunreception.com/?notrack=1" target="_blank" rel="noopener">이 기기를 통계에서 빼기</a> · <a href="/logout">로그아웃</a></span>
     </div>
   </main>
 
@@ -118,7 +144,7 @@
     var REGION = { 'Busan':'부산','Seoul':'서울','Gwangju':'광주','Daegu':'대구','Daejeon':'대전','Incheon':'인천','Ulsan':'울산','Sejong':'세종','Gyeonggi-do':'경기','Gangwon-do':'강원','Gangwon':'강원','Chungcheongbuk-do':'충북','Chungcheongnam-do':'충남','Jeollabuk-do':'전북','Jeonbuk':'전북','Jeollanam-do':'전남','Gyeongsangbuk-do':'경북','Gyeongsangnam-do':'경남','Jeju-do':'제주','Jeju':'제주' };
     var $ = function (id) { return document.getElementById(id); };
     var nf = new Intl.NumberFormat('ko-KR');
-    var days = 7;
+    var days = 7, envName = 'prod';
 
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
     function dur(ms) { if (!ms) return '0초'; var s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? m + '분 ' + (s % 60) + '초' : s + '초'; }
@@ -192,20 +218,34 @@
 
     function load() {
       $('err').hidden = true;
-      document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === days)); });
-      fetch('/api/stats?days=' + days, { credentials: 'same-origin', cache: 'no-store' })
+      document.querySelectorAll('.seg.days button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.d === days)); });
+      document.querySelectorAll('.seg.env button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.e === envName)); });
+      $('testBanner').hidden = envName !== 'test';
+      fetch('/api/stats?days=' + days + '&env=' + envName, { credentials: 'same-origin', cache: 'no-store' })
         .then(function (r) { if (r.status === 401) throw new Error('로그인이 필요합니다. 페이지를 새로고침해 다시 로그인해 주세요.'); if (!r.ok) throw new Error('통계를 불러오지 못했습니다 (' + r.status + ')'); return r.json(); })
         .then(render)
         .catch(function (e) { $('err').textContent = e.message; $('err').hidden = false; });
     }
-    document.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { days = +b.dataset.d; load(); } });
+    document.querySelector('.seg.days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { days = +b.dataset.d; load(); } });
+    document.querySelector('.seg.env').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { envName = b.dataset.e; load(); } });
 
-    // 운영자 기기 제외 (기본 켜짐: 대시보드를 연 기기는 자동으로 제외)
-    try {
-      if (localStorage.getItem('bareun_nt') === null) localStorage.setItem('bareun_nt', '1');
-      $('nt').checked = localStorage.getItem('bareun_nt') === '1';
-      $('nt').addEventListener('change', function () { localStorage.setItem('bareun_nt', this.checked ? '1' : '0'); });
-    } catch (e) { $('nt').disabled = true; }
+    function ipCall(body) {
+      return fetch('/api/ip', body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' } : { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(renderIp)
+        .catch(function () { $('ipNow').textContent = 'IP 정보를 불러오지 못했습니다.'; });
+    }
+    function renderIp(d) {
+      $('ipNow').innerHTML = '지금 이 기기 IP <code>' + esc(d.current || '알 수 없음') + '</code> ' +
+        (d.excluded ? '<span class="ok">제외 중</span>'
+          : '<input id="ipLabel" placeholder="이름 (예: 집, 매장)" maxlength="30"><button class="btn" id="ipAdd" type="button">이 IP 제외하기</button>');
+      $('ipList').innerHTML = d.list.length ? d.list.map(function (r) {
+        return '<li><span>' + esc(r.label || '이름 없음') + ' · <code>' + esc(r.key) + '</code></span><button class="btn ghost" type="button" data-k="' + esc(r.key) + '">해제</button></li>';
+      }).join('') : '<li><span class="empty">아직 등록된 IP가 없습니다.</span></li>';
+    }
+    $('ipNow').addEventListener('click', function (e) { if (e.target.id === 'ipAdd') ipCall({ action: 'add', label: $('ipLabel').value }); });
+    $('ipList').addEventListener('click', function (e) { var k = e.target.dataset && e.target.dataset.k; if (k && confirm('이 IP를 다시 통계에 포함할까요?')) ipCall({ action: 'remove', key: k }); });
+    ipCall();
 
     var last = null, rt = 0;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last) chart(last.daily, last.range.start, last.range.end); }, 150); });

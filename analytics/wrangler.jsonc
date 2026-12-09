@@ -1,0 +1,26 @@
+{
+  // 바른 축의대 방문 분석 — 홈페이지(bareun)와 별도로 배포되는 Worker
+  "name": "bareun-analytics",
+  "compatibility_date": "2026-10-19",
+  "main": "src/worker.js",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bareun-analytics",
+      "database_id": "fe6ca508-c122-411e-9556-1bc5ed2f3b38",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // 방문 기록을 받아 줄 홈페이지 주소 (쉼표로 여러 개)
+    "ALLOWED_ORIGINS": "https://bareunreception.com,https://www.bareunreception.com",
+    "TEST_ORIGINS": "https://bareun-test.hazle88105739.workers.dev"
+  }
+  // 비밀값: npx wrangler secret put ADMIN_PASSWORD / ANALYTICS_SALT
+}

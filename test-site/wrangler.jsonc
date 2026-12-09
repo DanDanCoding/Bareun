@@ -1,0 +1,10 @@
+// 테스트 서버: 본 홈페이지와 같은 public/ 을 올리되, 공유 링크(또는 비밀번호)로 들어온 사람만 보이고 검색엔진에는 노출되지 않는다.
+// 배포: 이 폴더에서 `wrangler deploy` · 접속 키: `wrangler secret put TEST_KEY`
+{
+  "name": "bareun-test",
+  "compatibility_date": "2026-10-19",
+  "main": "worker.js",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "../public", "binding": "ASSETS", "run_worker_first": true }
+}

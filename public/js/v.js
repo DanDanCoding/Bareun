@@ -1,7 +1,13 @@
-/* 바른 축의대 방문 분석 — 쿠키·로컬 저장 없음, 개인 식별 정보 없음 */
+/* 바른 축의대 방문 분석 — 쿠키 없음, 개인 식별 정보 없음 */
 (function () {
-  try { if (localStorage.getItem('bareun_nt') === '1') return; } catch (e) {} // 운영자 기기 제외
-  var END = '/api/e';
+  // 운영자 기기 제외: 주소 끝에 ?notrack=1 을 붙여 한 번 열면 이 기기는 집계하지 않음 (?notrack=0 으로 해제)
+  try {
+    var nt = new URLSearchParams(location.search).get('notrack');
+    if (nt === '1') localStorage.setItem('bareun_nt', '1');
+    if (nt === '0') localStorage.removeItem('bareun_nt');
+    if (localStorage.getItem('bareun_nt') === '1') return;
+  } catch (e) {}
+  var END = (document.currentScript && document.currentScript.dataset.endpoint) || '/api/e';
   var sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   var q = [], timer = 0;
 
@@ -10,7 +16,7 @@
     var utm = [qs.get('utm_source'), qs.get('utm_medium'), qs.get('utm_campaign')].filter(Boolean).join('/');
     var body = JSON.stringify({ sid: sid, path: location.pathname, ref: document.referrer || '', utm: utm, ev: list });
     if (beacon && navigator.sendBeacon) { navigator.sendBeacon(END, new Blob([body], { type: 'text/plain' })); return; }
-    fetch(END, { method: 'POST', body: body, keepalive: true, headers: { 'content-type': 'text/plain' } }).catch(function () {});
+    fetch(END, { method: 'POST', body: body, keepalive: true, mode: 'cors', headers: { 'content-type': 'text/plain' } }).catch(function () {});
   }
   function push(t, n, v) {
     q.push({ t: t, n: n, v: v });
