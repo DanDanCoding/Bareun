@@ -1484,7 +1484,7 @@
             <li>한 측 200건까지</li>
             <li>정산 방식 선택</li>
           </ul>
-          <p class="fit">초과 시 한 측 10만 원 추가</p>
+          <p class="fit">한 측이라도 200건 초과 시 10만 원 추가</p>
         </article>
 
         <article class="plan">
@@ -1632,7 +1632,7 @@
           <div class="faq-list">
           <details>
             <summary>축의대 업체 비용은 얼마인가요?</summary>
-            <div class="answer"><p>한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 이 밖의 추가 비용은 봉투 접수량 초과와 지역별 출장비뿐입니다.</p><div class="table-wrap faq-table"><table><caption>상품별 가격 (예식 1건, 오픈가 기준)</caption><thead><tr><th scope="col">상품</th><th scope="col">인원</th><th scope="col">오픈가</th><th scope="col">기본 접수</th><th scope="col">초과 시</th></tr></thead><tbody><tr><th scope="row">단일</th><td>2인 · 한 측</td><td>31만 원</td><td>200건</td><td>10만 원</td></tr><tr><th scope="row">양가</th><td>4인 · 양측</td><td>60만 원</td><td>한 측 200건</td><td>한 측 10만 원</td></tr><tr><th scope="row">라이트</th><td>1인 · 한 측</td><td>18만 원</td><td>100건</td><td>5만 원</td></tr></tbody></table></div></div>
+            <div class="answer"><p>한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 이 밖의 추가 비용은 봉투 접수량 초과와 지역별 출장비뿐입니다.</p><div class="table-wrap faq-table"><table><caption>상품별 가격 (예식 1건, 오픈가 기준)</caption><thead><tr><th scope="col">상품</th><th scope="col">인원</th><th scope="col">오픈가</th><th scope="col">기본 접수</th><th scope="col">초과 시</th></tr></thead><tbody><tr><th scope="row">단일</th><td>2인 · 한 측</td><td>31만 원</td><td>200건</td><td>10만 원</td></tr><tr><th scope="row">양가</th><td>4인 · 양측</td><td>60만 원</td><td>한 측 200건</td><td>10만 원 (한 측이라도 초과 시)</td></tr><tr><th scope="row">라이트</th><td>1인 · 한 측</td><td>18만 원</td><td>100건</td><td>5만 원</td></tr></tbody></table></div></div>
           </details>
           <details>
             <summary>어떤 상품을 선택하면 되나요?</summary>
@@ -1871,7 +1871,9 @@
       const sd = sides().map(([l, k]) => [l, st[k]]);
       const t = findTravel();
       if (!p) return { p, sd, t };
-      const extra = sd.filter(([, n]) => n && n > p.base).length * p.extra;
+      // 양가는 한 측이라도 기준을 넘으면 10만 원 한 번만 추가 (양측 모두 넘어도 동일)
+      const overSides = sd.filter(([, n]) => n && n > p.base).length;
+      const extra = p === PLANS.both ? (overSides ? p.extra : 0) : overSides * p.extra;
       const dcItems = [...document.querySelectorAll('.dc')].filter(b => st.dcs.has(b.dataset.name));
       const dcRaw = dcItems.reduce((a, b) => a + +b.dataset.amt, 0);
       const dc = Math.min(dcRaw, p.cap);
