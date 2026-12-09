@@ -642,24 +642,15 @@
     .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; text-align: center; padding: calc(var(--header-h) + 40px) 0 96px; background: var(--green-deep); }
     .hero { contain: paint; }
     .hero .container { position: relative; width: 100%; }
-    .h-arch { --aw: min(360px, 80vw); position: relative; width: var(--aw); height: calc(var(--aw) * 44 / 34); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--aw) * .2) calc(var(--aw) * .07) calc(var(--aw) * .06); }
+    .h-arch { --aw: min(330px, 76vw); position: relative; width: var(--aw); height: calc(var(--aw) * 44 / 34); margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--aw) * .3) calc(var(--aw) * .07) calc(var(--aw) * .1); }
     .h-arch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .h-arch path { fill: none; stroke: var(--champagne); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(.65,0,.35,1) forwards; }
     .h-arch path { opacity: .6; }
-    .h-arch path.inner { opacity: .25; animation-delay: .35s; }
     /* 문 실루엣과 새어 나오는 빛: 로고(ㅂㄹ로 만든 예식장 문)처럼 아치가 다 그려지면 가운데 틈과 바닥으로 빛이 번진다 */
-    .h-arch > h1, .h-arch > .tagline, .h-arch > .sub { position: relative; z-index: 1; text-shadow: 0 0 10px #172A23, 0 0 22px #172A23; }
-    .h-arch path.fill { fill: url(#archPlate); stroke: none; stroke-dasharray: none; opacity: 0; animation: fadeIn 1.2s 1.6s ease forwards; }
     .door-light { position: absolute; inset: 0; pointer-events: none; }
-    .door-floor, .h-arch .door-lines { z-index: -1; }
-    .door-seam-wrap { z-index: -1; position: absolute; left: 0; right: 0; top: calc(100% * 11 / 460); bottom: 10%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.35) 28%, rgba(0,0,0,.35) 80%, #000 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.35) 28%, rgba(0,0,0,.35) 80%, #000 100%); }
+    .door-seam-wrap { position: absolute; left: 0; right: 0; top: calc(100% * 11 / 460); bottom: 10%; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
     .door-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #FFE7BE; box-shadow: 0 0 4px 1px rgba(255,226,175,.9), 0 0 18px 5px rgba(217,188,140,.35); will-change: transform; transform: scaleY(0); transform-origin: 50% 0; animation: seamOpen 1.3s 2.1s cubic-bezier(.55,0,.45,1) forwards; }
-    .door-floor { position: absolute; left: 50%; bottom: 0; width: 72%; height: 10%; margin-left: -36%; background: linear-gradient(to bottom, rgba(255,228,182,.6), rgba(217,188,140,.22) 45%, rgba(217,188,140,.04) 85%, rgba(217,188,140,0)); clip-path: polygon(50% 0, 50% 0, 50% 0); animation: floorDraw .75s 3.35s cubic-bezier(.3,.6,.3,1) forwards; }
-    @keyframes floorDraw { to { clip-path: polygon(50% 0, 100% 100%, 0 100%); } }
-    .hero-actions, .hero-points { position: relative; z-index: 1; }
-        .h-arch .door-lines path { fill: none; stroke: url(#doorFade); stroke-width: 1.5; opacity: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .75s 3.35s cubic-bezier(.3,.6,.3,1) forwards; }
-    .h-arch .door-lines path.glow { stroke-width: 6; opacity: .28; }
-    @keyframes seamOpen { to { transform: scaleY(1); } }
+        @keyframes seamOpen { to { transform: scaleY(1); } }
     @keyframes floorOpen { to { transform: none; opacity: 1; } }
     @keyframes fadeIn { to { opacity: 1; } }
     @keyframes glowPulse { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
@@ -668,44 +659,28 @@
     .hero h1 { display: flex; flex-direction: column; align-items: center; }
     .hero-sym { width: calc(var(--aw) * .2); height: auto; }
     .hero-name { margin-top: calc(var(--aw) * .06); font-family: var(--serif); font-weight: 800; font-size: clamp(30px, calc(var(--aw) * .11), 40px); letter-spacing: .08em; padding-left: .08em; color: var(--ivory); line-height: 1.2; }
-    .hero-en { margin-top: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: .4em; padding-left: .4em; color: var(--champagne); }
-    .hero .tagline { margin-top: 26px; font-size: clamp(16px, 1.6vw, 17px); color: rgba(247,243,236,.88); font-weight: 500; }
-    .hero .tagline .w { display: inline-block; white-space: nowrap; }
-    .hero .tagline .ch { display: inline-block; opacity: 0; transform: translateY(6px); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(1.7s + var(--i) * 45ms); white-space: pre; }
-    .hero .sub { margin-top: 6px; font-size: clamp(16px, 1.6vw, 17px); font-weight: 600; color: var(--champagne); opacity: 0; animation: rise .8s 2.5s forwards; }
-    .hero-actions { margin-top: 44px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; opacity: 0; animation: rise .8s 2.7s forwards; }
-    .hero-actions .btn-green { background: var(--champagne); border-color: var(--champagne); color: var(--green-deep); }
-    .hero-actions .btn-green:hover { background: #E4CBA2; }
-    .hero-actions .btn-line { color: var(--ivory); border-color: rgba(217,188,140,.6); }
-    .hero-actions .btn-line:hover { background: rgba(217,188,140,.12); }
-    .hero-points { list-style: none; margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13.5px; color: rgba(247,243,236,.66); opacity: 0; animation: rise .8s 2.9s forwards; }
-    .hero-points li { position: relative; padding-left: 13px; }
-    .hero-points li::before { content: ''; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; background: var(--champagne); transform: rotate(45deg); }
+    .hero-en { margin-top: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .4em; padding-left: .4em; color: var(--champagne); }
+    .hero-points { list-style: none; margin: 48px auto 0; max-width: 760px; display: grid; grid-template-columns: repeat(3, 1fr); opacity: 0; animation: rise .8s 2.6s forwards; }
+    .hero-points li { padding: 4px 12px; font-size: 13px; line-height: 1.5; color: rgba(247,243,236,.55); }
+    .hero-points li + li { border-left: 1px solid rgba(217,188,140,.25); }
+    .hero-points b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: rgba(247,243,236,.92); }
     @keyframes rise { to { opacity: 1; filter: none; transform: none; } }
     .scroll-cue { position: absolute; left: 50%; bottom: 28px; width: 1px; height: 46px; background: var(--line); overflow: hidden; opacity: 0; animation: rise .8s 3s forwards; }
     .scroll-cue::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--gold); animation: cue 2.2s 3.2s ease-in-out infinite; }
     @keyframes cue { to { top: 100%; } }
     @media (max-width: 600px) {
+      .hero-points { margin-top: 36px; }
+      .hero-points li { padding: 2px 6px; font-size: 11px; }
+      .hero-points b { font-size: 13px; }
       .hero { min-height: 92vh; padding-bottom: 116px; }
       .scroll-cue { bottom: 22px; height: 38px; }
-      .hero .tagline, .hero .sub { font-size: 15.5px; }
-      .hero .tagline { margin-top: 22px; }
-      .hero-points { gap: 6px 12px; font-size: 12.5px; }
-      .hero-points li { padding-left: 11px; }
-      .hero-points li::before { width: 4px; height: 4px; }
-      .hero-actions { margin-top: 34px; }
-      .hero-actions .btn { flex: 1; padding: 15px 12px; }
-    }
+                  }
     @media (prefers-reduced-motion: reduce) {
       .scroll-cue::after { animation: none; }
-      .h-arch path, .hero h1, .hero .tagline .ch, .hero .sub, .hero-actions, .hero-points, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
+      .h-arch path, .hero h1, .hero-points, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
       .h-arch path { stroke-dasharray: none; }
-      .h-arch path.fill, .door-floor { animation: none; opacity: 1; transform: none; }
       .door-seam { animation: none; transform: none; }
-      .h-arch .door-lines path { animation: none; stroke-dasharray: none; }
-      .door-floor { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-      .h-arch path.inner { opacity: .25; }
-    }
+          }
 
     /* ===== 브랜드 ===== */
     .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
@@ -1275,23 +1250,14 @@
       <div class="h-arch">
         <svg viewBox="0 0 340 460" preserveAspectRatio="none" aria-hidden="true">
           <path pathLength="1" d="M1 459 V170 A169 169 0 0 1 339 170 V459"/>
-          <defs><linearGradient id="archPlate" gradientUnits="userSpaceOnUse" x1="0" y1="11" x2="0" y2="459"><stop offset="0" stop-color="#22382F" stop-opacity=".35"/><stop offset=".28" stop-color="#22382F" stop-opacity=".78"/><stop offset=".84" stop-color="#22382F" stop-opacity=".78"/><stop offset="1" stop-color="#22382F" stop-opacity=".45"/></linearGradient></defs>
-          <path class="fill" d="M11 459 V170 A159 159 0 0 1 329 170 V459 Z"/>
-          <path class="inner" pathLength="1" d="M11 459 V170 A159 159 0 0 1 329 170 V459"/>
         </svg>
-        <div class="door-light" aria-hidden="true"><div class="door-seam-wrap"><span class="door-seam"></span></div><span class="door-floor"></span><svg class="door-lines" viewBox="0 0 340 460" preserveAspectRatio="none"><defs><linearGradient id="doorFade" gradientUnits="userSpaceOnUse" x1="0" y1="414" x2="0" y2="459"><stop offset="0" stop-color="#FFE7BE"/><stop offset=".55" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></linearGradient></defs><path class="glow" pathLength="1" d="M170 414 L47.6 459"/><path class="glow" pathLength="1" d="M170 414 L292.4 459"/><path pathLength="1" d="M170 414 L47.6 459"/><path pathLength="1" d="M170 414 L292.4 459"/></svg></div>
-        <h1><img class="hero-sym" src="img/barun-symbol-champagne.svg" alt="" width="188" height="220"><span class="hero-name">바른 축의대</span><span class="hero-en">WEDDING RECEPTION</span></h1>
-        <p class="tagline">바른 마음으로, 정확하게.</p>
-        <p class="sub">부산·광주 결혼식 축의대 대행</p>
-      </div>
-      <div class="hero-actions">
-        <a href="#quote" class="btn btn-green">예상 견적 보기</a>
-        <a href="#pricing" class="btn btn-line">상품·가격 보기</a>
+        <div class="door-light" aria-hidden="true"><div class="door-seam-wrap"><span class="door-seam"></span></div></div>
+        <h1><img class="hero-sym" src="img/barun-symbol-champagne.svg" alt="" width="188" height="220"><span class="hero-name">바른 축의대</span><span class="hero-en">부산·광주 결혼식 축의대 대행</span></h1>
       </div>
       <ul class="hero-points" aria-label="바른 축의대의 약속">
-        <li>자체 개발 ERP 운영</li>
-        <li>정산 실시간 생중계</li>
-        <li>과실 시 전액 배상</li>
+        <li><b>자체 개발 ERP</b>봉투마다 고유번호</li>
+        <li><b>정산 실시간 생중계</b>유튜브 라이브로 공개</li>
+        <li><b>과실 시 전액 배상</b>결원 대비 예비 인력</li>
       </ul>
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
@@ -2119,24 +2085,12 @@
     update();
   </script>
   <script>
-    // 히어로: 태그라인 글자 순차 등장 + 커서를 따라가는 은은한 빛
+    // 히어로: 문 틈 빛줄기가 아치 꼭대기에서 로고 바로 위까지 내려오도록 길이를 맞춘다
     (function () {
-      var hero = document.querySelector('.hero');
-      var tag = hero && hero.querySelector('.tagline');
-      if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (tag) {
-        var text = tag.textContent; tag.setAttribute('aria-label', text); tag.textContent = '';
-        var i = 0;
-        text.split(' ').forEach(function (word, wi) {
-          if (wi) tag.appendChild(document.createTextNode(' '));
-          var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-          Array.from(word).forEach(function (c) {
-            var sp = document.createElement('span'); sp.className = 'ch';
-            sp.style.setProperty('--i', i++); sp.textContent = c; w.appendChild(sp);
-          });
-          tag.appendChild(w);
-        });
-      }
+      var arch = document.querySelector('.h-arch'), sym = arch && arch.querySelector('.hero-sym'), wrap = arch && arch.querySelector('.door-seam-wrap');
+      if (!wrap) return;
+      function fit() { wrap.style.bottom = (arch.getBoundingClientRect().bottom - sym.getBoundingClientRect().top + 10) + 'px'; }
+      fit(); addEventListener('load', fit); addEventListener('resize', fit, { passive: true });
     })();
   </script>
   <script>
