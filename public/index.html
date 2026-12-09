@@ -548,6 +548,7 @@
       --ivory: #F7F3EC;        /* Warm Ivory */
       --ivory-dark: #EEE7DB;
       --paper: #FFFDF9;
+      --sage: #E9ECE3;         /* 섹션 구분용 연한 세이지 */
       --charcoal: #3B3B3B;
       --muted: #7A7368;
       --line: rgba(217, 188, 140, 0.5);
@@ -574,9 +575,13 @@
     section { padding: 112px 0; }
 
     /* 공통 제목 */
+    .eyebrow .eb-n { font-family: var(--serif); font-weight: 700; letter-spacing: .08em; margin-right: 14px; }
+    .eyebrow .eb-n::after { content: ''; display: inline-block; width: 18px; height: 1px; background: currentColor; opacity: .55; vertical-align: middle; margin-left: 14px; }
     .eyebrow { font-size: 13px; letter-spacing: .24em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
     .section-title { font-family: var(--serif); font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.35; letter-spacing: -.01em; color: var(--green); }
-    .section-desc { margin-top: 24px; color: #5E584E; font-size: 16.5px; line-height: 1.8; }
+    .m-br { display: none; }
+    @media (max-width: 640px) { .m-br { display: inline; } }
+    .section-desc { text-wrap: balance; margin-top: 24px; color: #5E584E; font-size: 16.5px; line-height: 1.8; }
     .section-head { text-align: center; margin-bottom: 72px; }
     .divider { width: 48px; height: 1px; background: var(--gold); margin: 24px auto 0; position: relative; }
     .divider::after { content: ''; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; transform: translate(-50%, -50%); }
@@ -741,9 +746,10 @@
     /* ===== 서비스 구성 ===== */
 
     /* ===== 가격 ===== */
-    .pricing { background: var(--paper); border-top: 1px solid var(--ivory-dark); }
-    #process { background: var(--paper); }
-    #process .phase { background: var(--ivory); }
+    .pricing { background: var(--ivory); }
+    .pricing .plan:not(.featured) { background: var(--paper); }
+    #process { background: var(--sage); }
+    #process .phase { background: var(--paper); }
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
     .plan { background: var(--ivory); padding: 44px 32px; display: flex; flex-direction: column; border: 1px solid var(--ivory-dark); position: relative; }
     .plan.featured { background: var(--green); color: var(--ivory); border-color: var(--green); }
@@ -1287,7 +1293,7 @@
           <img src="img/brand-paper.jpg" alt="바른 축의대 로고가 새겨진 그린 봉투와 아치형 안내 카드" loading="lazy" width="980" height="1225">
         </div>
         <div class="story-body">
-          <p class="eyebrow">About Bareun</p>
+          <p class="eyebrow"><span class="eb-n" aria-hidden="true">01</span>About Bareun</p>
           <h2 class="story-lead" id="story-title">바른은,<br>축의대 대행 현장에서<br>시작했습니다.</h2>
           <p>그곳에서 직접 일하며<br>안타까운 순간들을 지켜봤습니다.</p>
           <p>오지 못한 담당자를 대신해 급히 선 가족.<br>명단에 없는 이름, 봉투에 없는 금액.<br>따져 볼 기록 하나 없던 장부.</p>
@@ -1304,9 +1310,9 @@
   <section class="solution" id="solution" aria-labelledby="solution-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Our Solution</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">02</span>Our Solution</p>
         <h2 class="section-title" id="solution-title">바른 시스템</h2>
-        <p class="section-desc">그래서, 모든 예식을 하나의 구조와 시스템으로 운영합니다.<br>누가 맡아도 <b>같은 기준, 바른 결과.</b></p>
+        <p class="section-desc">그래서, 모든 예식을<br class="m-br"> 하나의 구조와 시스템으로 운영합니다.<br>누가 맡아도 <b>같은 기준, 바른 결과.</b></p>
       </div>
       <div class="sol-list">
         <article class="sol-item">
@@ -1329,7 +1335,7 @@
   <section id="service" class="service" aria-labelledby="service-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Service</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">03</span>Service</p>
         <h2 class="section-title" id="service-title">서비스 구성</h2>
         <p class="section-desc">축의대 대행, 접수부터 자료까지<br>모든 상품에 기본 포함됩니다.</p>
         <div class="divider"></div>
@@ -1361,7 +1367,7 @@
   <section id="process" aria-labelledby="process-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">How We Work</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">04</span>How We Work</p>
         <h2 class="section-title" id="process-title">진행 절차</h2>
         <p class="section-desc">결혼식 접수대는 예식 80분 전부터,<br>모든 예식을 같은 순서로 진행합니다.</p>
       </div>
@@ -1410,7 +1416,7 @@
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Reviews</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">05</span>Reviews</p>
         <h2 class="section-title" id="reviews-title">고객 후기</h2>
         <p class="section-desc">먼저 맡겨 주신 분들이<br>직접 남긴 이야기입니다.</p>
       </div>
@@ -1428,7 +1434,7 @@
   <section class="pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Pricing</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">06</span>Pricing</p>
         <h2 class="section-title" id="pricing-title">상품 가격</h2>
         <p class="section-desc">축의대 업체 가격, 숨김없이 공개합니다.<br>오픈가는 <b>2027년 2월 28일</b>까지 적용됩니다.</p>
         <div class="divider"></div>
@@ -1502,7 +1508,7 @@
   <section class="guarantee" id="guarantee" aria-labelledby="guarantee-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Our Responsibility</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">07</span>Our Responsibility</p>
         <h2 class="section-title" id="guarantee-title">책임 범위</h2>
         <p class="section-desc">축의금 관리, 접수부터 인수 확인까지<br>바른 축의대가 책임집니다.</p>
       </div>
@@ -1526,7 +1532,7 @@
   <section class="reserve" id="reserve" aria-labelledby="reserve-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Reservation</p>
+        <p class="eyebrow"><span class="eb-n" aria-hidden="true">08</span>Reservation</p>
         <h2 class="section-title" id="reserve-title">예약 · 문의</h2>
         <p class="section-desc">부산·광주 축의대 업체, 바른 축의대<br>카카오톡으로 편하게 상담하세요.</p>
       </div>
