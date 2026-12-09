@@ -671,6 +671,9 @@
     .hero-points { list-style: none; margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; font-size: 14.5px; font-weight: 500; color: rgba(247,243,236,.82); opacity: 0; animation: rise .8s 2.5s forwards; }
     .hero-points li { position: relative; padding-left: 12px; }
     .hero-points li::before { content: ''; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; background: var(--champagne); transform: rotate(45deg); }
+    /* 아치가 딛고 선 바닥선: 가운데에서 양옆으로 그려진다 */
+    .h-floor { display: block; width: min(560px, 92vw); height: 1px; margin: 0 auto; background: linear-gradient(90deg, rgba(217,188,140,0), rgba(217,188,140,.7) 30%, rgba(255,231,190,.95) 50%, rgba(217,188,140,.7) 70%, rgba(217,188,140,0)); transform: scaleX(0); animation: floorLine 1.4s 1.5s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes floorLine { to { transform: scaleX(1); } }
     @keyframes rise { to { opacity: 1; filter: none; transform: none; } }
     .scroll-cue { position: absolute; left: 50%; bottom: 28px; width: 1px; height: 46px; background: var(--line); overflow: hidden; opacity: 0; animation: rise .8s 3s forwards; }
     .scroll-cue::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--gold); animation: cue 2.2s 3.2s ease-in-out infinite; }
@@ -683,7 +686,7 @@
             }
     @media (prefers-reduced-motion: reduce) {
       .scroll-cue::after { animation: none; }
-      .h-arch path, .hero h1, .hero-points, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
+      .h-arch path, .hero h1, .hero-points, .h-floor, .scroll-cue { animation: none; opacity: 1; filter: none; transform: none; stroke-dashoffset: 0; }
       .h-arch path { stroke-dasharray: none; }
       .h-arch path.fill, .door-floor { animation: none; opacity: 1; transform: none; }
       .door-seam { animation: none; transform: none; }
@@ -1267,6 +1270,7 @@
         <div class="door-light" aria-hidden="true"><div class="door-seam-wrap"><span class="door-seam"></span></div><span class="door-floor"></span><svg class="door-lines" viewBox="0 0 340 460" preserveAspectRatio="none"><defs><linearGradient id="doorFade" gradientUnits="userSpaceOnUse" x1="0" y1="414" x2="0" y2="459"><stop offset="0" stop-color="#FFE7BE"/><stop offset=".55" stop-color="#FFE7BE" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7BE" stop-opacity="0"/></linearGradient></defs><path class="glow" pathLength="1" d="M170 414 L47.6 459"/><path class="glow" pathLength="1" d="M170 414 L292.4 459"/><path pathLength="1" d="M170 414 L47.6 459"/><path pathLength="1" d="M170 414 L292.4 459"/></svg></div>
         <h1><img class="hero-sym" src="img/barun-symbol-champagne.svg" alt="" width="188" height="220"><span class="hero-name">바른 축의대</span><span class="hero-en">부산·광주 결혼식 축의대 대행</span></h1>
       </div>
+      <span class="h-floor" aria-hidden="true"></span>
       <ul class="hero-points" aria-label="바른 축의대의 약속">
         <li>자체 개발 ERP</li>
         <li>정산 실시간 생중계</li>
