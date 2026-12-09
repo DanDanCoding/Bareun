@@ -649,9 +649,10 @@
     .h-arch path.inner { opacity: .25; animation-delay: .35s; }
     /* 문 실루엣과 새어 나오는 빛: 로고(ㅂㄹ로 만든 예식장 문)처럼 아치가 다 그려지면 가운데 틈과 바닥으로 빛이 번진다 */
     .h-arch > h1, .h-arch > .tagline, .h-arch > .sub { position: relative; z-index: 1; text-shadow: 0 0 10px #172A23, 0 0 22px #172A23; }
-    .h-arch path.fill { fill: rgba(247,243,236,.035); stroke: none; stroke-dasharray: none; opacity: 0; animation: fadeIn 1.2s 1.6s ease forwards; }
+    .h-arch path.fill { fill: url(#archPlate); stroke: none; stroke-dasharray: none; opacity: 0; animation: fadeIn 1.2s 1.6s ease forwards; }
     .door-light { position: absolute; inset: 0; pointer-events: none; }
-    .door-seam-wrap { position: absolute; left: 0; right: 0; top: calc(100% * 11 / 460); bottom: 10%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.12) 28%, rgba(0,0,0,.12) 80%, #000 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.12) 28%, rgba(0,0,0,.12) 80%, #000 100%); }
+    .door-floor, .h-arch .door-lines { z-index: -1; }
+    .door-seam-wrap { z-index: -1; position: absolute; left: 0; right: 0; top: calc(100% * 11 / 460); bottom: 10%; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.35) 28%, rgba(0,0,0,.35) 80%, #000 100%); mask-image: linear-gradient(to bottom, #000 0, #000 12%, rgba(0,0,0,.35) 28%, rgba(0,0,0,.35) 80%, #000 100%); }
     .door-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #FFE7BE; box-shadow: 0 0 4px 1px rgba(255,226,175,.9), 0 0 18px 5px rgba(217,188,140,.35); will-change: transform; transform: scaleY(0); transform-origin: 50% 0; animation: seamOpen 1.3s 2.1s cubic-bezier(.55,0,.45,1) forwards; }
     .door-floor { position: absolute; left: 50%; bottom: 0; width: 72%; height: 10%; margin-left: -36%; background: linear-gradient(to bottom, rgba(255,228,182,.6), rgba(217,188,140,.22) 45%, rgba(217,188,140,.04) 85%, rgba(217,188,140,0)); clip-path: polygon(50% 0, 50% 0, 50% 0); animation: floorDraw .75s 3.35s cubic-bezier(.3,.6,.3,1) forwards; }
     @keyframes floorDraw { to { clip-path: polygon(50% 0, 100% 100%, 0 100%); } }
@@ -1274,6 +1275,7 @@
       <div class="h-arch">
         <svg viewBox="0 0 340 460" preserveAspectRatio="none" aria-hidden="true">
           <path pathLength="1" d="M1 459 V170 A169 169 0 0 1 339 170 V459"/>
+          <defs><linearGradient id="archPlate" gradientUnits="userSpaceOnUse" x1="0" y1="11" x2="0" y2="459"><stop offset="0" stop-color="#22382F" stop-opacity=".35"/><stop offset=".28" stop-color="#22382F" stop-opacity=".78"/><stop offset=".84" stop-color="#22382F" stop-opacity=".78"/><stop offset="1" stop-color="#22382F" stop-opacity=".45"/></linearGradient></defs>
           <path class="fill" d="M11 459 V170 A159 159 0 0 1 329 170 V459 Z"/>
           <path class="inner" pathLength="1" d="M11 459 V170 A159 159 0 0 1 329 170 V459"/>
         </svg>
