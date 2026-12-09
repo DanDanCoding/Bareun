@@ -1238,7 +1238,14 @@
     .rv.in { opacity: 1; transform: none; }
     .rv.rv-story { transform: translateY(14px); filter: blur(3px); transition: opacity 1.6s ease, transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.4s ease; transition-delay: var(--d, 0s); }
     .rv.rv-story.in { transform: none; filter: none; }
-    @media (prefers-reduced-motion: reduce) { .rv, .rv.rv-story { opacity: 1; transform: none; filter: none; transition: none; } }
+    .rv.rv-type { opacity: 0; transform: none; filter: none; transition: none; }
+    .rv.rv-type.in { opacity: 1; }
+    .rv-type .tw-c { opacity: 0; }
+    .rv-type .tw-c.on { opacity: 1; }
+    .tw-caret { display: inline-block; width: 2px; height: .95em; margin-left: 3px; vertical-align: -.1em; background: var(--gold); animation: twBlink .9s steps(1) infinite; transition: opacity .6s; }
+    .tw-caret.done { opacity: 0; animation: none; }
+    @keyframes twBlink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .rv, .rv.rv-story, .rv.rv-type { opacity: 1; transform: none; filter: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -2230,17 +2237,37 @@
           if (el.matches('.story-grid')) {
             // 브랜드 이야기: 문단이 스크롤에 따라 한 줄씩 스르르 떠오름
             targets.push(el.querySelector('.story-photo'));
-            [].forEach.call(el.querySelectorAll('.story-body > *'), function (c) { c.classList.add('rv-story'); targets.push(c); });
+            [].forEach.call(el.querySelectorAll('.story-body > *'), function (c) { c.classList.add(c.matches('.story-lead') ? 'rv-type' : 'rv-story'); targets.push(c); });
           } else if (group) {
             [].forEach.call(el.children, function (c, k) { c.style.setProperty('--d', (k * 0.09).toFixed(2) + 's'); targets.push(c); });
           } else targets.push(el);
         });
       });
+      // 브랜드 이야기 제목: 타자기 효과 (글자는 처음부터 HTML에 있고, 보이는 순서만 바꿈)
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function typeOut(h) {
+        if (still) return;
+        var chars = [];
+        [].slice.call(h.childNodes).forEach(function (n) {
+          if (n.nodeType !== 3) return;
+          var f = document.createDocumentFragment();
+          n.textContent.split('').forEach(function (ch) { var sp = document.createElement('span'); sp.className = 'tw-c'; sp.textContent = ch; f.appendChild(sp); chars.push(sp); });
+          h.replaceChild(f, n);
+        });
+        var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+        var i = 0;
+        (function step() {
+          if (i >= chars.length) { setTimeout(function () { caret.classList.add('done'); }, 1600); return; }
+          var c = chars[i++]; c.classList.add('on'); c.after(caret);
+          setTimeout(step, c.textContent === ',' || c.textContent === '.' ? 260 : 85);
+        })();
+      }
       var io = new IntersectionObserver(function (es) {
         var n = 0;
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           if (e.target.classList.contains('rv-story')) e.target.style.setProperty('--d', (n++ * 0.28).toFixed(2) + 's');
+          if (e.target.classList.contains('rv-type')) typeOut(e.target);
           e.target.classList.add('in'); io.unobserve(e.target);
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
