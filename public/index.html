@@ -1158,34 +1158,7 @@
     article.plan, article.svc-card, article.sol-item { display: block; }
     .plans > article.plan { display: flex; }
     /* 모바일 가격 비교표 (PC에서는 카드 3개가 이미 나란히 보여 숨김) */
-    .plan-compare-wrap { display: none; }
     @media (max-width: 640px) {
-      .plans { display: none; }
-      .plan-compare-wrap { display: block; background: var(--paper); border: 1px solid var(--ivory-dark); padding: 26px 10px 14px; }
-      table.plan-compare { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: none; font-size: 13.5px; }
-      table.plan-compare th, table.plan-compare td { padding: 12px 4px; border-bottom: 1px solid var(--ivory-dark); text-align: center; vertical-align: middle; line-height: 1.4; font-size: 13.5px; letter-spacing: 0; color: var(--charcoal); }
-      table.plan-compare thead td, table.plan-compare thead th { background: none; border-bottom: 1px solid var(--line); padding: 18px 4px 14px; }
-      table.plan-compare thead td { width: 58px; }
-      table.plan-compare thead th { font-size: 17px; font-weight: 600; color: var(--green); position: relative; }
-      table.plan-compare .tier { display: block; font-size: 9.5px; font-weight: 400; letter-spacing: .2em; color: var(--gold); margin-bottom: 4px; }
-      table.plan-compare tbody th { text-align: left; padding-left: 8px; font-size: 12px; font-weight: 400; color: var(--muted); }
-      table.plan-compare small { font-size: 11.5px; color: var(--muted); }
-      /* 양가: 기존 추천 카드처럼 초록 세로 띠 */
-      table.plan-compare .ft { background: var(--green); color: var(--ivory); border-bottom-color: rgba(247,243,236,.12); }
-      table.plan-compare thead .ft { color: var(--ivory); border-bottom-color: rgba(217,188,140,.4); }
-      table.plan-compare thead .ft .tier { color: var(--champagne); }
-      table.plan-compare .ft small { color: rgba(247,243,236,.65); }
-      table.plan-compare .pc-last td, table.plan-compare .pc-last th { border-bottom: 0; }
-      table.plan-compare .pc-badge { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); white-space: nowrap; background: var(--champagne); color: var(--green-deep); font-size: 8.5px; font-weight: 600; line-height: 1; padding: 4px 8px 4px 9px; border-radius: 20px; letter-spacing: .14em; }
-      table.plan-compare .pc-price td { padding: 16px 2px 14px; }
-      table.plan-compare .pc-price s { display: block; font-size: 11.5px; color: var(--muted); }
-      table.plan-compare .pc-price b { display: block; font-size: 26px; font-weight: 600; color: var(--green); line-height: 1.15; margin-top: 2px; }
-      table.plan-compare .pc-price b small { font-size: 12px; font-weight: 500; color: inherit; margin-left: 1px; }
-      table.plan-compare .pc-price .ft s { color: rgba(247,243,236,.55); }
-      table.plan-compare .pc-price .ft b { color: var(--champagne); }
-      table.plan-compare .pc-low td { color: var(--green); font-weight: 500; }
-      table.plan-compare .pc-low .ft { color: var(--champagne); }
-      .pc-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); text-align: center; }
       .svc-cards { grid-template-columns: 1fr; gap: 10px; }
       .phases { grid-template-columns: 1fr; gap: 12px; }
     }
@@ -1531,28 +1504,6 @@
         </article>
       </div>
 
-      <div class="plan-compare-wrap">
-      <table class="plan-compare" aria-label="상품별 가격 비교">
-        <thead><tr>
-          <td></td>
-          <th scope="col"><span class="tier">SINGLE</span>단일</th>
-          <th scope="col" class="ft"><span class="pc-badge">STANDARD</span><span class="tier">BOTH</span>양가</th>
-          <th scope="col"><span class="tier">LIGHT</span>라이트</th>
-        </tr></thead>
-        <tbody>
-          <tr class="pc-price"><th scope="row">오픈가</th>
-            <td><s>36만</s><b>31<small>만</small></b></td>
-            <td class="ft"><s>68만</s><b>60<small>만</small></b></td>
-            <td><s>20만</s><b>18<small>만</small></b></td></tr>
-          <tr class="pc-low"><th scope="row">최저가</th><td>28만</td><td class="ft">55만</td><td>15만</td></tr>
-          <tr><th scope="row">인원</th><td>2인<br><small>한 측</small></td><td class="ft">4인<br><small>양측</small></td><td>1인<br><small>소규모</small></td></tr>
-          <tr><th scope="row">건수</th><td>200건</td><td class="ft">한 측<br>200건</td><td>한 측<br>100건</td></tr>
-          <tr><th scope="row">정산</th><td>선택</td><td class="ft">선택</td><td>밀봉형</td></tr>
-          <tr class="pc-last"><th scope="row">초과 시</th><td>+10만</td><td class="ft">한 측<br>+10만</td><td>한 측<br>+5만</td></tr>
-        </tbody>
-      </table>
-      <p class="pc-note">취소선은 정가 · 최저가는 할인 모두 적용 시</p>
-      </div>
 
       <h3 class="sub-title">할인 혜택</h3>
       <div class="disc">
