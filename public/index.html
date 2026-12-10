@@ -530,7 +530,14 @@
     .on-dark .section-desc { color: rgba(255,255,255,.72); }
     .on-dark .eyebrow { color: var(--champagne); }
     .m-br { display: none; }
-    @media (max-width: 640px) { .m-br { display: inline; } section { padding: 80px 0; } .section-head { margin-bottom: 40px; } }
+    @media (max-width: 640px) {
+      .m-br { display: inline; }
+      section { padding: 56px 0; }
+      .section-head { margin-bottom: 24px; }
+      .eyebrow { font-size: 10.5px; letter-spacing: .16em; margin-bottom: 6px; }
+      .section-title { font-size: 23px; line-height: 1.32; }
+      .section-desc { margin-top: 8px; font-size: 14.5px; line-height: 1.55; }
+    }
     .note { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
     .sample { text-align: center; font-size: 12.5px; color: #A9A196; margin-top: 12px; }
     .on-dark .sample { color: rgba(255,255,255,.45); }
@@ -713,7 +720,7 @@
     .checks li { position: relative; padding-left: 32px; font-size: 16px; font-weight: 600; color: var(--charcoal); line-height: 1.5; }
     .checks li::before { content: ''; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center; }
     @media (max-width: 860px) {
-      .lg-panel { grid-template-columns: 1fr; grid-template-areas: "head" "mock" "checks"; padding: 52px 0 36px; text-align: center; }
+      .lg-panel { grid-template-columns: 1fr; grid-template-areas: "head" "mock" "checks"; padding: 36px 0 28px; text-align: center; }
       .lg-head h3 { margin-bottom: 22px; }
       .lg-mock { max-width: 440px; width: 100%; margin: 0 auto; text-align: left; }
       .lg-panel .checks { margin: 22px auto 0; text-align: left; width: fit-content; }
@@ -1191,7 +1198,7 @@
       <div class="section-head">
         <p class="eyebrow">From Contract to Settlement</p>
         <h2 class="section-title" id="flow-title">축의금은 기억이 아니라<br>기록으로 남습니다</h2>
-        <p class="section-desc">계약부터 정산까지, 시점마다 카카오톡으로 안내합니다.</p>
+        <p class="section-desc">시점마다 카카오톡으로 안내합니다.</p>
       </div>
       <ol class="tline">
         <li class="tl-row">
@@ -2192,7 +2199,7 @@
         r.className = 'book-row new';
         r.innerHTML = '<span>' + String(no).padStart(3, '0') + '</span><b>' + n[0] + (n[2] ? '<i>' + n[2] + '</i>' : '') + '</b><em>' + n[1].toLocaleString('ko-KR') + '</em>';
         rows.insertBefore(r, rows.firstChild);
-        if (rows.children.length > 3) rows.removeChild(rows.lastChild);
+        while (rows.children.length > 3) rows.removeChild(rows.lastElementChild);
         sum.textContent = total.toLocaleString('ko-KR') + '원';
         cnt.textContent = no + '건';
       }
