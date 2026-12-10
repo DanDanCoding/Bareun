@@ -700,7 +700,7 @@
     .kakao-btn { display: block; margin-top: 10px; padding: 9px; text-align: center; background: #F4F1EC; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: var(--charcoal); }
 
     /* ===== 접수 장부 · 정산 리포트 (스티키 전환) ===== */
-    .ledger { background: var(--paper); }
+    .ledger { background: var(--paper); padding-top: 40px; }
     .ledger .section-head { margin-bottom: 28px; }
     .lg-wrap { position: relative; }
     .switch { position: sticky; top: calc(var(--header-h) + 10px); z-index: 30; display: grid; grid-template-columns: 1fr 1fr; width: min(380px, 100%); margin: 0 auto; padding: 5px; border-radius: 999px; background: rgba(243,233,214,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 24px -14px rgba(28,47,41,.45); }
@@ -762,13 +762,19 @@
     @media (max-width: 640px) { .book-sum div { padding: 10px; } .book-row { padding: 12px 14px; } }
 
     /* ===== 시스템 (7단계) ===== */
-    .system { background: var(--paper); padding-top: 0; }
+    .system { background: var(--paper); padding-bottom: 0; }
+    .part-head { text-align: center; margin-bottom: 18px; }
+    .before { margin-top: 2px; font-size: 14.5px; color: #A9A196; text-decoration: line-through; text-decoration-color: rgba(201,166,107,.8); text-decoration-thickness: 1.5px; }
+    .lg-head .before { margin: -4px 0 10px; }
+    .story-fix { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
+    .story-fix li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--ivory); font-size: 16px; font-weight: 700; color: var(--green); }
+    .story-fix span { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gold); }
     .connector { display: flex; flex-direction: column; align-items: center; }
     .connector::before, .connector::after { content: ''; width: 2px; height: 28px; background: var(--champagne); }
     .connector span { padding: 8px 18px; border-radius: 999px; background: var(--cream); font-size: 14px; font-weight: 700; color: var(--charcoal); }
     .sys-card { max-width: 640px; margin: 0 auto; background: var(--green); border-radius: 28px; padding: 48px 36px 36px; color: #fff; text-align: center; box-shadow: 0 30px 60px -30px rgba(28,47,41,.6); }
-    .sys-card h2 { font-size: clamp(24px, 3.6vw, 32px); font-weight: 700; letter-spacing: -.035em; line-height: 1.4; }
-    .sys-card h2 em { font-style: normal; color: var(--champagne); display: inline-block; border-bottom: 3px solid var(--champagne); padding-bottom: 2px; }
+    .sys-card h3 { font-size: clamp(24px, 3.6vw, 32px); font-weight: 700; letter-spacing: -.035em; line-height: 1.4; }
+    .sys-card h3 em { font-style: normal; color: var(--champagne); display: inline-block; border-bottom: 3px solid var(--champagne); padding-bottom: 2px; }
     .sys-track { margin: 32px 0 0; padding: 24px 18px 18px; border: 1px solid rgba(217,188,140,.35); border-radius: 20px; background: rgba(255,255,255,.04); }
     .steps { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
     .steps::before { content: ''; position: absolute; left: 7%; right: 7%; top: 17px; height: 2px; background: rgba(255,255,255,.18); }
@@ -1137,8 +1143,8 @@
       <a href="#top" class="brand" aria-label="바른 축의대 홈"><img src="img/barun-symbol-champagne.svg" alt="" width="22" height="26">바른 축의대</a>
       <nav class="nav" id="nav">
         <a href="#story">브랜드 소개</a>
+        <a href="#solution">바른 시스템</a>
         <a href="#flow">진행 절차</a>
-        <a href="#ledger">장부 · 리포트</a>
         <a href="#pricing">상품 가격</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
@@ -1169,7 +1175,7 @@
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
-  <p class="hero-band">마음만 바른 게 아니라, <em>과정도 기록으로 남습니다.</em></p>
+  <p class="hero-band">마음뿐 아니라, <em>과정까지 바르게.</em></p>
 
   <!-- ===== 브랜드 ===== -->
   <section class="story" id="story" aria-labelledby="story-title">
@@ -1185,9 +1191,112 @@
           <p>오지 못한 담당자를 대신해 급히 선 가족.<br>명단에 없는 이름, 봉투에 없는 금액.<br>따져 볼 기록 하나 없던 장부.</p>
           <p>누구의 잘못이라기보다, 구조의 한계였습니다.</p>
           <p>저희도 신랑·신부였기에, 더 마음이 쓰였습니다.<br>봉투 하나에 담긴 축하의 무게를 잘 아니까요.<br>그 마음이 온전히 닿기를 바랐습니다.</p>
-          <p>그래서 현장 전문 인력과 개발자 부부가 함께<br><b>사람이 아닌 구조로, 바르게</b> 다시 만들었습니다.<br>비지 않는 자리, 어긋나지 않는 장부,<br>언제든 확인할 수 있는 기록.</p>
-          <p>축하하러 온 마음이 두 분께 바르게 닿도록,<br>바른이 곁에서 함께하겠습니다.</p>
+          <p>그래서 현장 전문 인력과 개발자 부부가 함께<br><b>사람이 아닌 구조로, 바르게</b> 다시 만들었습니다.</p>
+          <ol class="story-fix">
+            <li><span>01</span>비지 않는 자리</li>
+            <li><span>02</span>어긋나지 않는 장부</li>
+            <li><span>03</span>언제든 확인할 수 있는 기록</li>
+          </ol>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 바른 시스템 ===== -->
+  <section class="system" id="solution" aria-labelledby="solution-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our Solution</p>
+        <h2 class="section-title" id="solution-title">그래서,<br class="m-br"> 구조부터 바꿨습니다</h2>
+        <p class="section-desc">현장에서 본 세 가지 문제를<br class="m-br"> 자체 개발 운영 시스템으로 풀었습니다.</p>
+      </div>
+      <div class="part-head">
+        <p class="lg-tag">01 · 비지 않는 자리</p>
+        <p class="before"><span class="sr-only">이전에는: </span>오지 못한 담당자, 급히 선 가족</p>
+      </div>
+      <div class="sys-card">
+        <h3>예약 누락 · 빈자리,<br><em>단계마다 미리 막습니다</em></h3>
+        <div class="sys-track" aria-hidden="true">
+          <ol class="steps" id="sysSteps">
+            <li><i></i>상담</li><li><i></i>계약</li><li><i></i>배정</li><li><i></i>설문</li><li><i></i>잔금</li><li><i></i>당일</li><li><i></i>자료</li>
+          </ol>
+          <p class="sys-alert"><span id="sysMsg">예약 상담 접수</span></p>
+        </div>
+        <p class="sys-desc">자체 개발 운영 시스템으로 모든 예식을 같은 기준으로 관리해, 사람이 놓칠 수 있는 부분까지 대비합니다.</p>
+        <ul class="sys-grid">
+          <li>인력 일정 기반<br>담당자 배정</li>
+          <li>계약금 · 설문 · 잔금<br>단계별 체크</li>
+          <li>결원 대비<br>예비 인력 대기</li>
+          <li>전날 고객 · 담당자<br>재안내</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 접수 장부 · 정산 리포트 ===== -->
+  <section class="ledger" id="ledger" aria-label="접수 장부와 정산 리포트">
+    <div class="container">
+      <div class="lg-wrap">
+        <nav class="switch" id="lgSwitch" aria-label="접수 장부, 정산 리포트">
+          <a href="#lg-book" class="on"><small>예식 중</small>접수 장부</a>
+          <a href="#lg-report"><small>예식 후</small>정산 리포트</a>
+        </nav>
+
+        <article class="lg-panel" id="lg-book" aria-labelledby="lg-book-t">
+          <div class="lg-head">
+            <p class="lg-tag">02 · 어긋나지 않는 장부</p>
+            <p class="before"><span class="sr-only">이전에는: </span>명단에 없는 이름, 봉투에 없는 금액</p>
+            <h3 id="lg-book-t">접수하는 그 자리에서<br>한 건씩 바로 기록합니다</h3>
+          </div>
+          <div class="lg-mock">
+            <div class="book" aria-hidden="true">
+              <div class="book-head">접수 장부<small>✓ 저장됨</small></div>
+              <div class="book-sum">
+                <div>현금(봉투) 합계<b id="bkSum">9,850,000원</b></div>
+                <div>접수<b id="bkCnt">86건</b></div>
+                <div>식권<b>71장</b></div>
+                <div>이체 · 직접<b>6 · 2건</b></div>
+              </div>
+              <div id="bkRows">
+                <div class="book-row"><span>086</span><b>박민수</b><em>100,000</em></div>
+                <div class="book-row"><span>085</span><b>이서연<i>이체</i></b><em>50,000</em></div>
+                <div class="book-row"><span>084</span><b>최지훈</b><em>200,000</em></div>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
+          </div>
+          <ul class="checks">
+            <li>봉투마다 고유번호</li>
+            <li>합계 · 건수 자동 집계</li>
+            <li>봉투 · 계좌이체 구분</li>
+          </ul>
+        </article>
+
+        <article class="lg-panel" id="lg-report" aria-labelledby="lg-report-t">
+          <div class="lg-head">
+            <p class="lg-tag">03 · 언제든 확인할 수 있는 기록</p>
+            <p class="before"><span class="sr-only">이전에는: </span>따져 볼 기록 하나 없던 장부</p>
+            <h3 id="lg-report-t">과정은 생중계로,<br>결과는 리포트로 남깁니다</h3>
+          </div>
+          <div class="lg-mock">
+            <div class="phone" aria-hidden="true">
+              <div class="phone-top"><b>정산 리포트</b><small>바른 축의대</small></div>
+              <div class="phone-body">
+                <div class="rp-total"><small>신부 측 축의금 합계</small><strong>2,300,000원</strong>
+                  <div class="rp-stats"><div><b>18건</b><span>접수</span></div><div><b>18장</b><span>식권</span></div><div><b>3개</b><span>화환</span></div></div>
+                </div>
+                <div class="rp-seg"><span class="on">본인 측</span><span>부모님 측</span></div>
+                <div class="rp-links"><span>엑셀 받기</span><span>PDF 받기</span><span class="lt">▶ 녹화 영상</span><span class="lt">화환 사진</span></div>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
+          </div>
+          <ul class="checks">
+            <li>접수부터 인계까지 라이브 녹화</li>
+            <li>연락처 뒤 4자리로 여는 리포트</li>
+            <li>엑셀 · PDF · 영상 · 화환 사진</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -1196,9 +1305,9 @@
   <section class="flow" id="flow" aria-labelledby="flow-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">From Contract to Settlement</p>
-        <h2 class="section-title" id="flow-title">축의금은 기억이 아니라<br>기록으로 남습니다</h2>
-        <p class="section-desc">시점마다 카카오톡으로 안내합니다.</p>
+        <p class="eyebrow">How We Work</p>
+        <h2 class="section-title" id="flow-title">계약부터 정산까지,<br>시점마다 먼저 알려드려요</h2>
+        <p class="section-desc">결혼식 축의대 대행, 이렇게 진행됩니다.</p>
       </div>
       <ol class="tline">
         <li class="tl-row">
@@ -1266,107 +1375,13 @@
     </div>
   </section>
 
-  <!-- ===== 접수 장부 · 정산 리포트 ===== -->
-  <section class="ledger" id="ledger" aria-labelledby="ledger-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Ledger &amp; Report</p>
-        <h2 class="section-title" id="ledger-title">종이 장부 대신,<br>접수 장부와 정산 리포트</h2>
-      </div>
-      <div class="lg-wrap">
-        <nav class="switch" id="lgSwitch" aria-label="접수 장부, 정산 리포트">
-          <a href="#lg-book" class="on"><small>예식 중</small>접수 장부</a>
-          <a href="#lg-report"><small>예식 후</small>정산 리포트</a>
-        </nav>
-
-        <article class="lg-panel" id="lg-book" aria-labelledby="lg-book-t">
-          <div class="lg-head">
-            <p class="lg-tag">예식 중 · 접수 장부</p>
-            <h3 id="lg-book-t">접수하는 그 자리에서<br>한 건씩 바로 기록</h3>
-          </div>
-          <div class="lg-mock">
-            <div class="book" aria-hidden="true">
-              <div class="book-head">접수 장부<small>✓ 저장됨</small></div>
-              <div class="book-sum">
-                <div>현금(봉투) 합계<b id="bkSum">9,850,000원</b></div>
-                <div>접수<b id="bkCnt">86건</b></div>
-                <div>식권<b>71장</b></div>
-                <div>이체 · 직접<b>6 · 2건</b></div>
-              </div>
-              <div id="bkRows">
-                <div class="book-row"><span>086</span><b>박민수</b><em>100,000</em></div>
-                <div class="book-row"><span>085</span><b>이서연<i>이체</i></b><em>50,000</em></div>
-                <div class="book-row"><span>084</span><b>최지훈</b><em>200,000</em></div>
-              </div>
-            </div>
-            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
-          </div>
-          <ul class="checks">
-            <li>봉투마다 고유번호</li>
-            <li>합계 · 건수 자동 집계</li>
-            <li>봉투 · 계좌이체 구분</li>
-          </ul>
-        </article>
-
-        <article class="lg-panel" id="lg-report" aria-labelledby="lg-report-t">
-          <div class="lg-head">
-            <p class="lg-tag">예식 후 · 정산 리포트</p>
-            <h3 id="lg-report-t">예식이 끝난 뒤에도<br>휴대폰 하나로 확인</h3>
-          </div>
-          <div class="lg-mock">
-            <div class="phone" aria-hidden="true">
-              <div class="phone-top"><b>정산 리포트</b><small>바른 축의대</small></div>
-              <div class="phone-body">
-                <div class="rp-total"><small>신부 측 축의금 합계</small><strong>2,300,000원</strong>
-                  <div class="rp-stats"><div><b>18건</b><span>접수</span></div><div><b>18장</b><span>식권</span></div><div><b>3개</b><span>화환</span></div></div>
-                </div>
-                <div class="rp-seg"><span class="on">본인 측</span><span>부모님 측</span></div>
-                <div class="rp-links"><span>엑셀 받기</span><span>PDF 받기</span><span class="lt">▶ 녹화 영상</span><span class="lt">화환 사진</span></div>
-              </div>
-            </div>
-            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
-          </div>
-          <ul class="checks">
-            <li>연락처 뒤 4자리로 열람</li>
-            <li>본인 측 · 부모님 측 손님 분류</li>
-            <li>엑셀 · PDF · 영상 · 화환 사진</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 바른 시스템 ===== -->
-  <section class="system" id="solution" aria-labelledby="solution-title">
-    <div class="container">
-      <div class="connector" aria-hidden="true"><span>이 모든 과정은 시스템으로 ↓</span></div>
-      <div class="sys-card">
-        <p class="eyebrow">Our System</p>
-        <h2 id="solution-title">예약 누락 · 빈자리,<br><em>단계마다 미리 막습니다</em></h2>
-        <div class="sys-track" aria-hidden="true">
-          <ol class="steps" id="sysSteps">
-            <li><i></i>상담</li><li><i></i>계약</li><li><i></i>배정</li><li><i></i>설문</li><li><i></i>잔금</li><li><i></i>당일</li><li><i></i>자료</li>
-          </ol>
-          <p class="sys-alert"><span id="sysMsg">예약 상담 접수</span></p>
-        </div>
-        <p class="sys-desc">자체 개발 운영 시스템으로 모든 예식을 같은 기준으로 관리해, 사람이 놓칠 수 있는 부분까지 대비합니다.</p>
-        <ul class="sys-grid">
-          <li>인력 일정 기반<br>담당자 배정</li>
-          <li>계약금 · 설문 · 잔금<br>단계별 체크</li>
-          <li>결원 대비<br>예비 인력 대기</li>
-          <li>전날 고객 · 담당자<br>재안내</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== 서비스 구성 ===== -->
   <section id="service" class="service" aria-labelledby="service-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Service</p>
         <h2 class="section-title" id="service-title">서비스 구성</h2>
-        <p class="section-desc">축의대 대행, 접수부터 자료까지<br>모든 상품에 기본 포함됩니다.</p>
+        <p class="section-desc">지금까지 보신 모든 과정이<br>모든 상품에 기본 포함됩니다.</p>
       </div>
       <div class="svc-cards">
         <article class="svc-card">
@@ -1415,7 +1430,7 @@
       <div class="section-head">
         <p class="eyebrow">Pricing</p>
         <h2 class="section-title" id="pricing-title">상품 가격</h2>
-        <p class="section-desc">축의대 업체 가격, 숨김없이 공개합니다.<br><b>2027년 2월 28일까지 계약</b>하면 예식일과 관계없이 오픈가가 적용됩니다.</p>
+        <p class="section-desc">축의대 업체 가격도 바르게, 숨김없이 공개합니다.<br><b>2027년 2월 28일까지 계약</b>하면 예식일과 관계없이 오픈가가 적용됩니다.</p>
       </div>
       <div class="plans">
         <article class="plan">
@@ -1489,7 +1504,7 @@
       <div class="section-head">
         <p class="eyebrow">Our Responsibility</p>
         <h2 class="section-title" id="guarantee-title">문제가 생기면,<br>약속한 기준대로 책임집니다</h2>
-        <p class="section-desc">책임 기준은 계약 전에 미리, 계약서에 명시해 둡니다.</p>
+        <p class="section-desc">만에 하나 생길 일까지,<br class="m-br"> 기준은 계약 전에 계약서로 정해 둡니다.</p>
       </div>
       <div class="resp">
         <div class="resp-card"><small>당사 과실로 인한</small><h3>분실 · 도난</h3><p>피해금액 전액 배상</p></div>
@@ -1561,7 +1576,7 @@
       <div class="section-head">
         <p class="eyebrow">Reservation</p>
         <h2 class="section-title" id="reserve-title">예약 · 문의</h2>
-        <p class="section-desc">부산·광주 축의대 업체, 바른 축의대<br>카카오톡으로 편하게 상담하세요.</p>
+        <p class="section-desc">축하하러 온 마음이 두 분께 바르게 닿도록,<br>바른이 곁에서 함께하겠습니다.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="예상 견적, 예약 문의">
@@ -2223,7 +2238,7 @@
     // 섹션이 화면에 들어오면 스르륵 나타나기
     (function () {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var sel = '.section-head, .tl-row, .lg-panel, .sys-card, .svc-card, .plan, .disc-wrap, .resp > *, .faq-list details, .tabs';
+      var sel = '.section-head, .part-head, .tl-row, .lg-panel, .sys-card, .svc-card, .plan, .disc-wrap, .resp > *, .faq-list details, .tabs';
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
