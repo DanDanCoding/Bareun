@@ -860,7 +860,7 @@
     .disc dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: var(--green); }
     .disc > p { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
     .disc > p b { color: var(--charcoal); }
-    @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } .plan.featured { order: -1; } }
+    @media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
     @media (max-width: 560px) { .disc dl { grid-template-columns: 1fr 1fr; } .disc-wrap { padding: 22px 16px 18px; } }
 
     /* ===== 책임 ===== */
@@ -959,7 +959,7 @@
     .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .rv.in { opacity: 1; transform: none; }
     /* 어바웃: 제목 타자기 + 문단이 스크롤에 맞춰 한 줄씩 */
-    .rv.rv-story { transform: translateY(14px); filter: blur(3px); transition: opacity 1.9s ease, transform 1.9s cubic-bezier(.2,.7,.2,1), filter 1.7s ease; transition-delay: var(--d, 0s); }
+    .rv.rv-story { transform: translateY(14px); filter: blur(3px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1), filter .9s ease; transition-delay: var(--d, 0s); }
     .rv.rv-story.in { transform: none; filter: none; }
     .rv.rv-type { opacity: 0; transform: none; filter: none; transition: none; }
     .rv.rv-type.in { opacity: 1; }
@@ -2246,9 +2246,9 @@
         var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
         var i = 0;
         (function step() {
-          if (i >= chars.length) { setTimeout(function () { caret.classList.add('done'); }, 1100); setTimeout(done, 200); return; }
+          if (i >= chars.length) { setTimeout(function () { caret.classList.add('done'); }, 700); setTimeout(done, 80); return; }
           var c = chars[i++]; c.classList.add('on'); c.after(caret);
-          setTimeout(step, c.textContent === ',' || c.textContent === '.' ? 160 : 55);
+          setTimeout(step, c.textContent === ',' || c.textContent === '.' ? 90 : 30);
         })();
       }
       var ready = false, queue = [], busy = false;
@@ -2256,7 +2256,7 @@
         if (!ready || busy || !queue.length) return;
         busy = true;
         queue.shift().classList.add('in');
-        setTimeout(function () { busy = false; flush(); }, 550);
+        setTimeout(function () { busy = false; flush(); }, 220);
       }
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
@@ -2265,14 +2265,14 @@
           if (t.classList.contains('rv-type')) {
             var eb = t.previousElementSibling;
             if (eb) { io.unobserve(eb); eb.classList.add('in'); }
-            setTimeout(function () { t.classList.add('in'); typeOut(t, function () { ready = true; flush(); }); }, 450);
+            setTimeout(function () { t.classList.add('in'); typeOut(t, function () { ready = true; flush(); }); }, 150);
           } else t.classList.add('in');
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
       // 문단은 화면 아래쪽 1/4 위로 올라와야 하나씩 나타난다
       var ioStory = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { ioStory.unobserve(e.target); queue.push(e.target); flush(); } });
-      }, { rootMargin: '0px 0px -25% 0px', threshold: 0 });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
       targets.forEach(function (el) {
         el.classList.add('rv');
         (el.classList.contains('rv-story') && !el.classList.contains('eyebrow') ? ioStory : io).observe(el);
