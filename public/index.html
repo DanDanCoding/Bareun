@@ -881,7 +881,7 @@
     .proof h3 { font-size: 17px; font-weight: 700; line-height: 1.55; }
     .proof h3 em { font-style: normal; color: var(--champagne); }
     .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 12px; }
-    .chips li { padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 14px; font-weight: 600; }
+    .chips li { display: inline-flex; gap: 5px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 14px; font-weight: 600; }
     .proof p { font-size: 13.5px; color: rgba(255,255,255,.65); }
     .excl { border: 1.5px dashed rgba(217,188,140,.45); border-radius: 18px; }
     .excl summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; font-weight: 700; color: var(--champagne); cursor: pointer; font-size: 15.5px; }
@@ -894,7 +894,8 @@
 
     /* ===== FAQ ===== */
     .faq-sec { background: var(--ivory); }
-    .faq-list { display: grid; gap: 12px; max-width: 720px; margin: 0 auto; }
+    .faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; margin: 0 auto; }
+    .faq-list details, .faq-list .answer { min-width: 0; }
     .faq-list details { background: var(--paper); border-radius: 18px; border: 1px solid var(--line); transition: box-shadow .2s; }
     .faq-list details[open] { box-shadow: var(--shadow); }
     .faq-list summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; font-size: 16px; font-weight: 700; color: var(--charcoal); cursor: pointer; }
@@ -907,7 +908,7 @@
     .faq-table caption { text-align: left; font-weight: 700; color: var(--charcoal); font-size: 14px; padding-bottom: 8px; }
     .faq-table th, .faq-table td { padding: 9px 10px; white-space: nowrap; }
     .faq-table tbody th { width: auto; }
-    @media (max-width: 640px) { .faq-list summary { padding: 18px 18px; font-size: 15px; } .faq-list .answer { padding: 0 18px 18px; font-size: 14.5px; } }
+    @media (max-width: 640px) { .faq-table th, .faq-table td { white-space: normal; padding: 8px 6px; font-size: 12.5px; word-break: keep-all; } .faq-table tr > :nth-child(3) { white-space: nowrap; } .faq-list summary { padding: 18px 18px; font-size: 15px; } .faq-list .answer { padding: 0 18px 18px; font-size: 14.5px; } }
 
     /* ===== 예약 · 견적 ===== */
     .reserve { background: var(--paper); }
@@ -1332,7 +1333,7 @@
           </div>
           <ul class="checks">
             <li>접수부터 인계까지 라이브 녹화</li>
-            <li>연락처 뒤 4자리로 여는 리포트</li>
+            <li>본인 측 · 부모님 측 손님 분류</li>
             <li>엑셀 · PDF · 영상 · 화환 사진</li>
           </ul>
         </article>
@@ -1459,7 +1460,7 @@
       <div class="marquee rev"><ul class="mq-track"><li><a class="rv-card" href="https://blog.naver.com/taxjii/224502929950" target="_blank" rel="sponsored noopener"><q>카카오 채널로 상담을 받았는데, 상담해 주시는 분이 정말 친절하셨어요.</q><span class="who">t**** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/hyun-115/224502733948" target="_blank" rel="sponsored noopener"><q>제가 못챙겨도 알아서 다 해주시는게 얼마나 감사한 지 ㅎ.ㅎ</q><span class="who">현* · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/ssm156/224503037484" target="_blank" rel="sponsored noopener"><q>아묻따 오픈채팅으로 상담 받았는데 정말 친절하시고 답장 빨리 해주십니다 굳굳</q><span class="who">헤** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/kangyebibi/224502933457" target="_blank" rel="sponsored noopener"><q>축하하러 와주신 분들과 인사도 나누고, 가족들도 조금 더 편하게 예식을 즐길 수 있도록 축의대는 전문 업체에 맡기기로 했답니다!</q><span class="who">k********* · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/ilillilillii/224508793028" target="_blank" rel="sponsored noopener"><q>덕분에 예식 직후 예식장 뷔페 비용과 잔금을 계산하고 정산할 때 헷갈릴 일 없이 아주 빠르고 수월하게 마무리할 수 있었습니다.</q><span class="who">구*** · 본식 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/gajeonwang/224502556406" target="_blank" rel="sponsored noopener"><q>축의금, 식권, 계좌이체 하객까지 전부 관리해주니까 본식 때 신경쓸 부분이 하나 바로 줄어버렸다는 것..</q><span class="who">찬** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/taxjii/224502929950" target="_blank" rel="sponsored noopener"><q>바른축의대는 책임 기준이 계약서에 명시되어 있고, 영상 녹화와 장부, 서명 서류로 사실관계를 확인하는 구조라서 믿음이 갔어요.</q><span class="who">t**** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/president_of_fingpr/224502713980" target="_blank" rel="sponsored noopener"><q>단일 기준 2인 1조임에도 불구하고 최대 할인시 28만원!</q><span class="who">핑프나라 대** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/ssm156/224503037484" target="_blank" rel="sponsored noopener"><q>부모님 세대에서는 신뢰를 잘 못 하시더라고요 그래도 바른축의대 운영방식과 제가 상담하면서 나눴던 내용 보여드리니 흔쾌히 승낙하셨습니다 ㅎㅎ</q><span class="who">헤** · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/2lo22o7/224502605010" target="_blank" rel="sponsored noopener"><q>이제 축의대 걱정은 한시름 덜었네욥...😆</q><span class="who">코* · 계약 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/ilillilillii/224508793028" target="_blank" rel="sponsored noopener"><q>축의대를 맡아줄 지인을 찾느라 애쓸 필요도 없었고, 친척과 지인분들 역시 로비에서 대기하지 않고 홀 안으로 들어가 처음부터 끝까지 편안하게 결혼식을 지켜보고 가셨다는 점이 가장 뿌듯했습니다.</q><span class="who">구*** · 본식 후기<i class="ad">할인 제공</i></span></a></li><li><a class="rv-card" href="https://blog.naver.com/samjulpick/224502696912" target="_blank" rel="sponsored noopener"><q>예약방법도 크게 어렵진 않고 오픈 카톡으로 요청하니까 답변도 엄청 빨랐음!</q><span class="who">s******* · 계약 후기<i class="ad">할인 제공</i></span></a></li></ul></div>
     </div>
     <div class="container">
-      <p class="note rv-disclose">모든 후기는 바른 축의대가 <b>후기 할인(페이백)을 제공</b>한 고객이 직접 작성한 블로그 글에서 발췌했습니다. 카드를 누르면 원문으로 이동합니다.</p>
+      <p class="note rv-disclose">모든 후기는 바른 축의대가 <b>후기 할인(페이백)을 제공</b>한 고객이 직접 작성한 블로그 글에서 발췌했습니다.<br>카드를 누르면 원문으로 이동합니다.</p>
     </div>
   </section>
 
@@ -1551,60 +1552,15 @@
         <div class="resp-card"><small>당사 귀책의</small><h3>금액 오류</h3><p>착오금액 배상<br>+ 서비스 비용 환불</p></div>
         <div class="resp-card"><small>식권 관리 소홀로 생긴</small><h3>식권 피해</h3><p>확인된 피해분 보상</p></div>
         <div class="proof">
-          <h3>말로만 책임지지 않습니다. <em>기록으로 사실을 확인합니다.</em></h3>
+          <h3>말로만 책임지지 않습니다.<br><em>기록으로 사실을 확인합니다.</em></h3>
           <ul class="chips"><li>🎥 접수 · 인계 영상</li><li>📒 접수 장부</li><li>📝 인수확인서</li></ul>
-          <p>녹화 영상은 링크를 받은 분만 볼 수 있으며, 3개월간 보관합니다.</p>
+          <p>녹화 영상은 링크를 받은 분만 볼 수 있으며,<br>3개월간 보관합니다.</p>
         </div>
         <details class="excl">
           <summary>이런 경우는 책임 범위에서 제외돼요</summary>
           <ul><li>하객이 봉투에 잘못 적은 경우</li><li>인계 완료 후 분실</li><li>천재지변 등 불가항력</li></ul>
         </details>
       </div>
-    </div>
-  </section>
-
-
-  <!-- ===== FAQ ===== -->
-  <section class="faq-sec" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">FAQ</p>
-        <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
-      </div>
-          <div class="faq-list">
-          <details>
-            <summary>축의대 업체 비용은 얼마인가요?</summary>
-            <div class="answer"><p>한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 오픈가는 2027년 2월 28일까지 계약하면 예식일과 관계없이 적용됩니다. 이 밖의 추가 비용은 봉투 접수량 초과와 지역별 출장비뿐입니다.</p><div class="table-wrap faq-table"><table><caption>상품별 가격 (예식 1건, 오픈가 기준)</caption><thead><tr><th scope="col">상품</th><th scope="col">인원</th><th scope="col">오픈가</th><th scope="col">기본 접수</th><th scope="col">초과 시</th></tr></thead><tbody><tr><th scope="row">단일</th><td>2인 · 한 측</td><td>31만 원</td><td>200건</td><td>10만 원</td></tr><tr><th scope="row">양가</th><td>4인 · 양측</td><td>60만 원</td><td>한 측 200건</td><td>10만 원 (한 측이라도 초과 시)</td></tr><tr><th scope="row">라이트</th><td>1인 · 한 측</td><td>18만 원</td><td>100건</td><td>5만 원</td></tr></tbody></table></div></div>
-          </details>
-          <details>
-            <summary>어떤 상품을 선택하면 되나요?</summary>
-            <div class="answer"><p>한쪽(신랑 측 또는 신부 측)만 운영하시면 단일, 양가 모두 운영하시면 양가를 추천드립니다. 하객이 적은 소규모·야외 예식은 라이트(한 측 봉투 100건까지)로도 충분합니다.</p></div>
-          </details>
-          <details>
-            <summary>축의금 받는 사람을 지인에게 맡기는 것과 무엇이 다른가요?</summary>
-            <div class="answer"><p>가장 큰 차이는 기록과 책임입니다. 바른 축의대는 봉투마다 고유번호를 붙여 접수 장부에 기록하고, 접수부터 인계까지 유튜브 라이브로 녹화하며, 인수자의 전자 확인을 받아 인계합니다. 당사 과실로 인한 분실·도난은 전액 배상하며, 사례비를 고민하거나 지인에게 부담을 드릴 필요도 없습니다.</p></div>
-          </details>
-          <details>
-            <summary>예약은 어떻게 확정되나요?</summary>
-            <div class="answer"><p>전자계약서를 체결하고 계약금을 입금하시면 확정됩니다. 계약금은 라이트·단일 10만 원, 양가 20만 원이며, 잔금은 예식 전날까지 납부해 주시면 됩니다. 상담은 카카오 채널에서 받습니다.</p></div>
-          </details>
-          <details>
-            <summary>예식 전에 미리 정할 것이 있나요?</summary>
-            <div class="answer"><p>D-14 사전 설문에서 정해 주시면 당일 그대로 반영됩니다. 정산 방식, 인수자, 응대 컨셉(지인처럼 자연스러운 응대 등), 추가 식권 배부 기준, 계좌이체 하객 식권 처리, 답례금·답례품 여부를 고르실 수 있고, 맡기실 물품은 계약 후 보관·인계 방식을 협의합니다.</p></div>
-          </details>
-          <details>
-            <summary>계좌이체로 축의하는 하객은 식권을 어떻게 받나요?</summary>
-            <div class="answer"><p>사전 설문에서 두 방식 중 고르실 수 있습니다. 이체내역을 확인한 뒤 식권을 드리거나, 확인 없이 바로 배부합니다.</p></div>
-          </details>
-          <details>
-            <summary>취소하면 환불받을 수 있나요?</summary>
-            <div class="answer"><p>예식 60일 전까지는 전액 환불됩니다. 59~30일 전은 50% 환불되며, 29일 이내에는 환불이 어렵지만 예식일 변경을 1회 무료로 도와드립니다.</p></div>
-          </details>
-          <details>
-            <summary>현금영수증 발급이 가능한가요?</summary>
-            <div class="answer"><p>네, 관련 법령에 따라 예식 후 발급해 드립니다.</p></div>
-          </details>
-          </div>
     </div>
   </section>
 
@@ -1741,6 +1697,51 @@
           <button type="button" class="pk-done" data-done>확인</button>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-sec" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      </div>
+          <div class="faq-list">
+          <details>
+            <summary>축의대 업체 비용은 얼마인가요?</summary>
+            <div class="answer"><p>한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 오픈가는 2027년 2월 28일까지 계약하면 예식일과 관계없이 적용됩니다. 이 밖의 추가 비용은 봉투 접수량 초과와 지역별 출장비뿐입니다.</p><div class="table-wrap faq-table"><table><caption>상품별 가격 (예식 1건, 오픈가 기준)</caption><thead><tr><th scope="col">상품</th><th scope="col">인원</th><th scope="col">오픈가</th><th scope="col">기본 접수</th><th scope="col">초과 시</th></tr></thead><tbody><tr><th scope="row">단일</th><td>2인 · 한 측</td><td>31만 원</td><td>200건</td><td>10만 원</td></tr><tr><th scope="row">양가</th><td>4인 · 양측</td><td>60만 원</td><td>한 측 200건</td><td>10만 원 (한 측이라도 초과 시)</td></tr><tr><th scope="row">라이트</th><td>1인 · 한 측</td><td>18만 원</td><td>100건</td><td>5만 원</td></tr></tbody></table></div></div>
+          </details>
+          <details>
+            <summary>어떤 상품을 선택하면 되나요?</summary>
+            <div class="answer"><p>한쪽(신랑 측 또는 신부 측)만 운영하시면 단일, 양가 모두 운영하시면 양가를 추천드립니다. 하객이 적은 소규모·야외 예식은 라이트(한 측 봉투 100건까지)로도 충분합니다.</p></div>
+          </details>
+          <details>
+            <summary>축의금 받는 사람을 지인에게 맡기는 것과 무엇이 다른가요?</summary>
+            <div class="answer"><p>가장 큰 차이는 기록과 책임입니다. 바른 축의대는 봉투마다 고유번호를 붙여 접수 장부에 기록하고, 접수부터 인계까지 유튜브 라이브로 녹화하며, 인수자의 전자 확인을 받아 인계합니다. 당사 과실로 인한 분실·도난은 전액 배상하며, 사례비를 고민하거나 지인에게 부담을 드릴 필요도 없습니다.</p></div>
+          </details>
+          <details>
+            <summary>예약은 어떻게 확정되나요?</summary>
+            <div class="answer"><p>전자계약서를 체결하고 계약금을 입금하시면 확정됩니다. 계약금은 라이트·단일 10만 원, 양가 20만 원이며, 잔금은 예식 전날까지 납부해 주시면 됩니다. 상담은 카카오 채널에서 받습니다.</p></div>
+          </details>
+          <details>
+            <summary>예식 전에 미리 정할 것이 있나요?</summary>
+            <div class="answer"><p>D-14 사전 설문에서 정해 주시면 당일 그대로 반영됩니다. 정산 방식, 인수자, 응대 컨셉(지인처럼 자연스러운 응대 등), 추가 식권 배부 기준, 계좌이체 하객 식권 처리, 답례금·답례품 여부를 고르실 수 있고, 맡기실 물품은 계약 후 보관·인계 방식을 협의합니다.</p></div>
+          </details>
+          <details>
+            <summary>계좌이체로 축의하는 하객은 식권을 어떻게 받나요?</summary>
+            <div class="answer"><p>사전 설문에서 두 방식 중 고르실 수 있습니다. 이체내역을 확인한 뒤 식권을 드리거나, 확인 없이 바로 배부합니다.</p></div>
+          </details>
+          <details>
+            <summary>취소하면 환불받을 수 있나요?</summary>
+            <div class="answer"><p>예식 60일 전까지는 전액 환불됩니다. 59~30일 전은 50% 환불되며, 29일 이내에는 환불이 어렵지만 예식일 변경을 1회 무료로 도와드립니다.</p></div>
+          </details>
+          <details>
+            <summary>현금영수증 발급이 가능한가요?</summary>
+            <div class="answer"><p>네, 관련 법령에 따라 예식 후 발급해 드립니다.</p></div>
+          </details>
+          </div>
     </div>
   </section>
 
