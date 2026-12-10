@@ -758,7 +758,7 @@
     @media (max-width: 640px) { .book-sum div { padding: 10px; } .book-row { padding: 12px 14px; } }
 
     /* ===== 시스템 (7단계) ===== */
-    .system { background: var(--paper); padding-bottom: 0; }
+    .system { background: var(--paper); }
     .part-head { text-align: center; margin-bottom: 18px; }
     .story-fix { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
     .story-fix li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: var(--ivory); font-size: 16px; font-weight: 700; color: var(--green); }
@@ -1017,6 +1017,121 @@
     }
     @media (prefers-reduced-motion: reduce) { .tline::after, .tl-row::before, .tl-when, .tl-body { transition: none; } }
 
+    /* ===== 바른 시스템: 7 포인트 ===== */
+    .system { padding-bottom: 88px; }
+    .system .section-title em { font-style: normal; color: var(--gold); }
+    .pts { max-width: 920px; margin: 0 auto; }
+    .pt { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 80px 0; border-top: 1px dashed var(--line); }
+    .pt:nth-child(even) .pt-head { order: 2; }
+    .pt-no { font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--gold); margin-bottom: 14px; }
+    .pt-head h3 { font-size: clamp(25px, 3.3vw, 36px); font-weight: 700; letter-spacing: -.035em; line-height: 1.32; color: var(--green); word-break: keep-all; }
+    .pt-head h3 em { display: block; font-style: normal; color: #A8854A; }
+    .pt-sub { margin-top: 14px; font-size: 15px; color: var(--muted); word-break: keep-all; }
+    .ph { max-width: 330px; margin: 0 auto; background: #FBF9F5; border: 8px solid #fff; border-radius: 38px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 34px 60px -30px rgba(28,47,41,.45); font-size: 13.5px; color: var(--charcoal); text-align: left; }
+    .ph-top { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 0 12px; font-size: 14px; font-weight: 700; color: var(--green); }
+    .ph-top i { width: 26px; height: 26px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+    .ph-in { padding: 4px 16px 20px; }
+    .ph-h { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+    .ph-h b { display: block; font-size: 16px; }
+    .ph-h small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .bdg { padding: 3px 9px; border-radius: 7px; background: #E6EEE9; color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .bdg.dk { background: var(--green); color: var(--champagne); }
+    /* 01 진행 현황 */
+    .vsteps { list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px 14px; }
+    .vsteps li { position: relative; display: grid; grid-template-columns: 22px 34px 1fr; align-items: center; gap: 10px; padding: 9px 0; color: #B5AEA3; transition: color .35s; }
+    .vsteps li + li::before { content: ''; position: absolute; left: 10px; top: -9px; height: 18px; width: 2px; background: var(--line); transition: background .35s; }
+    .vsteps i { position: relative; z-index: 1; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #D8CDB8; background: #fff; display: grid; place-items: center; transition: background .35s, border-color .35s, box-shadow .35s; }
+    .vsteps b { font-size: 12.5px; color: #C9B48E; transition: color .35s; }
+    .vsteps span { font-size: 13px; }
+    .vsteps li.done { color: var(--charcoal); }
+    .vsteps li.done b { color: #A8854A; }
+    .vsteps li.done i { background: var(--green); border-color: var(--green); }
+    .vsteps li.done i::after { content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+    .vsteps li.done + li.done::before { background: var(--green); }
+    .vsteps li.cur i { box-shadow: 0 0 0 5px rgba(201,166,107,.32); }
+    .vsteps li.cur span { font-weight: 700; }
+    /* 02 카톡 계약 */
+    .chat { background: #ECE5D8; padding: 14px 14px 20px; }
+    .chat-from { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .ak { width: 84%; background: #fff; border-radius: 14px; overflow: hidden; }
+    .ak-top { display: flex; justify-content: space-between; padding: 7px 12px; background: var(--cream); font-size: 11.5px; font-weight: 700; color: #8A6A35; }
+    .ak-body { padding: 10px 12px 12px; font-size: 12.5px; line-height: 1.6; }
+    .ak-body strong { display: block; }
+    .ak-btn { display: block; margin-top: 9px; padding: 8px; border-radius: 9px; background: var(--cream); text-align: center; font-weight: 700; color: var(--green); }
+    .chat-me { text-align: right; margin: 10px 0; }
+    .chat-me span { display: inline-block; padding: 8px 14px; border-radius: 14px; background: var(--green); color: #fff; font-size: 12.5px; }
+    /* 폼 공통 */
+    .fl { font-size: 11.5px; color: var(--muted); margin: 10px 0 5px; }
+    .fi { position: relative; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+    .fi u { position: absolute; right: 12px; text-decoration: none; color: var(--muted); }
+    .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chips2 span, .seg2 span { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12.5px; }
+    .chips2 span.on, .seg2 span.on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+    .seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .seg2 span { border-radius: 11px; text-align: center; padding: 10px 4px; }
+    .fnote { margin-top: 14px; padding: 10px 12px; border-radius: 11px; background: #F6EFE2; font-size: 12px; color: #8A6A35; }
+    .fbtn { margin-top: 12px; padding: 12px 4px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; text-align: center; font-size: 13px; }
+    .sv-bar { height: 5px; border-radius: 9px; background: #EFE9DD; margin-bottom: 4px; }
+    .sv-bar i { display: block; width: 75%; height: 100%; border-radius: 9px; background: var(--champagne); }
+    /* 04 장부 + 검산 */
+    .ph .book { box-shadow: none; border-radius: 16px; }
+    .ph .book-head { padding: 13px 14px; font-size: 14.5px; }
+    .ph .book-sum { grid-template-columns: 1.5fr 1fr 1fr 1.1fr; }
+    .ph .book-sum div { padding: 9px 8px; font-size: 10.5px; }
+    .ph .book-sum b { font-size: 12.5px; white-space: nowrap; }
+    .ph .book-row { padding: 10px 14px; font-size: 13.5px; grid-template-columns: 34px 1fr auto; }
+    .vf { margin-top: 10px; padding: 12px 14px; background: #fff; border: 1.5px solid var(--champagne); border-radius: 16px; }
+    .vf .ph-h { margin-bottom: 6px; align-items: center; }
+    .vf .ph-h b { font-size: 14px; }
+    .vf ul { list-style: none; }
+    .vf li { position: relative; display: flex; justify-content: space-between; padding: 6px 0 6px 24px; font-size: 12.5px; }
+    .vf li b { color: var(--green); }
+    .vf li::before { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+    .vf li::after { content: ''; position: absolute; left: 5.5px; top: 10px; width: 4px; height: 7px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+    /* 05 자료함 */
+    .files { list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 2px 14px; }
+    .files li { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+    .files li + li { border-top: 1px solid #F1ECE3; }
+    .files i { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--cream); display: grid; place-items: center; }
+    .files svg { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .files b { display: block; font-size: 14px; }
+    .files span { font-size: 11.5px; color: var(--muted); }
+    /* 06 직접 추가 */
+    .sheet-bg { background: #AEB9B4; color: rgba(255,255,255,.75); font-size: 12px; padding: 14px 20px 26px; }
+    .sheet { margin-top: -16px; position: relative; background: #FBF9F5; border-radius: 20px 20px 0 0; padding: 22px 16px 20px; }
+    .sheet::before { content: ''; position: absolute; left: 50%; top: 9px; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: #DDD3C2; }
+    .sheet-t { font-size: 16px; }
+    /* 07 하객 구분 */
+    .gs { list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .gs li { display: grid; grid-template-columns: 1fr auto 62px; align-items: center; gap: 8px; padding: 10px 12px; transition: background .3s; }
+    .gs li + li { border-top: 1px solid #F1ECE3; }
+    .gs li.hit { background: #FBF3E4; }
+    .gs em { font-style: normal; font-weight: 700; text-align: right; }
+    .tg { display: inline-flex; padding: 2px; border-radius: 8px; background: #EFE9DD; cursor: pointer; }
+    .tg u { text-decoration: none; padding: 4px 7px; border-radius: 6px; font-size: 11px; color: #A49C90; transition: background .25s, color .25s; }
+    .tg u.on { background: var(--green); color: #fff; font-weight: 700; }
+    .tot { margin-top: 10px; }
+    .tot div { padding: 9px 6px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .tot small { display: block; font-size: 11px; color: var(--muted); }
+    .tot b { color: var(--green); font-size: 14px; }
+    /* 마무리 카드 */
+    .sys-close { max-width: 720px; margin: 24px auto 0; padding: 56px 40px; border: 1px solid var(--line); border-radius: 28px; background: var(--ivory); text-align: center; }
+    .sys-close h3 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; letter-spacing: -.035em; line-height: 1.35; color: var(--green); }
+    .sys-close h3 em { font-style: normal; color: #A8854A; }
+    .sys-close > p:not(.eyebrow) { margin-top: 14px; font-size: 15px; color: var(--muted); }
+    .sys-close ol { list-style: none; margin: 30px auto 0; max-width: 480px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; text-align: left; }
+    .sys-close li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--charcoal); }
+    .sys-close li span { display: inline-block; width: 34px; font-size: 12.5px; font-weight: 700; color: var(--gold); }
+    @media (max-width: 760px) {
+      .pt { grid-template-columns: 1fr; gap: 28px; padding: 64px 0; text-align: center; }
+      .pt:nth-child(even) .pt-head { order: 0; }
+      .pt-no { font-size: 11px; margin-bottom: 10px; }
+      .pt-head h3 { font-size: 25px; }
+      .pt-sub { margin-top: 10px; font-size: 13.5px; }
+      .sys-close { padding: 44px 22px; }
+      .sys-close ol { grid-template-columns: 1fr; }
+    }
+
     /* 스크롤 등장 */
     .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
     .rv.in { opacity: 1; transform: none; }
@@ -1251,92 +1366,192 @@
     </div>
   </section>
 
-  <!-- ===== 바른 시스템 ===== -->
+  <!-- ===== 바른 시스템 (7 포인트) ===== -->
   <section class="system" id="solution" aria-labelledby="solution-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Our Solution</p>
-        <h2 class="section-title" id="solution-title">그래서,<br class="m-br"> 구조부터 바꿨습니다</h2>
-        <p class="section-desc">자체 개발 운영 시스템으로 풀었습니다.</p>
+        <p class="eyebrow">Bareun System</p>
+        <h2 class="section-title" id="solution-title">축의대도 이제,<br><em>시스템</em>으로 고르세요</h2>
+        <p class="section-desc">계약부터 정산까지,<br class="m-br"> 직접 만든 시스템에 담았습니다.</p>
       </div>
-      <div class="part-head">
-        <p class="lg-tag">01 · 비지 않는 자리</p>
-      </div>
-      <div class="sys-card">
-        <h3>예약 누락 · 빈자리,<br><em>단계마다 미리 막습니다</em></h3>
-        <div class="sys-track" aria-hidden="true">
-          <ol class="steps" id="sysSteps">
-            <li><i></i>상담</li><li><i></i>계약</li><li><i></i>배정</li><li><i></i>설문</li><li><i></i>잔금</li><li><i></i>당일</li><li><i></i>자료</li>
-          </ol>
-          <p class="sys-alert"><span id="sysMsg">예약 상담 접수</span></p>
-        </div>
-        <ul class="sys-grid">
-          <li>인력 일정 기반<br>담당자 배정</li>
-          <li>계약금 · 설문 · 잔금<br>단계별 체크</li>
-          <li>결원 대비<br>예비 인력 대기</li>
-          <li>전날 고객 · 담당자<br>재안내</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 접수 장부 · 정산 리포트 ===== -->
-  <section class="ledger" id="ledger" aria-label="접수 장부와 정산 리포트">
-    <div class="container">
-      <div class="lg-wrap">
-        <article class="lg-panel" id="lg-book" aria-labelledby="lg-book-t">
-          <div class="lg-head">
-            <p class="lg-tag">02 · 어긋나지 않는 장부</p>
-            <h3 id="lg-book-t">접수하는 그 자리에서<br>한 건씩 바로 기록합니다</h3>
+      <div class="pts">
+        <article class="pt" aria-labelledby="pt01-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 01 · 운영 관리</p>
+            <h3 id="pt01-t">예약 누락 · 빈자리,<em>시스템이 먼저 막습니다</em></h3>
+            <p class="pt-sub">상담부터 자료 전달까지 7단계를 빠짐없이 관리</p>
           </div>
-          <div class="lg-mock">
-            <div class="book" aria-hidden="true">
-              <div class="book-head">접수 장부<small>✓ 저장됨</small></div>
-              <div class="book-sum">
-                <div>현금(봉투) 합계<b id="bkSum">9,850,000원</b></div>
-                <div>접수<b id="bkCnt">86건</b></div>
-                <div>식권<b>71장</b></div>
-                <div>이체 · 직접<b>6 · 2건</b></div>
-              </div>
-              <div id="bkRows">
-                <div class="book-row"><span>086</span><b>박민수</b><em>100,000</em></div>
-                <div class="book-row"><span>085</span><b>이서연<i>이체</i></b><em>50,000</em></div>
-                <div class="book-row"><span>084</span><b>최지훈</b><em>200,000</em></div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="ph-in">
+                <div class="ph-h"><div><small>2027. 3. 20(토) 12:00 예식</small><b>진행 현황</b></div><span class="bdg" id="sysCnt">1 / 7 완료</span></div>
+                <ol class="vsteps" id="sysSteps">
+                  <li><i></i><b>상담</b><span>예약 상담 접수</span></li>
+                  <li><i></i><b>계약</b><span>전자계약 · 계약금 확인</span></li>
+                  <li><i></i><b>배정</b><span>담당자 배정 · 일정 전달</span></li>
+                  <li><i></i><b>설문</b><span>요청사항 설문 회신</span></li>
+                  <li><i></i><b>잔금</b><span>잔금 입금 확인</span></li>
+                  <li><i></i><b>전날</b><span>고객 · 담당자 재안내</span></li>
+                  <li><i></i><b>자료</b><span>정산 자료 전달</span></li>
+                </ol>
               </div>
             </div>
-            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
           </div>
-          <ul class="checks">
-            <li>봉투마다 고유번호</li>
-            <li>합계 · 건수 자동 집계</li>
-            <li>봉투 · 계좌이체 구분</li>
-          </ul>
         </article>
-
-        <article class="lg-panel" id="lg-report" aria-labelledby="lg-report-t">
-          <div class="lg-head">
-            <p class="lg-tag">03 · 언제든 확인할 수 있는 기록</p>
-            <h3 id="lg-report-t">과정은 생중계로,<br>결과는 리포트로 남깁니다</h3>
+        <article class="pt" aria-labelledby="pt02-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 02 · 전자 계약</p>
+            <h3 id="pt02-t">서류 왕복 없이,<em>카톡으로 계약 끝</em></h3>
+            <p class="pt-sub">알림톡으로 받은 계약서, 언제든 다시 확인</p>
           </div>
-          <div class="lg-mock">
-            <div class="phone" aria-hidden="true">
-              <div class="phone-top"><b>정산 리포트</b><small>바른 축의대</small></div>
-              <div class="phone-body">
-                <div class="rp-total"><small>신부 측 축의금 합계</small><strong>2,300,000원</strong>
-                  <div class="rp-stats"><div><b>18건</b><span>접수</span></div><div><b>18장</b><span>식권</span></div><div><b>3개</b><span>화환</span></div></div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>카카오톡</div>
+              <div class="chat">
+                <p class="chat-from">바른 축의대</p>
+                <div class="ak"><div class="ak-top"><span>알림톡 도착</span><span>계약 안내</span></div><div class="ak-body"><strong>김바른 님, 안녕하세요.</strong>· 예식 일시 : 2027. 3. 20(토) 12:00<br>· 상품 : 양가<span class="ak-btn">계약서 확인하기</span></div></div>
+                <p class="chat-me"><span>동의 완료했어요!</span></p>
+                <div class="ak"><div class="ak-top"><span>알림톡 도착</span><span>확인서 발송</span></div><div class="ak-body">계약 동의가 완료되었습니다.<br>확인서는 언제든 다시 열어볼 수 있어요.<span class="ak-btn">확인서 보기</span></div></div>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
+          </div>
+        </article>
+        <article class="pt" aria-labelledby="pt03-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 03 · 사전 설문</p>
+            <h3 id="pt03-t">요청사항은<em>설문 한 번으로 정확하게</em></h3>
+            <p class="pt-sub">제출한 내용 그대로 담당 직원과 공유</p>
+          </div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="ph-in">
+                <div class="ph-h"><b>예식 요청사항</b><span class="bdg dk">D-14</span></div>
+                <div class="sv-bar"><i></i></div>
+                <p class="fl">축의금 인수자</p>
+                <p class="fi">김○○ (신부 부친)<u>›</u></p>
+                <div class="f2"><div><p class="fl">식권 · 성인</p><p class="fi"><b>200장</b></p></div><div><p class="fl">식권 · 소인</p><p class="fi"><b>20장</b></p></div></div>
+                <p class="fl">답례품</p>
+                <p class="chips2"><span class="on">있음</span><span>없음</span></p>
+                <p class="fnote">제출한 내용은 담당 직원에게 그대로 공유돼요.</p>
+                <p class="fbtn">제출하기</p>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
+          </div>
+        </article>
+        <article class="pt" aria-labelledby="pt04-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 04 · 접수 장부</p>
+            <h3 id="pt04-t">손 계산 대신,<em>자동 검산으로 정확하게</em></h3>
+            <p class="pt-sub">한 건씩 기록하고, 합계와 식권 수량을 자동 대조</p>
+          </div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="ph-in">
+                <div class="book">
+                  <div class="book-head">접수 장부<small>자동 저장됨</small></div>
+                  <div class="book-sum">
+                    <div>현금 합계<b id="bkSum">9,850,000</b></div>
+                    <div>접수<b id="bkCnt">86건</b></div>
+                    <div>식권<b>71장</b></div>
+                    <div>이체·직접<b>6·2건</b></div>
+                  </div>
+                  <div id="bkRows">
+                    <div class="book-row"><span>086</span><b>박민수</b><em>100,000</em></div>
+                    <div class="book-row"><span>085</span><b>이서연<i>이체</i></b><em>50,000</em></div>
+                    <div class="book-row"><span>084</span><b>최지훈</b><em>200,000</em></div>
+                  </div>
                 </div>
-                <div class="rp-seg"><span class="on">본인 측</span><span>부모님 측</span></div>
-                <div class="rp-links"><span>엑셀 받기</span><span>PDF 받기</span><span class="lt">▶ 녹화 영상</span><span class="lt">화환 사진</span></div>
+                <div class="vf">
+                  <div class="ph-h"><b>인계 전 검산</b><span class="bdg">오차 0건</span></div>
+                  <ul><li>현금 실물 ↔ 장부 합계<b>일치</b></li><li>식권 배부 ↔ 장부 수량<b>일치</b></li><li>봉투 · 이체 · 직접 구분<b>완료</b></li></ul>
+                </div>
               </div>
             </div>
-            <p class="sample">※ 예시 화면입니다 (샘플 데이터)</p>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
           </div>
-          <ul class="checks">
-            <li>접수부터 인계까지 라이브 녹화</li>
-            <li>본인 측 · 부모님 측 손님 분류</li>
-            <li>엑셀 · PDF · 영상 · 화환 사진</li>
-          </ul>
         </article>
+        <article class="pt" aria-labelledby="pt05-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 05 · 기록 전달</p>
+            <h3 id="pt05-t">말이 아닌,<em>기록으로 증명합니다</em></h3>
+            <p class="pt-sub">과정은 라이브로, 예식이 끝나면 자료 4종을 한 번에</p>
+          </div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="ph-in">
+                <div class="ph-h"><b>정산 자료함</b><span class="bdg dk">4종 도착</span></div>
+                <ul class="files">
+                  <li><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg></i><div><b>접수 장부</b><span>엑셀 · PDF</span></div></li>
+                  <li><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg></i><div><b>정산서 · 인수확인서</b><span>인수자 서명 포함</span></div></li>
+                  <li><i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l5-3v8l-5-3"/></svg></i><div><b>접수 · 인계 녹화 영상</b><span>링크 받은 분만 열람 · 3개월 보관</span></div></li>
+                  <li><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 3 2 3-3 3 3"/></svg></i><div><b>화환 사진</b><span>보내 주신 분 확인용</span></div></li>
+                </ul>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
+          </div>
+        </article>
+        <article class="pt" aria-labelledby="pt06-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 06 · 예식 후에도 내 손으로</p>
+            <h3 id="pt06-t">받은 장부에<em>직접 추가하고 고치고</em></h3>
+            <p class="pt-sub">계좌이체 · 직접 받은 축의금까지 휴대폰에서 바로</p>
+          </div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="sheet-bg">신부 측 축의금 합계</div>
+              <div class="sheet">
+                <b class="sheet-t">축의금 직접 추가</b>
+                <p class="fl">하객 이름</p><p class="fi">이수민</p>
+                <p class="fl">금액</p><p class="fi"><b>100,000원</b></p>
+                <p class="fl">받은 방법</p>
+                <p class="seg2"><span class="on">계좌이체</span><span>직접 받음</span></p>
+                <p class="fl">하객 구분</p>
+                <p class="seg2"><span>신랑 · 신부 측</span><span class="on">부모님 하객</span></p>
+                <p class="fbtn">장부에 추가하기</p>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
+          </div>
+        </article>
+        <article class="pt" aria-labelledby="pt07-t">
+          <div class="pt-head">
+            <p class="pt-no">POINT 07 · 하객 구분 · 파일 저장</p>
+            <h3 id="pt07-t">우리 하객, 부모님 하객<em>버튼 하나로 구분</em></h3>
+            <p class="pt-sub">나눈 그대로 엑셀 · PDF 파일로 저장</p>
+          </div>
+          <div class="pt-mock">
+            <div class="ph" aria-hidden="true">
+              <div class="ph-top"><i><img src="img/barun-symbol-champagne.svg" alt="" width="14" height="17"></i>바른 축의대</div>
+              <div class="ph-in" id="gsp">
+                <div class="ph-h"><b>하객 구분하기</b><small>전체 105건</small></div>
+                <ul class="gs">
+                  <li data-v="100000"><b>이수민</b><span class="tg"><u class="">신랑·신부</u><u class="on">부모님</u></span><em>100,000</em></li>
+                  <li data-v="200000"><b>박정호</b><span class="tg"><u class="">신랑·신부</u><u class="on">부모님</u></span><em>200,000</em></li>
+                  <li data-v="50000"><b>김지원</b><span class="tg"><u class="on">신랑·신부</u><u class="">부모님</u></span><em>50,000</em></li>
+                  <li data-v="100000"><b>최유나</b><span class="tg"><u class="on">신랑·신부</u><u class="">부모님</u></span><em>100,000</em></li>
+                </ul>
+                <div class="f2 tot"><div><small>신랑 · 신부 하객</small><b id="gsA">5,500,000원</b></div><div><small>부모님 하객</small><b id="gsB">4,350,000원</b></div></div>
+                <div class="f2"><p class="fbtn">엑셀로 내보내기</p><p class="fbtn">PDF로 내보내기</p></div>
+              </div>
+            </div>
+            <p class="sample">※ 예시 화면 (샘플 데이터)</p>
+          </div>
+        </article>
+      </div>
+      <div class="sys-close">
+        <p class="eyebrow">A Right Way to Celebrate</p>
+        <h3>편리함은 <em>시스템</em>이,<br>정확함은 <em>기록</em>이.</h3>
+        <p>축의대를 고를 때, 이제 시스템까지 비교해 보세요.</p>
+        <ol><li><span>01</span>7단계 운영 관리</li><li><span>02</span>전자 계약</li><li><span>03</span>사전 설문</li><li><span>04</span>자동 검산 접수 장부</li><li><span>05</span>기록 전달</li><li><span>06</span>모바일 장부 편집</li><li><span>07</span>하객 구분 · 파일 저장</li></ol>
       </div>
     </div>
   </section>
@@ -1355,16 +1570,6 @@
           <div class="tl-body">
             <h3>카톡 상담 후 전자계약</h3>
             <p>계약금 입금으로 예약 확정</p>
-            <div class="kakao" aria-hidden="true">
-              <div class="kakao-card">
-                <div class="kakao-top"><span>바른 축의대</span><span>계약 안내</span></div>
-                <div class="kakao-body">
-                  <strong>김바른 님, 안녕하세요.</strong>
-                  · 예식 : 2027. 3. 20(토) 12:00<br>· 상품 : 양가
-                  <span class="kakao-btn">전자계약서 확인하기</span>
-                </div>
-              </div>
-            </div>
           </div>
         </li>
         <li class="tl-row">
@@ -1379,16 +1584,6 @@
           <div class="tl-body">
             <h3>담당자 · 도착 시간 안내</h3>
             <p>잔금 확인 · 라이브 링크 발송</p>
-            <div class="kakao" aria-hidden="true">
-              <div class="kakao-card">
-                <div class="kakao-top"><span>바른 축의대</span><span>예식 전날 안내</span></div>
-                <div class="kakao-body">
-                  <strong>두 분의 예식이 D-1입니다 💍</strong>
-                  · 담당 : 담당자 (연락처 안내)<br>· 도착 : 예식 80분 전
-                  <span class="kakao-btn">요청사항 확인하기</span>
-                </div>
-              </div>
-            </div>
           </div>
         </li>
         <li class="tl-row">
@@ -1411,7 +1606,6 @@
           </div>
         </li>
       </ol>
-      <p class="sample">※ 카카오톡 화면은 예시입니다</p>
     </div>
   </section>
 
@@ -2257,30 +2451,46 @@
         r.innerHTML = '<span>' + String(no).padStart(3, '0') + '</span><b>' + n[0] + (n[2] ? '<i>' + n[2] + '</i>' : '') + '</b><em>' + n[1].toLocaleString('ko-KR') + '</em>';
         rows.insertBefore(r, rows.firstChild);
         while (rows.children.length > 3) rows.removeChild(rows.lastElementChild);
-        sum.textContent = total.toLocaleString('ko-KR') + '원';
+        sum.textContent = total.toLocaleString('ko-KR');
         cnt.textContent = no + '건';
       }
       if (!still) whenVisible(rows, function () { if (!bkTimer) bkTimer = setInterval(addRow, 2200); }, function () { clearInterval(bkTimer); bkTimer = 0; });
 
       // 시스템: 7단계가 차례로 체크된다
-      var steps = document.getElementById('sysSteps'), msg = document.getElementById('sysMsg');
-      var MSG = ['예약 상담 접수', '전자계약 · 계약금 입금 확인', '인력 일정 기반 담당자 배정', 'D-14 사전 설문 회신', '잔금 입금 확인 완료', '전날 재안내 · 당일 접수 기록 시작', '정산 리포트 전달 완료'];
+      var steps = document.getElementById('sysSteps');
+      var sysCnt = document.getElementById('sysCnt');
       var li = steps ? [].slice.call(steps.children) : [], cur = -1, sysTimer = 0;
       function paint(k) {
         li.forEach(function (el, i) { el.classList.toggle('done', i <= k); el.classList.toggle('cur', i === k); });
-        steps.style.setProperty('--p', Math.max(k, 0) / (li.length - 1));
-        msg.style.opacity = 0;
-        setTimeout(function () { msg.textContent = MSG[Math.max(k, 0)]; msg.style.opacity = 1; }, 180);
+        if (sysCnt) sysCnt.textContent = (k + 1) + ' / ' + li.length + ' 완료';
       }
       function tick() { cur = cur >= li.length - 1 ? 0 : cur + 1; paint(cur); }
       if (still) { if (steps) paint(li.length - 1); }
-      else whenVisible(steps, function () { if (!sysTimer) { tick(); sysTimer = setInterval(tick, 1600); } }, function () { clearInterval(sysTimer); sysTimer = 0; });
+      else whenVisible(steps, function () { if (!sysTimer) { tick(); sysTimer = setInterval(tick, 1300); } }, function () { clearInterval(sysTimer); sysTimer = 0; });
+    })();
+
+    // 하객 구분 예시: 누르면 신랑·신부 / 부모님 합계가 바로 바뀐다
+    (function () {
+      var box = document.getElementById('gsp');
+      if (!box) return;
+      var rows = [].slice.call(box.querySelectorAll('.gs li')), A = document.getElementById('gsA'), B = document.getElementById('gsB');
+      var base = [5350000, 4050000];
+      function sum() {
+        var t = base.slice();
+        rows.forEach(function (r) { t[r.querySelector('u.on') === r.querySelector('u') ? 0 : 1] += +r.dataset.v; });
+        A.textContent = t[0].toLocaleString('ko-KR') + '원'; B.textContent = t[1].toLocaleString('ko-KR') + '원';
+      }
+      function flip(r) {
+        r.querySelectorAll('u').forEach(function (u) { u.classList.toggle('on'); });
+        r.classList.add('hit'); setTimeout(function () { r.classList.remove('hit'); }, 700); sum();
+      }
+      rows.forEach(function (r) { r.querySelector('.tg').addEventListener('click', function () { flip(r); }); });
     })();
 
     // 섹션이 화면에 들어오면 스르륵 나타나기
     (function () {
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var sel = '.section-head, .part-head, .lg-panel, .sys-card, .svc-card, .plan, .disc-wrap, .resp > *, .faq-list details, .tabs';
+      var sel = '.section-head, .pt-head, .pt-mock, .sys-close, .svc-card, .plan, .disc-wrap, .resp > *, .faq-list details, .tabs';
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
