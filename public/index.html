@@ -665,32 +665,46 @@
     .story-body p b { color: var(--green); background: linear-gradient(transparent 62%, var(--cream) 62%); }
     @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; gap: 36px; } .story-photo { max-width: 420px; } }
 
-    /* ===== 기록 타임라인 (시점이 주인공) ===== */
+    /* ===== 진행 절차: 번호 단계 카드 ===== */
     .flow { background: var(--ivory); }
-    .tline { --wc: 104px; list-style: none; position: relative; max-width: 600px; margin: 0 auto; }
-    .tline::before { content: ''; position: absolute; left: calc(var(--wc) + 19px); top: 14px; bottom: 14px; width: 2px; background: linear-gradient(var(--champagne), rgba(217,188,140,.25)); }
-    .tl-row { position: relative; display: grid; grid-template-columns: var(--wc) 1fr; column-gap: 40px; padding-bottom: 44px; }
-    .tl-row:last-child { padding-bottom: 0; }
-    .tl-row::before { content: ''; position: absolute; left: calc(var(--wc) + 13px); top: 13px; width: 14px; height: 14px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--ivory), 0 0 0 5px rgba(217,188,140,.7); }
-    .tl-when { text-align: right; line-height: 1.2; }
-    .tl-when small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--gold); margin-bottom: 3px; }
-    .tl-when b { font-size: 26px; font-weight: 800; letter-spacing: -.04em; color: var(--green); white-space: nowrap; }
-    .tl-body { padding-top: 6px; min-width: 0; }
-    .tl-body h3 { font-size: 18.5px; font-weight: 700; color: var(--charcoal); letter-spacing: -.025em; line-height: 1.45; }
-    .tl-body > p { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
-    .tl-times { list-style: none; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tl-times li { padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; color: var(--text); line-height: 1.4; }
-    .tl-times b { display: block; font-size: 12.5px; color: var(--gold); }
-    .flow .sample { margin-top: 28px; }
+    .psteps { list-style: none; max-width: 700px; margin: 0 auto; }
+    .st { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 24px; padding-bottom: 28px; align-items: start; }
+    .st:last-child { padding-bottom: 0; }
+    .st:not(:last-child)::before, .st:not(:last-child)::after { content: ''; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: var(--line); }
+    .st:not(:last-child)::after { background: var(--green); transform: scaleY(0); transform-origin: top; transition: transform .6s ease; }
+    .st:has(+ .st.on)::after { transform: scaleY(1); }
+    .st-no { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--line); font-size: 15px; font-weight: 800; letter-spacing: .02em; color: #B9B1A4; transition: background .45s, border-color .45s, color .45s, box-shadow .45s; }
+    .st.on .st-no { background: var(--green); border-color: var(--green); color: var(--champagne); box-shadow: 0 0 0 6px rgba(201,166,107,.2); }
+    .st-card { padding: 24px 28px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: opacity .55s ease, transform .55s ease, box-shadow .55s ease; }
+    .st.on .st-card { box-shadow: 0 22px 44px -30px rgba(28,47,41,.4); }
+    .js-psteps .st:not(.on) .st-card { opacity: .5; transform: translateY(12px); }
+    .st-when { display: flex; align-items: center; gap: 10px; line-height: 1.3; }
+    .st-when span { padding: 4px 10px; border-radius: 99px; background: rgba(201,166,107,.16); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: #A9863F; }
+    .st-when b { font-size: 14.5px; font-weight: 700; color: var(--green); }
+    .st-card h3 { margin-top: 12px; font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.4; color: var(--charcoal); }
+    .st-desc { margin-top: 4px; font-size: 15px; color: var(--muted); }
+    .st-day .st-card { background: var(--green); border-color: var(--green); }
+    .st-day .st-when span { background: rgba(217,188,140,.18); color: var(--champagne); }
+    .st-day .st-when b { color: var(--champagne); }
+    .st-day .st-card h3 { color: #fff; }
+    .st-times { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; margin-top: 22px; }
+    .st-times li { position: relative; padding: 18px 10px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.82); }
+    .st-times li::before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--champagne); }
+    .st-times li::after { content: ''; position: absolute; left: 14px; right: 6px; top: 3.5px; height: 1px; background: rgba(255,255,255,.22); }
+    .st-times li:last-child::after { display: none; }
+    .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: var(--champagne); }
     @media (max-width: 640px) {
-      .tline { --wc: 74px; }
-      .tl-row { column-gap: 34px; padding-bottom: 36px; }
-      .tl-when b { font-size: 21px; }
-      .tl-when small { font-size: 10.5px; }
-      .tl-row::before { top: 10px; }
-      .tl-body { padding-top: 3px; }
-      .tl-body h3 { font-size: 17px; }
+      .st { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 20px; }
+      .st:not(:last-child)::before, .st:not(:last-child)::after { left: 19px; top: 40px; }
+      .st-no { width: 40px; height: 40px; font-size: 13px; }
+      .st.on .st-no { box-shadow: 0 0 0 4px rgba(201,166,107,.2); }
+      .st-card { padding: 18px 18px 20px; border-radius: 16px; }
+      .st-card h3 { margin-top: 10px; font-size: 18px; }
+      .st-desc { font-size: 14px; }
+      .st-times { grid-template-columns: 1fr 1fr; margin-top: 18px; }
+      .st-times li:nth-child(2n)::after { display: none; }
     }
+    @media (prefers-reduced-motion: reduce) { .st-no, .st-card, .st:not(:last-child)::after { transition: none; } }
 
     /* 카톡 알림 목업 */
     .kakao { margin: 14px 0 0; padding: 10px; background: #DDE3E0; border-radius: 20px; max-width: 360px; }
@@ -978,44 +992,16 @@
     .checks li::before { top: 4px; width: 14px; height: 14px; background: none; border: 1.5px solid var(--gold); }
     .checks li::after { content: ''; position: absolute; left: 5px; top: 7px; width: 3px; height: 6px; border: solid var(--gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
     .book, .phone { box-shadow: 0 30px 60px -28px rgba(28,47,41,.45); }
-    .tl-body h3 { font-size: 16.5px; }
-    .tl-body > p { font-size: 13.5px; }
     .kakao { max-width: 300px; padding: 7px; background: #E6EAE8; border-radius: 16px; }
     .kakao-top { padding: 6px 12px; font-size: 11.5px; }
     .kakao-body { padding: 10px 12px 12px; font-size: 12.5px; }
     .kakao-btn { margin-top: 8px; padding: 7px; font-size: 12.5px; }
-    .tl-times { gap: 4px 16px; margin-top: 8px; }
-    .tl-times li { padding: 0; background: none; border: 0; border-radius: 0; font-size: 13px; color: var(--muted); }
-    .tl-times b { display: inline; margin-right: 6px; font-size: 13px; }
     @media (max-width: 640px) {
       .sys-card h3 { font-size: 18px; }
       .sys-alert { font-size: 14.5px; }
       .sys-grid li { font-size: 12px; }
       .lg-head h3 { font-size: 18px; margin-bottom: 18px; }
-      .tl-body h3 { font-size: 15.5px; }
-      .tl-times { grid-template-columns: 1fr; }
     }
-
-    /* 단계 진행: 스크롤에 따라 선이 차오르고 단계가 하나씩 켜짐 */
-    .tline::after { content: ''; position: absolute; left: calc(var(--wc) + 19px); top: 14px; width: 2px; height: calc((100% - 28px) * var(--fill, 0)); background: var(--green); transition: height .25s linear; }
-    .tline::before { background: var(--line); }
-    .tl-row { padding-bottom: 64px; }
-    .tl-row::before { z-index: 1; background: #fff; box-shadow: 0 0 0 4px var(--ivory), inset 0 0 0 2px var(--line); transition: background .4s, box-shadow .4s; }
-    .tl-row.on::before { background: var(--green); box-shadow: 0 0 0 4px var(--ivory), 0 0 0 7px rgba(201,166,107,.35); }
-    .tl-when, .tl-body { transition: opacity .5s ease, transform .5s ease; }
-    .js-steps .tl-row:not(.on) .tl-when, .js-steps .tl-row:not(.on) .tl-body { opacity: .28; }
-    .js-steps .tl-row:not(.on) .tl-body { transform: translateY(6px); }
-    .tl-when b { color: var(--green); }
-    .tl-body h3 { font-size: 16px; }
-    .tl-body > p { font-size: 13px; color: #A49C90; }
-    .kakao { max-width: 260px; margin-top: 12px; padding: 6px; border-radius: 14px; }
-    .kakao-body { font-size: 12px; line-height: 1.55; }
-    @media (max-width: 640px) {
-      .tl-row { padding-bottom: 52px; }
-      .tl-body h3 { font-size: 15px; }
-      .tl-when b { font-size: 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .tline::after, .tl-row::before, .tl-when, .tl-body { transition: none; } }
 
     /* ===== 바른 시스템: 7 포인트 ===== */
     .system { padding-bottom: 88px; }
@@ -1567,45 +1553,50 @@
         <h2 class="section-title" id="flow-title">계약부터 정산까지,<br>시점마다 먼저 알려드려요</h2>
         <p class="section-desc">결혼식 축의대 대행, 이렇게 진행됩니다.</p>
       </div>
-      <ol class="tline">
-        <li class="tl-row">
-          <p class="tl-when"><small>START</small><b>계약</b></p>
-          <div class="tl-body">
+      <ol class="psteps">
+        <li class="st">
+          <span class="st-no" aria-hidden="true">01</span>
+          <div class="st-card">
+            <p class="st-when"><span>START</span><b>계약</b></p>
             <h3>카톡 상담 후 전자계약</h3>
-            <p>계약금 입금으로 예약 확정</p>
+            <p class="st-desc">계약금 입금으로 예약 확정</p>
           </div>
         </li>
-        <li class="tl-row">
-          <p class="tl-when"><small>D-14</small><b>2주 전</b></p>
-          <div class="tl-body">
+        <li class="st">
+          <span class="st-no" aria-hidden="true">02</span>
+          <div class="st-card">
+            <p class="st-when"><span>D-14</span><b>2주 전</b></p>
             <h3>사전 설문으로 요청사항 전달</h3>
-            <p>정산 방식 · 인수자 · 식권 기준</p>
+            <p class="st-desc">정산 방식 · 인수자 · 식권 기준</p>
           </div>
         </li>
-        <li class="tl-row">
-          <p class="tl-when"><small>D-1</small><b>전날</b></p>
-          <div class="tl-body">
+        <li class="st">
+          <span class="st-no" aria-hidden="true">03</span>
+          <div class="st-card">
+            <p class="st-when"><span>D-1</span><b>전날</b></p>
             <h3>담당자 · 도착 시간 안내</h3>
-            <p>잔금 확인 · 라이브 링크 발송</p>
+            <p class="st-desc">잔금 확인 · 라이브 링크 발송</p>
           </div>
         </li>
-        <li class="tl-row">
-          <p class="tl-when"><small>D-DAY</small><b>당일</b></p>
-          <div class="tl-body">
+        <li class="st st-day">
+          <span class="st-no" aria-hidden="true">04</span>
+          <div class="st-card">
+            <p class="st-when"><span>D-DAY</span><b>당일</b></p>
             <h3>접수부터 인계까지 라이브 녹화</h3>
-            <ul class="tl-times">
+            <ol class="st-times">
               <li><b>80분 전</b>현장 도착</li>
               <li><b>70분 전</b>라이브 시작</li>
               <li><b>예식 5분 후</b>화환 촬영</li>
               <li><b>접수 마감</b>정산 · 인계</li>
-            </ul>
+            </ol>
           </div>
         </li>
-        <li class="tl-row">
-          <p class="tl-when"><small>AFTER</small><b>예식 후</b></p>
-          <div class="tl-body">
+        <li class="st">
+          <span class="st-no" aria-hidden="true">05</span>
+          <div class="st-card">
+            <p class="st-when"><span>AFTER</span><b>예식 후</b></p>
             <h3>정산 리포트 당일 송부</h3>
-            <p>장부 · 영상 · 화환 사진을 한곳에</p>
+            <p class="st-desc">장부 · 영상 · 화환 사진을 한곳에</p>
           </div>
         </li>
       </ol>
@@ -2415,19 +2406,18 @@
     })();
   </script>
   <script>
-    // 진행 절차: 화면 가운데를 지난 단계까지 켜고, 세로선을 그만큼 채운다
+    // 진행 절차: 화면 아래쪽 기준선을 지난 단계부터 하나씩 켠다
     (function () {
-      var tl = document.querySelector('.tline');
+      var tl = document.querySelector('.psteps');
       if (!tl) return;
-      var rows = [].slice.call(tl.querySelectorAll('.tl-row'));
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { rows.forEach(function (r) { r.classList.add('on'); }); tl.style.setProperty('--fill', 1); return; }
-      tl.classList.add('js-steps');
+      var rows = [].slice.call(tl.querySelectorAll('.st'));
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { rows.forEach(function (r) { r.classList.add('on'); }); return; }
+      tl.classList.add('js-psteps');
       var tick = false;
       function upd() {
         tick = false;
-        var mid = window.innerHeight * 0.6, box = tl.getBoundingClientRect();
-        rows.forEach(function (r) { r.classList.toggle('on', r.getBoundingClientRect().top + 14 < mid); });
-        tl.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - box.top - 14) / (box.height - 28))).toFixed(3));
+        var mid = window.innerHeight * 0.72;
+        rows.forEach(function (r) { r.classList.toggle('on', r.getBoundingClientRect().top + 26 < mid); });
       }
       window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
       window.addEventListener('resize', upd, { passive: true });
