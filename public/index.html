@@ -674,9 +674,8 @@
     .st:not(:last-child)::after { background: var(--green); transform: scaleY(0); transform-origin: top; transition: transform .6s ease; }
     .st:has(+ .st.on)::after { transform: scaleY(1); }
     .st-no { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--line); font-size: 15px; font-weight: 800; letter-spacing: .02em; color: #B9B1A4; transition: background .45s, border-color .45s, color .45s, box-shadow .45s; }
-    .st.on .st-no { border-color: var(--green); color: var(--green); }
-    .st.cur .st-no { background: var(--green); border-color: var(--green); color: var(--champagne); box-shadow: 0 0 0 6px rgba(201,166,107,.2); }
-    .st-card { padding: 24px 28px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: opacity .55s ease, transform .55s ease, box-shadow .55s ease; }
+    .st.on .st-no { background: var(--green); border-color: var(--green); color: var(--champagne); box-shadow: 0 0 0 6px rgba(201,166,107,.2); }
+    .st-card { padding: 24px 28px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: opacity .55s ease, transform .55s ease, box-shadow .55s ease, background .55s ease, border-color .55s ease; }
     .st.cur .st-card { box-shadow: 0 22px 44px -30px rgba(28,47,41,.4); }
     .js-psteps .st:not(.on) .st-card { opacity: .5; transform: translateY(12px); }
     .st-when { display: flex; align-items: center; gap: 10px; line-height: 1.3; }
@@ -684,21 +683,26 @@
     .st-when b { font-size: 14.5px; font-weight: 700; color: var(--green); }
     .st-card h3 { margin-top: 12px; font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.4; color: var(--charcoal); }
     .st-desc { margin-top: 4px; font-size: 15px; color: var(--muted); }
-    .st-day .st-card { background: var(--green); border-color: var(--green); }
-    .st-day .st-when span { background: rgba(217,188,140,.18); color: var(--champagne); }
-    .st-day .st-when b { color: var(--champagne); }
-    .st-day .st-card h3 { color: #fff; }
+    .st.cur .st-card { background: var(--green); border-color: var(--green); }
+    .st-when span, .st-when b, .st-card h3, .st-desc, .st-times li, .st-times b { transition: color .55s ease, background .55s ease; }
+    .st.cur .st-when span { background: rgba(217,188,140,.18); color: var(--champagne); }
+    .st.cur .st-when b { color: var(--champagne); }
+    .st.cur .st-card h3 { color: #fff; }
+    .st.cur .st-desc { color: rgba(255,255,255,.78); }
     .st-times { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; margin-top: 22px; }
-    .st-times li { position: relative; padding: 18px 10px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.82); }
+    .st-times li { position: relative; padding: 18px 10px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+    .st.cur .st-times li { color: rgba(255,255,255,.82); }
     .st-times li::before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--champagne); }
-    .st-times li::after { content: ''; position: absolute; left: 14px; right: 6px; top: 3.5px; height: 1px; background: rgba(255,255,255,.22); }
+    .st-times li::after { content: ''; position: absolute; left: 14px; right: 6px; top: 3.5px; height: 1px; background: var(--line); }
+    .st.cur .st-times li::after { background: rgba(255,255,255,.22); }
     .st-times li:last-child::after { display: none; }
-    .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: var(--champagne); }
+    .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: #A9863F; }
+    .st.cur .st-times b { color: var(--champagne); }
     @media (max-width: 640px) {
       .st { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 38px; }
       .st:not(:last-child)::before, .st:not(:last-child)::after { left: 19px; top: 40px; }
       .st-no { width: 40px; height: 40px; font-size: 13px; }
-      .st.cur .st-no { box-shadow: 0 0 0 4px rgba(201,166,107,.2); }
+      .st.on .st-no { box-shadow: 0 0 0 4px rgba(201,166,107,.2); }
       .st-card { padding: 18px 18px 20px; border-radius: 16px; }
       .st-card h3 { margin-top: 10px; font-size: 18px; }
       .st-desc { font-size: 14px; }
