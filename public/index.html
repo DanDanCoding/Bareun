@@ -668,15 +668,16 @@
     /* ===== 진행 절차: 번호 단계 카드 ===== */
     .flow { background: var(--ivory); }
     .psteps { list-style: none; max-width: 700px; margin: 0 auto; }
-    .st { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 24px; padding-bottom: 28px; align-items: start; }
+    .st { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 24px; padding-bottom: 52px; align-items: start; }
     .st:last-child { padding-bottom: 0; }
     .st:not(:last-child)::before, .st:not(:last-child)::after { content: ''; position: absolute; left: 25px; top: 52px; bottom: 0; width: 2px; background: var(--line); }
     .st:not(:last-child)::after { background: var(--green); transform: scaleY(0); transform-origin: top; transition: transform .6s ease; }
     .st:has(+ .st.on)::after { transform: scaleY(1); }
     .st-no { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 2px solid var(--line); font-size: 15px; font-weight: 800; letter-spacing: .02em; color: #B9B1A4; transition: background .45s, border-color .45s, color .45s, box-shadow .45s; }
-    .st.on .st-no { background: var(--green); border-color: var(--green); color: var(--champagne); box-shadow: 0 0 0 6px rgba(201,166,107,.2); }
+    .st.on .st-no { border-color: var(--green); color: var(--green); }
+    .st.cur .st-no { background: var(--green); border-color: var(--green); color: var(--champagne); box-shadow: 0 0 0 6px rgba(201,166,107,.2); }
     .st-card { padding: 24px 28px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; transition: opacity .55s ease, transform .55s ease, box-shadow .55s ease; }
-    .st.on .st-card { box-shadow: 0 22px 44px -30px rgba(28,47,41,.4); }
+    .st.cur .st-card { box-shadow: 0 22px 44px -30px rgba(28,47,41,.4); }
     .js-psteps .st:not(.on) .st-card { opacity: .5; transform: translateY(12px); }
     .st-when { display: flex; align-items: center; gap: 10px; line-height: 1.3; }
     .st-when span { padding: 4px 10px; border-radius: 99px; background: rgba(201,166,107,.16); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; color: #A9863F; }
@@ -694,10 +695,10 @@
     .st-times li:last-child::after { display: none; }
     .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: var(--champagne); }
     @media (max-width: 640px) {
-      .st { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 20px; }
+      .st { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 38px; }
       .st:not(:last-child)::before, .st:not(:last-child)::after { left: 19px; top: 40px; }
       .st-no { width: 40px; height: 40px; font-size: 13px; }
-      .st.on .st-no { box-shadow: 0 0 0 4px rgba(201,166,107,.2); }
+      .st.cur .st-no { box-shadow: 0 0 0 4px rgba(201,166,107,.2); }
       .st-card { padding: 18px 18px 20px; border-radius: 16px; }
       .st-card h3 { margin-top: 10px; font-size: 18px; }
       .st-desc { font-size: 14px; }
@@ -2411,13 +2412,15 @@
       var tl = document.querySelector('.psteps');
       if (!tl) return;
       var rows = [].slice.call(tl.querySelectorAll('.st'));
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { rows.forEach(function (r) { r.classList.add('on'); }); return; }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { rows.forEach(function (r) { r.classList.add('on'); }); rows[rows.length - 1].classList.add('cur'); return; }
       tl.classList.add('js-psteps');
       var tick = false;
       function upd() {
         tick = false;
         var mid = window.innerHeight * 0.72;
-        rows.forEach(function (r) { r.classList.toggle('on', r.getBoundingClientRect().top + 26 < mid); });
+        var last = -1;
+        rows.forEach(function (r, i) { var on = r.getBoundingClientRect().top + 26 < mid; r.classList.toggle('on', on); if (on) last = i; });
+        rows.forEach(function (r, i) { r.classList.toggle('cur', i === last); });
       }
       window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
       window.addEventListener('resize', upd, { passive: true });
