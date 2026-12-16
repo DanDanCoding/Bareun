@@ -1,12 +1,13 @@
 // 바른 축의대 방문 분석 (홈페이지와 분리된 Worker)
 // POST /api/e   : 홈페이지에서 보내는 방문 이벤트 수집 (쿠키·IP 저장 없음)
 // GET  /        : 대시보드 (관리자 비밀번호 로그인)
-// GET  /api/stats?env=prod|test, POST /login, GET /logout
+// GET  /api/stats?days=7 | ?start=YYYY-MM-DD&end=YYYY-MM-DD (env=test 는 테스트 서버 기록), POST /login, GET /logout
 // GET/POST /api/ip : 본 서버 통계에서 뺄 운영자 IP 관리
 // 테스트 서버(TEST_ORIGINS)에서 온 기록은 env='test'로 따로 쌓여 본 서버 통계에 섞이지 않는다.
 
 const TYPES = new Set(['pv', 'sec', 'click', 'leave']);
-const SECTIONS = new Set(['top', 'story', 'solution', 'service', 'process', 'reviews', 'pricing', 'guarantee', 'reserve']);
+// 'process' 는 예전 페이지의 진행 절차 id (지금은 'flow'). 지난 기록 때문에 남겨 둔다.
+const SECTIONS = new Set(['top', 'story', 'solution', 'flow', 'process', 'service', 'reviews', 'pricing', 'guarantee', 'reserve', 'faq']);
 const CLICKS = new Set(['tel', 'kakao', 'quote_kakao', 'tab_contact', 'tab_quote', 'tab_faq', 'faq', 'cta_quote', 'cta_pricing', 'blog', 'review']);
 const BOT = /bot|crawl|spider|slurp|yeti|daum(oa)?|bingpreview|headless|lighthouse|pagespeed|preview|facebookexternalhit|kakaotalk-scrap|python|curl|wget|httpclient|monitor/i;
 const KEEP_DAYS = 400; // 약 13개월 보관 후 자동 삭제
@@ -81,6 +82,7 @@ async function collect(request, env, ctx) {
       ref = refHost(body.ref, origin);
       utm = clean(body.utm, 60);
       source = ref === 'self' ? 'internal' : classify(ref, utm);
+      if (source === 'direct') source = inApp(ua) || source; // 앱 안 브라우저는 이전 주소를 안 넘기는 일이 많다
       if (ref === 'self') ref = null;
     }
     rows.push([now, day, vid, sid, type, name, path, type === 'pv' ? source : null, type === 'pv' ? ref : null, type === 'pv' ? utm : null, device, region, value, envName]);
@@ -101,10 +103,20 @@ function refHost(ref, self) {
   } catch { return null; }
 }
 
+// 이전 주소가 비어 있을 때, 브라우저 정보(UA)에 남는 앱 이름으로 보완한다.
+function inApp(ua) {
+  if (/KAKAOTALK/i.test(ua)) return 'kakao';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/NAVER\(inapp/i.test(ua)) return 'naver_etc';
+  if (/FBAN|FBAV|Barcelona/i.test(ua)) return 'sns_etc';
+  return null;
+}
+
 function classify(host, utm) {
   if (utm) {
     const u = utm.toLowerCase();
-    if (u.includes('insta')) return 'instagram';
+    if (u.includes('littly')) return 'littly'; // 리틀리는 이전 주소를 넘기지 않아(noreferrer) 링크에 붙인 utm으로만 구분된다
+    if (u.includes('insta') || /^ig(\/|$)/.test(u)) return 'instagram';
     if (u.includes('kakao')) return 'kakao';
     if (u.includes('blog')) return 'naver_blog';
     if (u.includes('place')) return 'naver_place';
@@ -118,10 +130,11 @@ function classify(host, utm) {
     [/(^|\.)cafe\.naver\.com$/, 'naver_cafe'],
     [/naver\.com$/, 'naver_etc'],
     [/instagram\.com$/, 'instagram'],
+    [/(^|\.)litt\.ly$/, 'littly'], // 인스타 프로필 링크(리틀리)를 거쳐 온 방문
     [/kakao\.com$|kakaocdn|daum\.net$/, 'kakao_daum'],
+    [/chatgpt\.com$|openai\.com$|perplexity\.ai$|gemini\.google|copilot\.microsoft|claude\.ai$/, 'ai'],
     [/(^|\.)google\./, 'google'],
     [/bing\.com$/, 'bing'],
-    [/chatgpt\.com$|openai\.com$|perplexity\.ai$|gemini\.google|copilot\.microsoft|claude\.ai$/, 'ai'],
     [/youtube\.com$|youtu\.be$/, 'youtube'],
     [/facebook\.com$|threads\.net$/, 'sns_etc'],
   ];
@@ -131,28 +144,54 @@ function classify(host, utm) {
 
 // ---------- 통계 ----------
 async function stats(url, env) {
-  const days = [1, 7, 30, 90].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 7;
-  const now = Date.now();
-  const end = kstDay(now), start = kstDay(now - (days - 1) * 864e5);
-  const pEnd = kstDay(now - days * 864e5), pStart = kstDay(now - (2 * days - 1) * 864e5);
+  const now = Date.now(), today = kstDay(now);
+  const ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const qs = url.searchParams.get('start'), qe = url.searchParams.get('end');
+  let days, start, end;
+  if (qs && qe && ISO.test(qs) && ISO.test(qe) && !isNaN(Date.parse(qs)) && !isNaN(Date.parse(qe)) && qs <= qe) {
+    end = qe > today ? today : qe;
+    start = qs > end ? end : qs;
+    days = Math.round((Date.parse(end) - Date.parse(start)) / 864e5) + 1;
+    if (days > KEEP_DAYS) { days = KEEP_DAYS; start = shiftDay(end, -(days - 1)); }
+  } else {
+    days = [1, 7, 30, 90].includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 7;
+    end = today; start = shiftDay(end, -(days - 1));
+  }
+  const pEnd = shiftDay(start, -1), pStart = shiftDay(start, -days);
   const envName = url.searchParams.get('env') === 'test' ? 'test' : 'prod';
   const db = env.DB;
   const q = (sql, ...b) => db.prepare(sql).bind(envName, ...b);
+  const CONTACT = `type='click' AND name IN ('tel','kakao','quote_kakao')`;
 
   const summary = `SELECT COUNT(DISTINCT CASE WHEN type='pv' THEN vid END) AS visitors,
       COUNT(DISTINCT CASE WHEN type='pv' THEN sid END) AS visits,
       SUM(CASE WHEN type='pv' THEN 1 ELSE 0 END) AS pageviews,
       SUM(CASE WHEN type='leave' THEN value ELSE 0 END) AS engaged,
       COUNT(DISTINCT CASE WHEN type='sec' AND name='pricing' THEN sid END) AS pricing,
-      COUNT(DISTINCT CASE WHEN type='click' AND name IN ('tel','kakao','quote_kakao') THEN sid END) AS contacts
+      COUNT(DISTINCT CASE WHEN ${CONTACT} THEN sid END) AS contacts
     FROM events WHERE env = ? AND day BETWEEN ? AND ?`;
 
-  const [cur, prev, daily, funnel, sources, clicks, devices, regions, pages] = await db.batch([
+  // 하루만 볼 때는 시간대별(한국 시간), 그 밖에는 날짜별로 묶는다.
+  const unit = days === 1 ? 'hour' : 'day';
+  const K = unit === 'hour' ? `strftime('%H', ts / 1000 + 32400, 'unixepoch')` : 'day';
+
+  const [cur, prev, series, seriesSources, funnel, sources, contactSources, clicks, devices, regions, pages] = await db.batch([
     q(summary, start, end),
     q(summary, pStart, pEnd),
-    q(`SELECT day, COUNT(DISTINCT vid) AS visitors, COUNT(DISTINCT sid) AS visits FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY day ORDER BY day`, start, end),
+    q(`SELECT ${K} AS k,
+        COUNT(DISTINCT CASE WHEN type='pv' THEN vid END) AS visitors,
+        COUNT(DISTINCT CASE WHEN type='pv' THEN sid END) AS visits,
+        COUNT(DISTINCT CASE WHEN type='sec' AND name='pricing' THEN sid END) AS pricing,
+        COUNT(DISTINCT CASE WHEN ${CONTACT} THEN sid END) AS contacts,
+        COUNT(DISTINCT CASE WHEN type='click' AND name='tel' THEN sid END) AS tel,
+        COUNT(DISTINCT CASE WHEN type='click' AND name IN ('kakao','quote_kakao') THEN sid END) AS kakao
+      FROM events WHERE env = ? AND day BETWEEN ? AND ? GROUP BY k ORDER BY k`, start, end),
+    q(`SELECT ${K} AS k, source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY k, source`, start, end),
     q(`SELECT name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='sec' AND day BETWEEN ? AND ? GROUP BY name`, start, end),
-    q(`SELECT source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source ORDER BY n DESC LIMIT 12`, start, end),
+    q(`SELECT source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source ORDER BY n DESC LIMIT 14`, start, end),
+    // 문의(전화·카톡)를 누른 방문이 어느 경로로 들어왔는지
+    q(`SELECT p.source AS name, COUNT(DISTINCT c.sid) AS n FROM events c JOIN events p ON p.sid = c.sid AND p.type='pv' AND p.source IS NOT NULL
+        WHERE c.env = ? AND c.type='click' AND c.name IN ('tel','kakao','quote_kakao') AND c.day BETWEEN ? AND ? GROUP BY p.source`, start, end),
     q(`SELECT name, COUNT(*) AS n, COUNT(DISTINCT sid) AS visits FROM events WHERE env = ? AND type='click' AND day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC`, start, end),
     q(`SELECT device AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY device ORDER BY n DESC`, start, end),
     q(`SELECT COALESCE(region,'') AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY region ORDER BY n DESC LIMIT 8`, start, end),
@@ -160,9 +199,10 @@ async function stats(url, env) {
   ]);
 
   return json({
-    env: envName, range: { days, start, end, prevStart: pStart, prevEnd: pEnd },
+    env: envName, range: { days, start, end, prevStart: pStart, prevEnd: pEnd, today }, unit,
     current: cur.results[0], previous: prev.results[0],
-    daily: daily.results, funnel: funnel.results, sources: sources.results,
+    series: series.results, seriesSources: seriesSources.results,
+    funnel: funnel.results, sources: sources.results, contactSources: contactSources.results,
     clicks: clicks.results, devices: devices.results, regions: regions.results, pages: pages.results,
   }, 200, { 'cache-control': 'no-store' });
 }
@@ -243,6 +283,7 @@ function clean(v, max) {
 }
 function list_(v) { return String(v || '').split(',').map(s => s.trim()).filter(Boolean); }
 function kstDay(ms) { return new Date(ms + 9 * 3600e3).toISOString().slice(0, 10); }
+function shiftDay(day, n) { return new Date(Date.parse(day + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
 async function sha256(s) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');

@@ -27,11 +27,11 @@
   // 1) 방문
   send([{ t: 'pv' }]);
 
-  // 2) 섹션 도달 (화면에 30% 이상 보이면 한 번만)
+  // 2) 섹션 도달 (섹션이 화면 가운데 선에 닿으면 한 번만 — 화면보다 훨씬 긴 섹션도 잡힌다)
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { push('sec', e.target.id); io.unobserve(e.target); } });
-    }, { threshold: 0.3 });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
     document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
   }
 
