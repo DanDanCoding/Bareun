@@ -1,0 +1,23 @@
+-- 유입 경로를 더 잘게 나누면서, 지난 기록도 저장해 둔 이전 사이트 도메인(ref)으로 다시 분류한다.
+UPDATE events SET source='naver_search_m' WHERE type='pv' AND utm IS NULL AND ref='m.search.naver.com';
+UPDATE events SET source='naver_search_pc' WHERE type='pv' AND utm IS NULL AND ref='search.naver.com';
+UPDATE events SET source='naver_blog_m' WHERE type='pv' AND utm IS NULL AND ref='m.blog.naver.com';
+UPDATE events SET source='naver_blog_pc' WHERE type='pv' AND utm IS NULL AND ref LIKE '%blog.naver.com' AND ref <> 'm.blog.naver.com';
+UPDATE events SET source='naver_place_m' WHERE type='pv' AND utm IS NULL AND ref='m.place.naver.com';
+UPDATE events SET source='naver_place_pc' WHERE type='pv' AND utm IS NULL AND ref LIKE '%place.naver.com' AND ref <> 'm.place.naver.com';
+UPDATE events SET source='naver_map' WHERE type='pv' AND utm IS NULL AND (ref LIKE '%map.naver.com' OR ref LIKE '%naver.me');
+UPDATE events SET source='naver_link' WHERE type='pv' AND utm IS NULL AND ref='link.naver.com';
+UPDATE events SET source='naver_main' WHERE type='pv' AND utm IS NULL AND ref IN ('naver.com','m.naver.com');
+UPDATE events SET source='naver_talk' WHERE type='pv' AND utm IS NULL AND ref='talk.naver.com';
+UPDATE events SET source='kakao_channel' WHERE type='pv' AND utm IS NULL AND ref='pf.kakao.com';
+UPDATE events SET source='daum_search' WHERE type='pv' AND utm IS NULL AND ref LIKE '%search.daum.net';
+UPDATE events SET source='daum_cafe' WHERE type='pv' AND utm IS NULL AND ref LIKE '%cafe.daum.net';
+UPDATE events SET source='kakao_talk' WHERE type='pv' AND source='kakao';
+UPDATE events SET source='naver_app' WHERE type='pv' AND source='naver_etc' AND ref IS NULL AND utm IS NULL;
+UPDATE events SET source='ai_chatgpt' WHERE type='pv' AND source='ai' AND (ref LIKE '%chatgpt.com' OR ref LIKE '%openai.com');
+UPDATE events SET source='ai_perplexity' WHERE type='pv' AND source='ai' AND ref LIKE '%perplexity.ai';
+UPDATE events SET source='ai_gemini' WHERE type='pv' AND ref LIKE '%gemini.google.com';
+UPDATE events SET source='ai_claude' WHERE type='pv' AND source='ai' AND ref LIKE '%claude.ai';
+UPDATE events SET source='ai_copilot' WHERE type='pv' AND source='ai' AND ref LIKE '%copilot.microsoft.com';
+UPDATE events SET source='threads' WHERE type='pv' AND utm IS NULL AND (ref LIKE '%threads.net' OR ref LIKE '%threads.com');
+UPDATE events SET source='facebook' WHERE type='pv' AND utm IS NULL AND ref LIKE '%facebook.com';

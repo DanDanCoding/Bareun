@@ -105,38 +105,65 @@ function refHost(ref, self) {
 
 // 이전 주소가 비어 있을 때, 브라우저 정보(UA)에 남는 앱 이름으로 보완한다.
 function inApp(ua) {
-  if (/KAKAOTALK/i.test(ua)) return 'kakao';
+  if (/KAKAOTALK/i.test(ua)) return 'kakao_talk';
   if (/Instagram/i.test(ua)) return 'instagram';
-  if (/NAVER\(inapp/i.test(ua)) return 'naver_etc';
-  if (/FBAN|FBAV|Barcelona/i.test(ua)) return 'sns_etc';
+  if (/NAVER\(inapp/i.test(ua)) return 'naver_app';
+  if (/Barcelona/i.test(ua)) return 'threads';
+  if (/FBAN|FBAV/i.test(ua)) return 'facebook';
+  if (/DaumApps/i.test(ua)) return 'daum_search';
   return null;
 }
 
+// 유입 경로 분류. 꼬리표(utm)가 있으면 그것을 먼저 보고, 없으면 이전 사이트 주소(도메인)로 나눈다.
+// 이름을 바꾸면 대시보드(public/index.html)의 GROUPS 표도 함께 고친다.
 function classify(host, utm) {
   if (utm) {
     const u = utm.toLowerCase();
     if (u.includes('littly')) return 'littly'; // 리틀리는 이전 주소를 넘기지 않아(noreferrer) 링크에 붙인 utm으로만 구분된다
     if (u.includes('insta') || /^ig(\/|$)/.test(u)) return 'instagram';
-    if (u.includes('kakao')) return 'kakao';
+    if (u.includes('channel')) return 'kakao_channel';
+    if (u.includes('kakao')) return 'kakao_talk';
     if (u.includes('blog')) return 'naver_blog';
     if (u.includes('place')) return 'naver_place';
+    if (u.includes('youtube')) return 'youtube';
+    if (u.includes('thread')) return 'threads';
     return 'campaign';
   }
   if (!host) return 'direct';
   const rules = [
-    [/^(m\.)?search\.naver\.com$/, 'naver_search'],
-    [/(^|\.)blog\.naver\.com$/, 'naver_blog'],
-    [/(map|place|pcmap\.place|m\.place)\.naver\.com$|naver\.me$/, 'naver_place'],
+    [/^m\.search\.naver\.com$/, 'naver_search_m'],
+    [/^search\.naver\.com$/, 'naver_search_pc'],
+    [/^m\.blog\.naver\.com$/, 'naver_blog_m'],
+    [/(^|\.)blog\.naver\.com$/, 'naver_blog_pc'],
+    [/^m\.place\.naver\.com$/, 'naver_place_m'],
+    [/^pcmap\.place\.naver\.com$|(^|\.)place\.naver\.com$/, 'naver_place_pc'],
+    [/(^|\.)map\.naver\.com$|naver\.me$/, 'naver_map'],
     [/(^|\.)cafe\.naver\.com$/, 'naver_cafe'],
+    [/^talk\.naver\.com$/, 'naver_talk'],
+    [/(^|\.)booking\.naver\.com$/, 'naver_booking'],
+    [/^link\.naver\.com$/, 'naver_link'],
+    [/^(m\.)?naver\.com$/, 'naver_main'],
     [/naver\.com$/, 'naver_etc'],
     [/instagram\.com$/, 'instagram'],
-    [/(^|\.)litt\.ly$/, 'littly'], // 인스타 프로필 링크(리틀리)를 거쳐 온 방문
+    [/(^|\.)litt\.ly$/, 'littly'],
+    [/threads\.(net|com)$/, 'threads'],
+    [/facebook\.com$|fb\.me$/, 'facebook'],
+    [/youtube\.com$|youtu\.be$/, 'youtube'],
+    [/^t\.co$|(^|\.)x\.com$|twitter\.com$/, 'x'],
+    [/tiktok\.com$/, 'tiktok'],
+    [/^pf\.kakao\.com$/, 'kakao_channel'],
+    [/(^|\.)map\.kakao\.com$|kko\.to$/, 'kakao_map'],
+    [/search\.daum\.net$/, 'daum_search'],
+    [/cafe\.daum\.net$/, 'daum_cafe'],
     [/kakao\.com$|kakaocdn|daum\.net$/, 'kakao_daum'],
-    [/chatgpt\.com$|openai\.com$|perplexity\.ai$|gemini\.google|copilot\.microsoft|claude\.ai$/, 'ai'],
+    [/chatgpt\.com$|openai\.com$/, 'ai_chatgpt'],
+    [/perplexity\.ai$/, 'ai_perplexity'],
+    [/gemini\.google\.com$/, 'ai_gemini'],
+    [/claude\.ai$/, 'ai_claude'],
+    [/copilot\.microsoft\.com$/, 'ai_copilot'],
     [/(^|\.)google\./, 'google'],
     [/bing\.com$/, 'bing'],
-    [/youtube\.com$|youtu\.be$/, 'youtube'],
-    [/facebook\.com$|threads\.net$/, 'sns_etc'],
+    [/yahoo\.|duckduckgo\.com$|zum\.com$|nate\.com$/, 'search_etc'],
   ];
   for (const [re, s] of rules) if (re.test(host)) return s;
   return 'other';
@@ -188,7 +215,9 @@ async function stats(url, env) {
       FROM events WHERE env = ? AND day BETWEEN ? AND ? GROUP BY k ORDER BY k`, start, end),
     q(`SELECT ${K} AS k, source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY k, source`, start, end),
     q(`SELECT name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='sec' AND day BETWEEN ? AND ? GROUP BY name`, start, end),
-    q(`SELECT source AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source ORDER BY n DESC LIMIT 14`, start, end),
+    // 기타 사이트는 도메인별, 꼬리표 링크는 꼬리표별로 한 번 더 나눈다
+    q(`SELECT source AS name, CASE WHEN source='other' THEN ref WHEN source='campaign' THEN utm END AS detail, COUNT(DISTINCT sid) AS n
+        FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source, detail ORDER BY n DESC LIMIT 80`, start, end),
     // 문의(전화·카톡)를 누른 방문이 어느 경로로 들어왔는지
     q(`SELECT p.source AS name, COUNT(DISTINCT c.sid) AS n FROM events c JOIN events p ON p.sid = c.sid AND p.type='pv' AND p.source IS NOT NULL
         WHERE c.env = ? AND c.type='click' AND c.name IN ('tel','kakao','quote_kakao') AND c.day BETWEEN ? AND ? GROUP BY p.source`, start, end),
