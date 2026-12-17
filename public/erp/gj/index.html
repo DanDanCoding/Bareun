@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="바른 축의대 광주">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>바른 축의대 광주</title>
+<meta property="og:title" content="바른 축의대">
+<meta property="og:description" content="바르고 정확한 축의 서비스">
+<meta property="og:image" content="https://bareunreception.com/img/og-image.png">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <style>
@@ -27,6 +30,7 @@
   var base = 'https://script.google.com/macros/s/AKfycby6kdtYcK-Qn5jWbmHqptf3B16y3ePBuSS_IkB69zymCScFlYJMiqi-Z_DpbWuhE8rZHg/exec';
   var q = new URLSearchParams(location.search);
   if (!q.has('app') && !q.has('t')) q.set('app', 'phrases');
+  if (q.get('app') !== 'phrases') document.title = '바른 축의대';   // 고객·직원 페이지
   document.getElementById('app').src = base + '?' + q.toString();
 })();
 </script>
