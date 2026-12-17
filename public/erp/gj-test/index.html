@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F3D33">
+<meta name="apple-mobile-web-app-title" content="[테스트] 바른 축의대 광주">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>[테스트] 바른 축의대 광주</title>
+<meta property="og:title" content="바른 축의대">
+<meta property="og:description" content="바르고 정확한 축의 서비스">
+<meta property="og:image" content="https://bareunreception.com/img/og-image.png">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F3F5F4; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #rl { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: none; padding: 11px 18px; font: 600 14px/1 system-ui, sans-serif; color: #fff; background: #1F3D33; border: 0; border-radius: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<!-- 바른 축의대 관리자 앱 (Apps Script 웹앱)을 이 주소에서 띄움 — 구글 경고 띠가 안 보이게.
+     주소 뒤 값(?…)은 그대로 웹앱에 넘김. 원본: bareun_erp 저장소 -->
+<iframe id="app" title="[테스트] 바른 축의대 광주"
+  allow="clipboard-read; clipboard-write; web-share; fullscreen; camera"
+  referrerpolicy="no-referrer"></iframe>
+<button id="rl" type="button" onclick="location.reload()">화면이 안 뜨면 눌러 주세요 ↻</button>
+<script>
+(function () {
+  var base = 'https://script.google.com/macros/s/AKfycbx7Jb0Qx4I-vJQBAl2KejYVUZxtgV90RUgnikk_-XscyEW2UtzdOVbUPHmRIoWzk5Q_bg/exec';
+  var q = new URLSearchParams(location.search);
+  if (!q.has('app') && !q.has('t')) q.set('app', 'phrases');
+  if (q.get('app') !== 'phrases') document.title = '바른 축의대';   // 고객·직원 페이지
+  var fr = document.getElementById('app'), rl = document.getElementById('rl'), ok = false;
+  fr.addEventListener('load', function () { ok = true; rl.style.display = 'none'; });
+  fr.src = base + '?' + q.toString();
+  // 12초 안에 틀이 안 불러와지면 다시 불러오기 버튼 (구글 쪽이 가끔 늦거나 빈 화면)
+  setTimeout(function () { if (!ok) rl.style.display = 'block'; }, 12000);
+})();
+</script>
+</body>
+</html>
