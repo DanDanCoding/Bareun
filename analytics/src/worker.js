@@ -202,7 +202,10 @@ async function stats(url, env) {
   const unit = days === 1 ? 'hour' : 'day';
   const K = unit === 'hour' ? `strftime('%H', ts / 1000 + 32400, 'unixepoch')` : 'day';
 
-  const [cur, prev, series, seriesSources, funnel, sources, contactSources, clicks, devices, regions, pages] = await db.batch([
+  // 유입 경로의 세부 이름: 꼬리표 링크는 꼬리표(utm, 예: naver/powerlink/A), 기타 사이트는 도메인
+  const DETAIL = `CASE WHEN p.source='campaign' THEN p.utm WHEN p.source='other' THEN p.ref END`;
+
+  const [cur, prev, series, seriesSources, funnel, sources, contactSources, contactFirst, clicks, devices, regions, pages] = await db.batch([
     q(summary, start, end),
     q(summary, pStart, pEnd),
     q(`SELECT ${K} AS k,
@@ -218,9 +221,22 @@ async function stats(url, env) {
     // 기타 사이트는 도메인별, 꼬리표 링크는 꼬리표별로 한 번 더 나눈다
     q(`SELECT source AS name, CASE WHEN source='other' THEN ref WHEN source='campaign' THEN utm END AS detail, COUNT(DISTINCT sid) AS n
         FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY source, detail ORDER BY n DESC LIMIT 80`, start, end),
-    // 문의(전화·카톡)를 누른 방문이 어느 경로로 들어왔는지
-    q(`SELECT p.source AS name, COUNT(DISTINCT c.sid) AS n FROM events c JOIN events p ON p.sid = c.sid AND p.type='pv' AND p.source IS NOT NULL
-        WHERE c.env = ? AND c.type='click' AND c.name IN ('tel','kakao','quote_kakao') AND c.day BETWEEN ? AND ? GROUP BY p.source`, start, end),
+    // 문의(전화·카톡)를 누른 방문이 어느 경로로 들어왔는지 — 이번 방문 기준
+    q(`SELECT p.source AS name, ${DETAIL} AS detail, COUNT(DISTINCT c.sid) AS n
+        FROM events c JOIN events p ON p.sid = c.sid AND p.env = c.env AND p.type='pv' AND p.source IS NOT NULL
+        WHERE c.env = ? AND c.type='click' AND c.name IN ('tel','kakao','quote_kakao') AND c.day BETWEEN ? AND ? GROUP BY p.source, ${DETAIL}`, start, end),
+    // 같은 문의를 그날 처음 들어온 경로로 다시 센다 — 첫 유입 기준.
+    // 방문자 값(vid)은 하루마다 바뀌므로 '같은 날, 같은 기기·회선'의 첫 방문까지만 이어진다.
+    // 사이트 안 이동(internal)은 들어온 경로가 아니라서 건너뛰고, 못 찾으면 그 방문 자신의 경로를 쓴다.
+    q(`WITH c AS (
+          SELECT sid, MIN(vid) AS vid, MIN(day) AS day FROM events
+          WHERE env = ? AND type='click' AND name IN ('tel','kakao','quote_kakao') AND day BETWEEN ? AND ? GROUP BY sid),
+        f AS (
+          SELECT c.sid, COALESCE(
+            (SELECT p.id FROM events p WHERE p.env = ? AND p.type='pv' AND p.day = c.day AND p.vid = c.vid AND p.source IS NOT NULL AND p.source <> 'internal' ORDER BY p.ts, p.id LIMIT 1),
+            (SELECT p.id FROM events p WHERE p.sid = c.sid AND p.type='pv' AND p.source IS NOT NULL ORDER BY p.ts, p.id LIMIT 1)) AS pid
+          FROM c)
+        SELECT p.source AS name, ${DETAIL} AS detail, COUNT(*) AS n FROM f JOIN events p ON p.id = f.pid GROUP BY p.source, ${DETAIL}`, start, end, envName),
     q(`SELECT name, COUNT(*) AS n, COUNT(DISTINCT sid) AS visits FROM events WHERE env = ? AND type='click' AND day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC`, start, end),
     q(`SELECT device AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY device ORDER BY n DESC`, start, end),
     q(`SELECT COALESCE(region,'') AS name, COUNT(DISTINCT sid) AS n FROM events WHERE env = ? AND type='pv' AND day BETWEEN ? AND ? GROUP BY region ORDER BY n DESC LIMIT 8`, start, end),
@@ -231,7 +247,7 @@ async function stats(url, env) {
     env: envName, range: { days, start, end, prevStart: pStart, prevEnd: pEnd, today }, unit,
     current: cur.results[0], previous: prev.results[0],
     series: series.results, seriesSources: seriesSources.results,
-    funnel: funnel.results, sources: sources.results, contactSources: contactSources.results,
+    funnel: funnel.results, sources: sources.results, contactSources: contactSources.results, contactFirst: contactFirst.results,
     clicks: clicks.results, devices: devices.results, regions: regions.results, pages: pages.results,
   }, 200, { 'cache-control': 'no-store' });
 }

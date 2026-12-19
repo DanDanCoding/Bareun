@@ -41,6 +41,9 @@
     .daytable td.z { color: #C9C2B5; }
     .daytable td b { color: var(--green); }
     .daytable tfoot td { font-weight: 700; color: var(--green); border-bottom: 0; position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--champagne); }
+    .ctable { margin-top: 0; }
+    .ctable td:first-child { white-space: normal; }
+    .ctable td small { color: var(--muted); font-size: 12px; }
     .ipbox { margin-top: 12px; }
     .ipbox .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; }
     .ipbox code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--ivory); padding: 2px 6px; border-radius: 4px; }
@@ -155,6 +158,15 @@
         <h2>유입 경로 <small>방문 수 · 비율 · 문의</small></h2>
         <ul class="bars" id="sources"></ul>
         <p class="tip">굵은 줄이 묶음 합계, 그 아래가 세부 경로입니다. 직전에 있던 사이트 주소와 링크 꼬리표(utm)로 나눕니다. 카카오톡·인스타 앱에서 연 링크는 주소가 안 넘어와 앱 표시로 구분하고, 그것도 없으면 직접 방문으로 잡힙니다.</p>
+        <div class="daytable ctable">
+          <h2 style="margin-top:22px">문의는 어디서 왔나 <small>전화·카톡 문의 수</small></h2>
+          <table>
+            <thead><tr><th>들어온 경로</th><th title="문의 버튼을 누른 그 방문이 들어온 경로">이번 방문</th><th title="같은 날 같은 기기·회선으로 처음 들어온 경로">첫 유입</th></tr></thead>
+            <tbody id="contactRows"></tbody>
+            <tfoot id="contactFoot"></tfoot>
+          </table>
+          <p class="tip"><b>이번 방문</b>은 문의 버튼을 누른 그 방문이 들어온 경로, <b>첫 유입</b>은 그날 처음 들어온 경로입니다. 예: 아침에 파워링크 광고로 왔다가 저녁에 검색으로 다시 와서 카톡을 누르면, 이번 방문은 '검색', 첫 유입은 '파워링크'로 셉니다. 방문자는 하루 단위로만 구분하므로 다른 날 방문과는 잇지 않습니다(쿠키 없음). 같은 사람이라도 와이파이↔데이터처럼 회선이 바뀌면 다른 방문자로 봅니다.</p>
+        </div>
         <h2 style="margin-top:22px">주요 클릭 <small>횟수 · 방문</small></h2>
         <ul class="bars" id="clicks"></ul>
       </section>
@@ -195,6 +207,11 @@
     ];
     var SRC = {}; GROUPS.forEach(function (g, gi) { Object.keys(g[2]).forEach(function (k) { SRC[k] = { g: gi, label: g[2][k] }; }); });
     function srcOf(name) { return SRC[name || 'direct'] || { g: GROUPS.length - 1, label: name }; }
+    // 꼬리표 링크 이름: naver/powerlink/A → 네이버 파워링크 A. 모르는 꼬리표는 그대로 보여 준다.
+    function utmLabel(u) {
+      var m = /^naver\/powerlink\/?(.*)$/i.exec(u || '');
+      return m ? '네이버 파워링크' + (m[1] ? ' ' + m[1] : '') : u;
+    }
     var CLICK = { quote_kakao:'견적 → 카톡 상담', kakao:'카톡 상담', tel:'전화 걸기', tab_quote:'예상 견적 탭', tab_faq:'FAQ 탭', tab_contact:'예약 문의 탭', faq:'FAQ 질문 열기', cta_quote:'예상 견적 버튼', cta_pricing:'가격 보기 버튼', review:'후기 원문 보기', blog:'블로그 링크' };
     var CLICK_KEY = { quote_kakao: 1, kakao: 1, tel: 1 };
     var DEVICE = { mobile:'휴대폰', tablet:'태블릿', desktop:'PC' };
@@ -300,15 +317,19 @@
     }
     // 유입 경로 목록: 그룹 합계 아래에 세부 경로를 들여 쓴다
     function sourceList(d, visits) {
-      var el = $('sources'), cs = {};
-      (d.contactSources || []).forEach(function (r) { cs[r.name || 'direct'] = r.n; });
+      var el = $('sources'), cs = {}, csd = {};
+      (d.contactSources || []).forEach(function (r) {
+        var name = r.name || 'direct';
+        cs[name] = (cs[name] || 0) + r.n;
+        csd[name + '|' + (r.detail || '')] = (csd[name + '|' + (r.detail || '')] || 0) + r.n;
+      });
       var groups = GROUPS.map(function (g, i) { return { i: i, label: g[1], n: 0, c: 0, rows: {}, seen: {} }; });
       d.sources.forEach(function (r) {
         var name = r.name || 'direct', m = srcOf(name), g = groups[m.g];
-        var label = r.detail ? r.detail : m.label, key = name + '|' + (r.detail || '');
+        var label = r.detail ? (name === 'campaign' ? utmLabel(r.detail) : r.detail) : m.label, key = name + '|' + (r.detail || '');
         g.n += r.n;
         if (!g.seen[name]) { g.seen[name] = 1; g.c += cs[name] || 0; }
-        if (!g.rows[key]) g.rows[key] = { label: label, n: 0, c: r.detail ? 0 : (cs[name] || 0) };
+        if (!g.rows[key]) g.rows[key] = { label: label, n: 0, c: csd[key] || 0 };
         g.rows[key].n += r.n;
       });
       groups = groups.filter(function (g) { return g.n; }).sort(function (a, b) { return b.n - a.n; });
@@ -322,6 +343,30 @@
         var subs = Object.keys(g.rows).map(function (k) { return g.rows[k]; }).sort(function (a, b) { return b.n - a.n; });
         return row('grp', g.label, g.n, g.c, COLORS[g.i]) + subs.map(function (r) { return row('sub', r.label, r.n, r.c, COLORS[g.i]); }).join('');
       }).join('');
+    }
+    // 문의 경로 표: 이번 방문 기준과 첫 유입 기준을 나란히
+    function contactTable(d) {
+      var rows = {};
+      var add = function (list, f) {
+        (list || []).forEach(function (r) {
+          var name = r.name || 'direct', key = name + '|' + (r.detail || '');
+          if (!rows[key]) {
+            var m = srcOf(name);
+            var sub = r.detail ? (name === 'campaign' ? utmLabel(r.detail) : r.detail) : m.label;
+            rows[key] = { label: sub, group: GROUPS[m.g][1], g: m.g, now: 0, first: 0, ad: name === 'campaign' };
+          }
+          rows[key][f] += r.n;
+        });
+      };
+      add(d.contactSources, 'now'); add(d.contactFirst, 'first');
+      var list = Object.keys(rows).map(function (k) { return rows[k]; })
+        .sort(function (a, b) { return (b.ad - a.ad) || (b.first - a.first) || (b.now - a.now); });
+      var cell = function (v) { return v ? '<td><b>' + nf.format(v) + '</b></td>' : '<td class="z">0</td>'; };
+      $('contactRows').innerHTML = list.length ? list.map(function (r) {
+        return '<tr><td>' + esc(r.label) + ' <small>· ' + esc(r.group) + '</small></td>' + cell(r.now) + cell(r.first) + '</tr>';
+      }).join('') : '<tr><td colspan="3" class="z">이 기간에는 문의 버튼을 누른 방문이 없습니다</td></tr>';
+      var sum = function (f) { return list.reduce(function (a, r) { return a + r[f]; }, 0); };
+      $('contactFoot').innerHTML = list.length ? '<tr><td>합계</td><td>' + nf.format(sum('now')) + '</td><td>' + nf.format(sum('first')) + '</td></tr>' : '';
     }
     function chart(d) {
       var per = d.unit === 'hour' ? '시간대별' : '날짜별';
@@ -379,6 +424,7 @@
       var f = {}; d.funnel.forEach(function (r) { var k = r.name === 'process' ? 'flow' : r.name; f[k] = (f[k] || 0) + r.n; });
       bars($('funnel'), visits ? SECTIONS.map(function (s) { var n = f[s[0]] || 0; return { label: s[1], n: n, extra: pct(n, visits) + '%', key: KEY[s[0]] }; }) : [], { max: visits });
       sourceList(d, visits);
+      contactTable(d);
       bars($('clicks'), d.clicks.map(function (r) { return { label: CLICK[r.name] || r.name, n: r.n, extra: r.visits + '방문', key: CLICK_KEY[r.name] }; }));
       bars($('devices'), d.devices.map(function (r) { return { label: DEVICE[r.name] || r.name, n: r.n, extra: pct(r.n, visits) + '%' }; }));
       bars($('regions'), d.regions.map(function (r) { return { label: REGION[r.name] || r.name || '알 수 없음', n: r.n }; }));
