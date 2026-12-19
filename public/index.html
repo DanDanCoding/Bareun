@@ -701,6 +701,8 @@
     .st-times li::after { content: ''; position: absolute; left: 14px; right: 6px; top: 3.5px; height: 1px; background: rgba(255,255,255,.22); }
     .st-times li:last-child::after { display: none; }
     .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: var(--champagne); }
+    .st-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .st-day .st-note { border-top-color: rgba(255,255,255,.22); color: rgba(255,255,255,.82); }
     @media (max-width: 640px) {
       .st { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; padding-bottom: 38px; }
       .st:not(:last-child)::before, .st:not(:last-child)::after { left: 19px; top: 40px; }
@@ -1599,17 +1601,19 @@
             <ol class="st-times">
               <li><b>80분 전</b>현장 도착</li>
               <li><b>70분 전</b>라이브 시작</li>
-              <li><b>예식 5분 후</b>화환 촬영</li>
-              <li><b>접수 마감</b>정산 · 인계</li>
+              <li><b>예식 시작 30분 후</b>접수 마감</li>
+              <li><b>예식 시작 60분 후</b>정산 및 인계</li>
             </ol>
+            <p class="st-note">예식 시작부터 인계 완료까지 최소 60분 이상 소요됩니다.</p>
           </div>
         </li>
         <li class="st">
           <span class="st-no" aria-hidden="true">05</span>
           <div class="st-card">
-            <p class="st-when"><span>AFTER</span><b>예식 후</b></p>
+            <p class="st-when"><span>AFTER</span><b>예식 당일 17시 이전</b></p>
             <h3>정산 리포트 당일 송부</h3>
             <p class="st-desc">장부 · 영상 · 화환 사진을 한곳에</p>
+            <p class="st-note">※ 오후(15시 이후) 예식은 예식 종료 후 3시간 이내 송부됩니다.</p>
           </div>
         </li>
       </ol>
@@ -1635,7 +1639,7 @@
         </article>
         <article class="svc-card">
           <div class="head"><div><h3>라이브 · 자료</h3><p class="en">LIVE &amp; REPORT</p></div><span class="num">03</span></div>
-          <ul class="rows"><li><b>유튜브 라이브 녹화</b><span>접수부터 인계까지 실시간 시청</span></li><li><b>화환 촬영</b><span>예식 시작 5분 후</span></li><li><b>정산 리포트</b><span>장부·영상·화환 사진을 한곳에</span></li><li><b>당일 송부</b><span>예식 일정별 시간 상이</span></li></ul>
+          <ul class="rows"><li><b>유튜브 라이브 녹화</b><span>접수부터 인계까지 실시간 시청</span></li><li><b>화환 촬영</b><span>예식 시작 5분 후</span></li><li><b>정산 리포트</b><span>장부·영상·화환 사진을 한곳에</span></li><li><b>당일 송부</b><span>17시 이전 (15시 이후 예식은 종료 후 3시간 이내)</span></li></ul>
         </article>
         <article class="svc-card">
           <div class="head"><div><h3>정산 방식</h3><p class="en">SETTLEMENT TYPE</p></div><span class="num">04</span></div>
