@@ -695,12 +695,13 @@
     .st-day .st-when span { background: rgba(217,188,140,.18); color: var(--champagne); }
     .st-day .st-when b { color: var(--champagne); }
     .st-day .st-card h3 { color: #fff; }
-    .st-times { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; margin-top: 22px; }
+    .st-times { list-style: none; display: grid; grid-template-columns: .8fr .8fr 1.1fr 1.15fr 1.15fr; gap: 18px 0; margin-top: 22px; }
     .st-times li { position: relative; padding: 18px 10px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.82); }
     .st-times li::before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--champagne); }
     .st-times li::after { content: ''; position: absolute; left: 14px; right: 6px; top: 3.5px; height: 1px; background: rgba(255,255,255,.22); }
     .st-times li:last-child::after { display: none; }
     .st-times b { display: block; font-size: 14.5px; font-weight: 700; color: var(--champagne); }
+    @media (min-width: 641px) and (max-width: 940px) { .st-times { grid-template-columns: repeat(3, 1fr); } .st-times li:nth-child(3n)::after { display: none; } }
     .st-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); }
     .st-day .st-note { border-top-color: rgba(255,255,255,.22); color: rgba(255,255,255,.82); }
     @media (max-width: 640px) {
@@ -1601,6 +1602,7 @@
             <ol class="st-times">
               <li><b>80분 전</b>현장 도착</li>
               <li><b>70분 전</b>라이브 시작</li>
+              <li><b>예식 시작 5분 후</b>화환 촬영</li>
               <li><b>예식 시작 30분 후</b>접수 마감</li>
               <li><b>예식 시작 60분 후</b>정산 및 인계</li>
             </ol>
