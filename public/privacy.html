@@ -10,7 +10,7 @@
   <style>
     :root {
       --green: #1F3D33; --gold: #D9BC8C; --ivory: #F7F3EC; --ivory-dark: #EEE7DB; --paper: #FFFDF9;
-      --charcoal: #3B3B3B; --muted: #7A7368; --line: rgba(217, 188, 140, 0.5);
+      --charcoal: #3B3B3B; --muted: #6B655B; --gold-ink: #7A5C2A; --line: rgba(217, 188, 140, 0.5);
       --serif: var(--sans); /* 명조 제거: 제목도 고딕 */
       --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     }
@@ -24,18 +24,17 @@
     .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
     main { padding: 56px 0 80px; }
     .doc { background: var(--paper); border: 1px solid var(--ivory-dark); padding: 44px 44px 36px; }
-    .eyebrow { font-size: 12.5px; letter-spacing: .24em; color: var(--gold); font-weight: 600; }
     h1 { font-family: var(--serif); color: var(--green); font-size: clamp(24px, 3vw, 30px); margin: 8px 0 14px; line-height: 1.4; }
     .lead { color: var(--charcoal); font-size: 15.5px; }
     h2 { font-family: var(--serif); color: var(--green); font-size: 18px; margin: 34px 0 12px; display: flex; gap: 10px; align-items: baseline; }
-    h2 span { font-family: var(--sans); font-size: 13px; color: var(--gold); font-weight: 700; }
+    h2 span { font-family: var(--sans); font-size: 13px; color: var(--gold-ink); font-weight: 700; }
     p, li { font-size: 15px; }
     ul { padding-left: 18px; }
     li + li { margin-top: 4px; }
     table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 4px; }
     th, td { border: 1px solid var(--ivory-dark); padding: 12px 14px; text-align: left; vertical-align: top; }
     th { background: var(--ivory); color: var(--green); width: 28%; font-weight: 600; }
-    .box { margin-top: 12px; padding: 16px 18px; background: var(--ivory); border-left: 3px solid var(--gold); font-size: 14.5px; }
+    .box { margin-top: 12px; padding: 16px 18px; background: var(--ivory); border: 1px solid var(--line); font-size: 14.5px; }
     .key { margin-top: 4px; padding: 16px 18px; border: 1.5px solid var(--green); background: #fff; }
     .key li { font-size: 15.5px; }
     .key strong { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
@@ -64,7 +63,6 @@
   <main>
     <div class="wrap">
       <article class="doc">
-        <p class="eyebrow">PRIVACY POLICY</p>
         <h1>개인정보처리방침</h1>
         <p class="lead">바른 축의대는 개인정보 보호법 등 관련 법령을 지키며, 고객의 개인정보를 안전하게 처리하기 위해 다음과 같이 처리방침을 둡니다.</p>
         <nav class="toc"><a href="#purpose">1. 개인정보의 처리 목적</a><a href="#items">2. 처리하는 개인정보 항목과 처리 근거</a><a href="#period">3. 처리 및 보유 기간</a><a href="#third">4. 개인정보의 제3자 제공</a><a href="#trust">5. 개인정보 처리의 위탁</a><a href="#destroy">6. 개인정보의 파기 절차와 방법</a><a href="#rights">7. 정보주체의 권리와 행사 방법</a><a href="#safety">8. 개인정보의 안전성 확보 조치</a><a href="#cookie">9. 자동 수집 장치(쿠키)</a><a href="#officer">10. 개인정보 보호책임자</a><a href="#remedy">11. 권익침해 구제 방법</a><a href="#change">12. 개인정보처리방침의 변경</a></nav>
