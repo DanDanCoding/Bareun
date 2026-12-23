@@ -418,7 +418,7 @@
      "name": "축의대 업체 비용은 얼마인가요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 오픈가는 예식 일자와 관계없이 2027년 2월 28일까지 계약하신 분들께 적용됩니다. 이 밖의 추가 비용은 접수량 초과 시 최대 10만 원, 지역별 출장비뿐입니다."
+      "text": "한 측 운영(단일)은 31만 원, 양가 동시 운영은 60만 원, 소규모 예식(라이트)은 18만 원입니다. 모두 오픈가이며, 정가는 각각 36만·68만·20만 원, 할인 적용 시 최저 28만·55만·15만 원입니다. 2026년 12월 25일부터 짝꿍 소개 할인은 이와 별도로 1건당 1만 원씩 더 차감됩니다. 오픈가는 예식 일자와 관계없이 2027년 2월 28일까지 계약하신 분들께 적용됩니다. 이 밖의 추가 비용은 접수량 초과 시 최대 10만 원, 지역별 출장비뿐입니다."
      }
     },
     {
@@ -1689,7 +1689,7 @@
           <div class="price">
             <p class="regular">정가 <s>36만 원</s></p>
             <p class="open"><span class="label">오픈가</span><b>31<small>만 원</small></b></p>
-            <p class="lowest">할인 적용 시 최저 <b>28만 원</b></p>
+            <p class="lowest"><span data-before="할인 적용 시 최저">짝꿍 할인 전 최저</span> <b>28만 원</b></p>
           </div>
           <ul>
             <li>200건까지</li>
@@ -1706,7 +1706,7 @@
           <div class="price">
             <p class="regular">정가 <s>68만 원</s></p>
             <p class="open"><span class="label">오픈가</span><b>60<small>만 원</small></b></p>
-            <p class="lowest">할인 적용 시 최저 <b>55만 원</b></p>
+            <p class="lowest"><span data-before="할인 적용 시 최저">짝꿍 할인 전 최저</span> <b>55만 원</b></p>
           </div>
           <ul>
             <li>한 측 200건까지</li>
@@ -1722,7 +1722,7 @@
           <div class="price">
             <p class="regular">정가 <s>20만 원</s></p>
             <p class="open"><span class="label">오픈가</span><b>18<small>만 원</small></b></p>
-            <p class="lowest">할인 적용 시 최저 <b>15만 원</b></p>
+            <p class="lowest"><span data-before="할인 적용 시 최저">짝꿍 할인 전 최저</span> <b>15만 원</b></p>
           </div>
           <ul>
             <li>한 측 100건까지</li>
@@ -1736,11 +1736,11 @@
         <div class="disc">
         <dl>
           <div><dt>당일 계약</dt><dd>1만 원</dd></div>
-          <div><dt>짝꿍 소개 <small>(소개한 분·받은 분 각각)</small></dt><dd>1만 원</dd></div>
+          <div><dt>짝꿍 소개 <small data-before="(소개한 분·받은 분 각각)">(소개한 분·받은 분 각각 · 횟수 제한 없음)</small></dt><dd data-before="1만 원">건당 1만 원</dd></div>
           <div><dt>계약 후기</dt><dd>2만 원</dd></div>
           <div><dt>본식 후기</dt><dd>2만 원</dd></div>
         </dl>
-        <p>중복 적용 가능 · 최대 할인 <b>라이트·단일 3만 원 / 양가 5만 원</b></p>
+        <p>중복 적용 가능 · 최대 할인 <b>라이트·단일 3만 원 / 양가 5만 원</b><span data-before=""> (짝꿍 할인은 별도)<br>짝꿍 할인은 예식 전날까지 확정된 소개 계약 기준으로 잔금 전액까지 차감됩니다.</span></p>
         </div>
       </div>
     </div>
@@ -1900,7 +1900,7 @@
         <div class="pk-pane" data-p="dc">
           <div class="opt-list">
             <button type="button" class="opt chk dc" data-amt="10000" data-name="당일 계약"><i></i>당일 계약<em>1만 원</em></button>
-            <button type="button" class="opt chk dc" data-amt="10000" data-name="짝꿍 소개"><i></i>짝꿍 소개<em>1만 원</em></button>
+            <button type="button" class="opt chk dc" data-amt="10000" data-name="짝꿍 소개" data-pair="1"><i></i>짝꿍 소개<em data-before="1만 원">1만 원 · 한도 별도</em></button>
             <button type="button" class="opt chk dc" data-amt="20000" data-name="계약 후기"><i></i>계약 후기<em>2만 원</em></button>
             <button type="button" class="opt chk dc" data-amt="20000" data-name="본식 후기" data-payback="1"><i></i>본식 후기<em>2만 원 · 페이백</em></button>
           </div>
@@ -2068,6 +2068,17 @@
     }
 
 
+    // ===== 짝꿍 할인 무제한: 2026-12-25 00:00(한국시간)부터 =====
+    // 새 문구가 HTML 기본값이고, 그 전에는 data-before 문구를 보여 줌. 시작 뒤에는 이 묶음과 data-before를 지워도 됨
+    const PAIR_AT = Date.parse('2026-12-25T00:00:00+09:00');
+    const PAIR_FREE = () => Date.now() >= PAIR_AT;
+    if (!PAIR_FREE()) {
+      const els = [...document.querySelectorAll('[data-before]')].map(el => [el, el.innerHTML]);
+      els.forEach(([el]) => { el.innerHTML = el.dataset.before; });
+      const wait = PAIR_AT - Date.now();   // 열어 둔 화면도 0시에 바뀌게 (setTimeout은 약 24일까지만)
+      if (wait < 2e9) setTimeout(() => { els.forEach(([el, html]) => { el.innerHTML = html; }); update(); }, wait + 500);
+    }
+
     // ===== 상태 =====
     const st = { time: '', who: null, g: null, b: null, plan: null, settle: null, dcs: new Set() };
     const sides = () => st.who === 'both' ? [['신랑 측', 'g'], ['신부 측', 'b']] : st.who ? [[st.who, 'g']] : [];
@@ -2095,8 +2106,10 @@
       const extra = p === PLANS.both ? (overSides ? p.extra : 0) : overSides * p.extra;
       const dcItems = [...document.querySelectorAll('.dc')].filter(b => st.dcs.has(b.dataset.name));
       const dcRaw = dcItems.reduce((a, b) => a + +b.dataset.amt, 0);
-      const dc = Math.min(dcRaw, p.cap);
-      const payback = dcItems.some(b => b.dataset.payback) ? Math.min(20000, dc) : 0;
+      // 짝꿍 할인은 2026-12-25부터 상품별 최대 할인과 별도로 더해짐
+      const pairAmt = PAIR_FREE() ? dcItems.filter(b => b.dataset.pair).reduce((a, b) => a + +b.dataset.amt, 0) : 0;
+      const capped = Math.min(dcRaw - pairAmt, p.cap), dc = capped + pairAmt;
+      const payback = dcItems.some(b => b.dataset.payback) ? Math.min(20000, capped) : 0;
       const travel = travelFee(t, st.plan);
       return { p, sd, t, extra, dc, dcRaw, payback, travel, consult: sd.some(([, n]) => n > 300),
         total: p.price + extra - dc + (travel || 0), dcNames: dcItems.map(b => b.dataset.name) };
@@ -2131,7 +2144,7 @@
       document.querySelectorAll('.pk .opt[data-k]').forEach(b => b.classList.toggle('sel', String(st[b.dataset.k]) === b.dataset.v));
       document.querySelector('.opt[data-v="권종별 계수형"]').disabled = st.plan === 'light';
       document.querySelectorAll('.dc').forEach(b => b.classList.toggle('sel', st.dcs.has(b.dataset.name)));
-      $('capHint').textContent = st.plan ? `중복 적용 · ${PLANS[st.plan].name} 최대 ${won(PLANS[st.plan].cap)}` : '중복 적용 · 최대 라이트·단일 3만 원 / 양가 5만 원';
+      $('capHint').textContent = (st.plan ? `중복 적용 · ${PLANS[st.plan].name} 최대 ${won(PLANS[st.plan].cap)}` : '중복 적용 · 최대 라이트·단일 3만 원 / 양가 5만 원') + (PAIR_FREE() ? ' (짝꿍 할인은 별도)' : '');
     }
     $('pkX').addEventListener('click', closePick);
     $('pkBack').addEventListener('click', closePick);
