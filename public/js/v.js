@@ -47,6 +47,7 @@
     else if (el.classList.contains('rv-card')) name = 'review';
     else if (href.indexOf('blog.naver.com') > -1) name = 'blog';
     else if (href === '#quote') name = 'cta_quote';
+    else if (href === '#contact') name = 'tab_contact';
     else if (href === '#pricing') name = 'cta_pricing';
     if (name) push('click', name);
   }, true);
